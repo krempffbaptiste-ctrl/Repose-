@@ -1,4 +1,5 @@
 "use server";
+import { captureError } from "@/server/observability";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { requireUser } from "@/server/auth";
@@ -19,7 +20,7 @@ async function fail(e: unknown): Promise<FormState> {
   if (e instanceof AdminError) return { error: t(`ops.errors.${e.code}`) };
   if (e instanceof z.ZodError) return { error: t("ops.errors.invalid") };
   if (e instanceof Error && e.message === "forbidden") return { error: t("ops.errors.forbidden") };
-  console.error(e);
+  void captureError(e, { kind: "action" });
   return { error: t("ops.errors.generic") };
 }
 

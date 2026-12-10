@@ -1,3 +1,4 @@
+import { captureError } from "@/server/observability";
 import { getI18n } from "@/i18n/server";
 import { Alert, Badge, Card, EmptyState, Input, PageHeader } from "@/components/ui/primitives";
 import { ActionForm, SubmitButton } from "@/components/forms";
@@ -9,7 +10,7 @@ export default async function PractitionersPage() {
   const { user } = await guard(["practitioners.verify"], "/admin/practitioners");
   const { t, locale } = await getI18n();
   let list: Awaited<ReturnType<typeof import("@/server/practitioners").listPendingPractitioners>> | null = null;
-  try { list = await (await import("@/server/practitioners")).listPendingPractitioners(user.id); } catch (e) { console.error(e); }
+  try { list = await (await import("@/server/practitioners")).listPendingPractitioners(user.id); } catch (e) { void captureError(e, { kind: "action" }); }
   return (
     <>
       <PageHeader title={t("admin.practitioners.title")} description={t("admin.practitioners.intro")} />

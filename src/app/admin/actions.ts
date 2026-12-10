@@ -1,4 +1,5 @@
 "use server";
+import { captureError } from "@/server/observability";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -17,7 +18,7 @@ async function run(fn: () => Promise<unknown>, okKey: string, path: string): Pro
   } catch (e) {
     if (e instanceof A.AdminError) return { error: t(`admin.errors.${e.code}`) };
     if (e instanceof z.ZodError) return { error: t("admin.errors.invalid") };
-    console.error(e);
+    void captureError(e, { kind: "action" });
     return { error: t("common.errors.generic") };
   }
 }
@@ -170,7 +171,7 @@ export async function verifyPractitionerAction(_: FormState, f: FormData): Promi
     revalidatePath("/admin/practitioners");
     return { ok: t("common.actions.saved") };
   } catch (e) {
-    console.error(e);
+    void captureError(e, { kind: "action" });
     return { error: t("admin.errors.forbidden") };
   }
 }

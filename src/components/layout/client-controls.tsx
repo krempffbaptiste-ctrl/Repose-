@@ -10,15 +10,16 @@ import { cn } from "@/lib/utils";
 export function LanguageSwitcher({ current, label }: { current: string; label: string }) {
   const [pending, start] = useTransition();
   return (
-    <label className="relative inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-sm hover:bg-surface-2">
+    <label className="relative inline-flex items-center gap-1.5 rounded-full px-2 py-1.5 text-sm font-medium hover:bg-surface-2 focus-within:ring-2 focus-within:ring-ring">
       <Globe className="h-4 w-4" aria-hidden />
-      <span className="sr-only">{label}</span>
+      {/* compact visible code; the native select (full names) is laid over it so it stays keyboard and screen-reader friendly */}
+      <span aria-hidden>{current.toUpperCase()}</span>
       <select
         aria-label={label}
         disabled={pending}
         value={current}
         onChange={(e) => start(() => setLocaleAction(e.target.value))}
-        className="cursor-pointer appearance-none bg-transparent pr-1 text-sm font-medium uppercase focus:outline-none"
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0"
       >
         {locales.map((l) => <option key={l} value={l}>{l.toUpperCase()} — {localeNames[l]}</option>)}
       </select>

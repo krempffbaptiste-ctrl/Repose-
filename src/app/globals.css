@@ -21,7 +21,7 @@
   --border: #E2DFD8;
   --primary: var(--night);
   --primary-foreground: var(--ivory);
-  --accent: #5F7360;       /* darker sage for text contrast (4.9:1) */
+  --accent: #526552;       /* darker sage: ≥4.5:1 on white and on --accent-soft */
   --accent-soft: #E4EAE3;
   --sand-soft: #EFE8DD;
   --danger: #A12C2C;

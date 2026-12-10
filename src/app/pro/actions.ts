@@ -1,4 +1,5 @@
 "use server";
+import { captureError } from "@/server/observability";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -11,7 +12,7 @@ export type FormState = { error?: string; ok?: string } | null;
 const errText = async (e: unknown) => {
   const { t } = await getI18n();
   if (e instanceof BookingError) return t(`common.errors.${e.code}`);
-  console.error(e);
+  void captureError(e, { kind: "action" });
   return t("common.errors.generic");
 };
 
