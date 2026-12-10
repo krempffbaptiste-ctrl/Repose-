@@ -115,7 +115,8 @@ async function createInvoice(tx: Tx, p: PaymentRow, kind: string, creditNoteOf?:
   }
   const total = creditNoteOf ? -creditNoteOf.amount : p.amount_cents;
   const tax = creditNoteOf ? -includedTax(creditNoteOf.amount, 0.2) : lines.reduce((s, l) => s + includedTax(l.total_cents, l.vat_rate), 0);
-  const [{ n }] = (await tx<{ n: string }[]>`select nextval('invoice_seq')::text as n`) as [{ n: string }];
+  const [seq] = await tx<{ n: string }[]>`select nextval('invoice_seq')::text as n`;
+  const n = seq!.n;
   const number = `${creditNoteOf ? "AV" : "FA"}-${new Date().getFullYear()}-${n.padStart(6, "0")}`;
   await tx`insert into invoices (number, user_id, payment_id, kind, seller, buyer, lines, subtotal_cents, tax_cents, total_cents, currency)
     values (${number}, ${p.user_id}, ${p.id}, ${creditNoteOf ? "credit_note" : "invoice"}, ${tx.json(SELLER)},
@@ -127,7 +128,7 @@ async function createInvoice(tx: Tx, p: PaymentRow, kind: string, creditNoteOf?:
 export async function refundPayment(paymentId: string, amountCents: number, reason: string, actorId: string | null) {
   const [p] = await sql<PaymentRow[]>`select * from payments where id = ${paymentId}`;
   if (!p || !["succeeded", "partially_refunded"].includes(p.status)) throw new BookingError("not_refundable");
-  const [{ refunded }] = (await sql<{ refunded: number }[]>`select refunded_cents as refunded from payments where id = ${paymentId}`) as [{ refunded: number }];
+  const refunded = (p as PaymentRow & { refunded_cents: number }).refunded_cents;
   const amount = Math.min(amountCents, p.amount_cents - refunded);
   if (amount <= 0) throw new BookingError("already_refunded");
   const key = `refund:${paymentId}:${refunded}:${amount}`;
