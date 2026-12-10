@@ -36,7 +36,7 @@ export async function listLocations(f: LocationFilters = {}): Promise<LocationSu
 }
 
 export const getLocation = cache(async (slug: string) => {
-  const [loc] = await sql<(LocationSummary & { access_instructions: Record<string, string>; support_phone: string | null; vat_rate: string; organization_id: string })[]>`
+  const [loc] = await sql<(LocationSummary & { access_instructions: Record<string, string>; support_phone: string | null; vat_rate: string; organization_id: string; floor_plan_url: string | null })[]>`
     select l.*, coalesce(array_agg(distinct s.key) filter (where s.key is not null), '{}') as services,
       coalesce(array_agg(distinct s.universe) filter (where s.universe is not null), '{}') as universes, null::int as min_sleep_price
     from locations l left join location_services ls on ls.location_id = l.id and ls.active left join services s on s.id = ls.service_id

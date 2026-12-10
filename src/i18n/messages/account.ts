@@ -1,6 +1,106 @@
 import { defineMessages } from "../define";
 
 export default defineMessages({
-  en: {},
-  fr: {},
+  en: {
+    nav: { overview: "Wallet", bookings: "Bookings", access: "My access", subscription: "Subscription", rewards: "Rewards", invoices: "Invoices", profile: "Profile & preferences", security: "Security", privacy: "Privacy & data", notifications: "Notifications", favorites: "Favourites", sport: "Sport dashboard", support: "Support" },
+    overview: {
+      hello: "Hello {name}", title: "RIPOSE WALLET", description: "Your bookings, credits, benefits and passes in one place.",
+      upcoming: "Upcoming", noUpcoming: "Nothing planned yet.", credits: "Store credit", points: "Loyalty points", plan: "Plan", activePasses: "Active passes",
+      verifyEmail: "Please verify your email address: a link was sent to {email} (simulated email in this demo).", demoAccount: "You are using a demo account.",
+    },
+    bookings: { title: "My bookings", upcoming: "Upcoming", past: "Past", empty: "No booking yet.", reference: "Ref.", view: "View" },
+    profile: {
+      title: "Profile & preferences", firstName: "First name", lastName: "Last name", displayName: "Display name", phone: "Phone (optional)", locale: "Language", currency: "Preferred currency", timezone: "Time zone",
+      avatar: "Profile photo", avatarText: "Optional. Photo upload requires secure storage configuration (Supabase Storage / S3) and is not active yet.",
+      prefs: "Preferences", quiet: "I prefer quiet spaces", accessibleNeeds: "I need accessible (PRM) spaces", saved: "Profile updated.", phoneVerify: "Phone verification by SMS requires an SMS provider (not configured).",
+    },
+    security: {
+      title: "Security", password: "Change password", current: "Current password", new: "New password", changed: "Password changed. Other sessions were signed out.", wrong: "Current password is incorrect.",
+      mfa: "Two-step verification (TOTP)", mfaOn: "Enabled", mfaOff: "Disabled", mfaEnable: "Enable two-step verification", mfaDisable: "Disable", mfaScan: "Scan this QR code with an authenticator app (1Password, Google Authenticator, Aegis…), then enter the 6-digit code.",
+      mfaSecret: "Or enter this key manually:", mfaConfirm: "Confirm", mfaEnabled: "Two-step verification is now enabled.", mfaDisabled: "Two-step verification disabled.", mfaInvalid: "Invalid code.",
+      sessions: "Signed-in devices", current_: "This device", lastSeen: "Last activity", revoke: "Sign out", revokeAll: "Sign out all other devices", revoked: "Device signed out.",
+    },
+    privacy: {
+      title: "Privacy & personal data", consents: "Consents", consentText: "You can change your choices at any time. Service notifications (booking confirmations, access codes) are always sent.",
+      marketing_email: "News and offers by email", personalized_offers: "Personalised offers based on my bookings", analytics: "Privacy-friendly audience measurement", ai_assistant: "Allow RIPOSE AI to use my booking history to personalise suggestions",
+      save: "Save my choices", saved: "Your choices are saved.", history: "Consent history",
+      export: "Export my data", exportText: "Download a JSON file with all the personal data RIPOSE holds about you (GDPR art. 15 & 20).", exportCta: "Download my data",
+      delete: "Delete my account", deleteText: "Your account will be closed and your personal data erased or anonymised. Invoices are kept anonymised for the legal retention period (10 years in France). This cannot be undone.",
+      deleteConfirm: "Type DELETE to confirm", deleteCta: "Delete my account permanently", deleteWrong: "Please type DELETE to confirm.", activeBookings: "You still have upcoming bookings: cancel them first.",
+      retention: "Retention policy", retentionText: "Bookings and invoices: 10 years (accounting obligations). Access logs: 12 months. Support tickets: 3 years. Inactive accounts: deletion proposal after 3 years.",
+    },
+    invoices: { title: "Invoices", empty: "No invoice yet.", number: "Number", date: "Date", amount: "Amount", kind: { invoice: "Invoice", credit_note: "Credit note" }, open: "Open", print: "Print / save as PDF", seller: "Seller", buyer: "Customer", line: "Item", qty: "Qty", unit: "Unit price", vat: "VAT", sellerNote: "Seller legal details to be completed before production." },
+    notifications: { title: "Notifications", empty: "No notification.", markRead: "Mark all as read", channels: "Channels", email: "Email", push: "Push notifications", sms: "SMS", smsNotConfigured: "SMS provider not configured", pushHint: "Push notifications require this app to be installed and permission granted.", marketing: "Marketing communications", service: "Service", saved: "Preferences saved.", enablePush: "Enable push on this device", pushUnavailable: "Push sending requires VAPID keys (not configured): subscription is stored but no push is sent yet." },
+    subscription: {
+      title: "My RIPOSE PASS", none: "You have no active subscription.", choose: "See the plans", status: "Status", period: "Current period: {from} → {to}",
+      usage: "Included access this period", used: "{used} / {quota} used", credits: "Monthly credit remaining", cancel: "Cancel at end of period", cancelText: "No commitment: your benefits remain until {date}, then the subscription stops. No hidden fees.",
+      cancelled: "Your subscription will stop on {date}.", resume: "Keep my subscription", resumed: "Your subscription continues.", pending: "Payment pending.", pay: "Complete payment",
+      pastDue: "Renewal payment required. Automatic recurring billing needs Stripe Billing (not configured in this demo).", statuses: { active: "Active", pending_payment: "Awaiting payment", past_due: "Renewal due", cancelled: "Cancelled", expired: "Expired" },
+    },
+    rewards: {
+      title: "RIPOSE REWARDS", points: "Points", tier: "Level", tiers: { essential: "Essential", silver: "Silver", gold: "Gold", platinum: "Platinum" }, earn: "You earn 1 point per euro spent on confirmed bookings. Points are removed if the booking is refunded.",
+      history: "Points history", empty: "No points yet.", referral: "Invite a friend", referralText: "Share your code: your friend enters it when signing up. Referral rewards are a hypothesis being defined and are not credited yet.",
+      gift: "Gift cards", giftText: "Gift card purchase and redemption are being finalised.", reasons: { booking: "Booking", refund_reversal: "Refund", referral: "Referral", adjustment: "Adjustment", order: "Order" },
+    },
+    sport: {
+      title: "Sport dashboard", intro: "Track your training and goals. Optional and private: data stays in your account and is never shared with an employer.",
+      goals: "Goals", addGoal: "Add a goal", goalTitle: "Goal", target: "Target", unit: "Unit", current: "Progress", due: "Due date", noGoals: "No goal yet.",
+      workouts: "Training log", addWorkout: "Log a session", kind: "Activity", durationMin: "Duration (min)", intensity: "Intensity", intensities: { low: "Low", moderate: "Moderate", high: "High" }, notes: "Notes", noWorkouts: "No session logged yet.",
+      week: "Last 7 days", minutes: "{n} min", sessions: "{n} sessions", update: "Update", saved: "Saved.",
+      connectors: "Connected apps", connectorsText: "Apple Health, Health Connect, Garmin and Strava imports are planned. They require explicit consent and are not active yet.",
+      disclaimer: "Indicative information only, not medical advice. Consult a professional before starting an intense programme.",
+    },
+    favorites: { title: "Favourite locations", empty: "No favourite yet. Tap the heart on a location page." },
+  },
+  fr: {
+    nav: { overview: "Wallet", bookings: "Réservations", access: "Mon accès", subscription: "Abonnement", rewards: "Fidélité", invoices: "Factures", profile: "Profil & préférences", security: "Sécurité", privacy: "Confidentialité & données", notifications: "Notifications", favorites: "Favoris", sport: "Tableau de bord sport", support: "Assistance" },
+    overview: {
+      hello: "Bonjour {name}", title: "RIPOSE WALLET", description: "Vos réservations, crédits, avantages et titres d'accès au même endroit.",
+      upcoming: "À venir", noUpcoming: "Rien de prévu pour le moment.", credits: "Avoirs", points: "Points fidélité", plan: "Abonnement", activePasses: "Accès actifs",
+      verifyEmail: "Merci de vérifier votre adresse email : un lien a été envoyé à {email} (email simulé dans cette démo).", demoAccount: "Vous utilisez un compte de démonstration.",
+    },
+    bookings: { title: "Mes réservations", upcoming: "À venir", past: "Passées", empty: "Aucune réservation pour le moment.", reference: "Réf.", view: "Voir" },
+    profile: {
+      title: "Profil & préférences", firstName: "Prénom", lastName: "Nom", displayName: "Nom affiché", phone: "Téléphone (facultatif)", locale: "Langue", currency: "Devise préférée", timezone: "Fuseau horaire",
+      avatar: "Photo de profil", avatarText: "Facultative. L'envoi de photo nécessite la configuration d'un stockage sécurisé (Supabase Storage / S3) et n'est pas encore actif.",
+      prefs: "Préférences", quiet: "Je préfère les espaces calmes", accessibleNeeds: "J'ai besoin d'espaces accessibles (PMR)", saved: "Profil mis à jour.", phoneVerify: "La vérification du téléphone par SMS nécessite un prestataire SMS (non configuré).",
+    },
+    security: {
+      title: "Sécurité", password: "Changer de mot de passe", current: "Mot de passe actuel", new: "Nouveau mot de passe", changed: "Mot de passe modifié. Les autres sessions ont été déconnectées.", wrong: "Le mot de passe actuel est incorrect.",
+      mfa: "Validation en deux étapes (TOTP)", mfaOn: "Activée", mfaOff: "Désactivée", mfaEnable: "Activer la validation en deux étapes", mfaDisable: "Désactiver", mfaScan: "Scannez ce QR code avec une application d'authentification (1Password, Google Authenticator, Aegis…), puis saisissez le code à 6 chiffres.",
+      mfaSecret: "Ou saisissez cette clé manuellement :", mfaConfirm: "Confirmer", mfaEnabled: "La validation en deux étapes est activée.", mfaDisabled: "Validation en deux étapes désactivée.", mfaInvalid: "Code invalide.",
+      sessions: "Appareils connectés", current_: "Cet appareil", lastSeen: "Dernière activité", revoke: "Déconnecter", revokeAll: "Déconnecter tous les autres appareils", revoked: "Appareil déconnecté.",
+    },
+    privacy: {
+      title: "Confidentialité & données personnelles", consents: "Consentements", consentText: "Vous pouvez modifier vos choix à tout moment. Les notifications de service (confirmations, codes d'accès) sont toujours envoyées.",
+      marketing_email: "Actualités et offres par email", personalized_offers: "Offres personnalisées selon mes réservations", analytics: "Mesure d'audience respectueuse de la vie privée", ai_assistant: "Autoriser RIPOSE AI à utiliser mon historique de réservations pour personnaliser ses suggestions",
+      save: "Enregistrer mes choix", saved: "Vos choix sont enregistrés.", history: "Historique des consentements",
+      export: "Exporter mes données", exportText: "Téléchargez un fichier JSON contenant toutes les données personnelles que RIPOSE détient sur vous (RGPD art. 15 et 20).", exportCta: "Télécharger mes données",
+      delete: "Supprimer mon compte", deleteText: "Votre compte sera fermé et vos données personnelles effacées ou anonymisées. Les factures sont conservées anonymisées pendant la durée légale (10 ans en France). Cette action est irréversible.",
+      deleteConfirm: "Saisissez SUPPRIMER pour confirmer", deleteCta: "Supprimer définitivement mon compte", deleteWrong: "Merci de saisir SUPPRIMER pour confirmer.", activeBookings: "Vous avez encore des réservations à venir : annulez-les d'abord.",
+      retention: "Politique de conservation", retentionText: "Réservations et factures : 10 ans (obligations comptables). Journaux d'accès : 12 mois. Demandes d'assistance : 3 ans. Comptes inactifs : proposition de suppression après 3 ans.",
+    },
+    invoices: { title: "Factures", empty: "Aucune facture pour le moment.", number: "Numéro", date: "Date", amount: "Montant", kind: { invoice: "Facture", credit_note: "Avoir" }, open: "Ouvrir", print: "Imprimer / enregistrer en PDF", seller: "Vendeur", buyer: "Client", line: "Désignation", qty: "Qté", unit: "Prix unitaire", vat: "TVA", sellerNote: "Mentions légales du vendeur à compléter avant la mise en production." },
+    notifications: { title: "Notifications", empty: "Aucune notification.", markRead: "Tout marquer comme lu", channels: "Canaux", email: "Email", push: "Notifications push", sms: "SMS", smsNotConfigured: "Prestataire SMS non configuré", pushHint: "Les notifications push nécessitent l'installation de l'application et votre autorisation.", marketing: "Communications marketing", service: "Service", saved: "Préférences enregistrées.", enablePush: "Activer le push sur cet appareil", pushUnavailable: "L'envoi push nécessite des clés VAPID (non configurées) : l'abonnement est enregistré mais aucun push n'est encore envoyé." },
+    subscription: {
+      title: "Mon RIPOSE PASS", none: "Vous n'avez pas d'abonnement actif.", choose: "Voir les formules", status: "Statut", period: "Période en cours : {from} → {to}",
+      usage: "Accès inclus sur la période", used: "{used} / {quota} utilisés", credits: "Crédit mensuel restant", cancel: "Résilier en fin de période", cancelText: "Sans engagement : vos avantages restent actifs jusqu'au {date}, puis l'abonnement s'arrête. Aucun frais caché.",
+      cancelled: "Votre abonnement s'arrêtera le {date}.", resume: "Conserver mon abonnement", resumed: "Votre abonnement continue.", pending: "Paiement en attente.", pay: "Finaliser le paiement",
+      pastDue: "Paiement de renouvellement requis. La facturation récurrente automatique nécessite Stripe Billing (non configuré dans cette démo).", statuses: { active: "Actif", pending_payment: "En attente de paiement", past_due: "Renouvellement dû", cancelled: "Résilié", expired: "Expiré" },
+    },
+    rewards: {
+      title: "RIPOSE REWARDS", points: "Points", tier: "Niveau", tiers: { essential: "Essentiel", silver: "Argent", gold: "Or", platinum: "Platine" }, earn: "Vous gagnez 1 point par euro dépensé sur les réservations confirmées. Les points sont retirés en cas de remboursement.",
+      history: "Historique des points", empty: "Pas encore de points.", referral: "Parrainer un proche", referralText: "Partagez votre code : votre proche le saisit à l'inscription. Les récompenses de parrainage sont une hypothèse en cours de définition et ne sont pas encore créditées.",
+      gift: "Cartes cadeaux", giftText: "L'achat et l'utilisation des cartes cadeaux sont en cours de finalisation.", reasons: { booking: "Réservation", refund_reversal: "Remboursement", referral: "Parrainage", adjustment: "Ajustement", order: "Commande" },
+    },
+    sport: {
+      title: "Tableau de bord sport", intro: "Suivez vos entraînements et objectifs. Facultatif et privé : les données restent dans votre compte et ne sont jamais partagées avec un employeur.",
+      goals: "Objectifs", addGoal: "Ajouter un objectif", goalTitle: "Objectif", target: "Cible", unit: "Unité", current: "Progression", due: "Échéance", noGoals: "Aucun objectif.",
+      workouts: "Journal d'entraînement", addWorkout: "Enregistrer une séance", kind: "Activité", durationMin: "Durée (min)", intensity: "Intensité", intensities: { low: "Faible", moderate: "Modérée", high: "Élevée" }, notes: "Notes", noWorkouts: "Aucune séance enregistrée.",
+      week: "7 derniers jours", minutes: "{n} min", sessions: "{n} séances", update: "Mettre à jour", saved: "Enregistré.",
+      connectors: "Applications connectées", connectorsText: "Les imports Apple Santé, Health Connect, Garmin et Strava sont prévus. Ils nécessiteront votre consentement explicite et ne sont pas encore actifs.",
+      disclaimer: "Informations indicatives, pas un avis médical. Consultez un professionnel avant de commencer un programme intense.",
+    },
+    favorites: { title: "Établissements favoris", empty: "Aucun favori. Touchez le cœur sur la page d'un établissement." },
+  },
 });

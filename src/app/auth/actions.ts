@@ -9,12 +9,11 @@ import { env } from "@/server/env";
 import { sendEmail } from "@/server/adapters/email";
 import { getI18n } from "@/i18n/server";
 import { audit } from "@/server/audit";
+import { passwordOk } from "@/lib/password";
 
 export type FormState = { error?: string; ok?: string } | null;
 
 const safeNext = (n: unknown) => (typeof n === "string" && n.startsWith("/") && !n.startsWith("//") ? n : "/account");
-const WEAK = ["123456789012", "password1234", "motdepasse12", "azertyuiop12", "qwertyuiop12"];
-const passwordOk = (p: string) => p.length >= 12 && p.length <= 200 && !WEAK.includes(p.toLowerCase()) && new Set(p).size >= 5;
 
 export async function loginAction(_: FormState, form: FormData): Promise<FormState> {
   const { t } = await getI18n();

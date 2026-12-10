@@ -7,6 +7,11 @@ import { applyPromo, includedTax, resolvePrice, type PriceRule } from "@/lib/pri
 import { isOpenAt, type OpeningHours } from "@/lib/slots";
 import { addMinutes } from "@/lib/time";
 
+class DryRun extends Error {
+  constructor(public result: Quote) { super("dry_run"); }
+}
+export type Quote = { bookingId: string; totalCents: number; currency: string; reference: string; subtotalCents?: number; discountCents?: number; taxCents?: number; lines?: { serviceId: string; resourceId: string | null; sessionId: string | null; startsAt: Date; endsAt: Date; unitCents: number; totalCents: number; qty: number }[] };
+
 export class BookingError extends Error {
   constructor(public code: string, message?: string) {
     super(message ?? code);
@@ -24,6 +29,8 @@ export type ItemInput = {
   startsAt: Date;
   durationMin: number;
   quantity?: number;
+  /** server-side only: set when the access is included in the user's subscription quota */
+  priceOverrideCents?: number;
 };
 
 export type CreateBookingInput = {
@@ -36,6 +43,8 @@ export type CreateBookingInput = {
   partnerId?: string | null;
   groupSize?: number;
   recurrenceGroup?: string | null;
+  /** validate & price everything inside a transaction that is rolled back (quote) */
+  dryRun?: boolean;
 };
 
 type LocationRow = { id: string; status: string; timezone: string; currency: string; vat_rate: string; opening_hours: OpeningHours };
@@ -70,7 +79,7 @@ export async function loadPriceRules(q: Tx | typeof sql, locationId: string): Pr
  * Double booking is prevented by the `booking_items_no_overlap` exclusion constraint
  * (resource + time range including cleaning buffer); class capacity by row locking.
  */
-export async function createBooking(input: CreateBookingInput): Promise<{ bookingId: string; totalCents: number; currency: string; reference: string }> {
+export async function createBooking(input: CreateBookingInput): Promise<Quote> {
   if (!input.items.length || input.items.length > 10) throw new BookingError("invalid_items");
   await releaseExpiredHolds();
 
@@ -133,7 +142,8 @@ export async function createBooking(input: CreateBookingInput): Promise<{ bookin
         const bufferEnds = addMinutes(endsAt, res.cleaning_buffer_min ?? service.cleaning_buffer_min);
         const price = resolvePrice(rules, { serviceId: service.id, locationId: loc.id, category: res.category, durationMin: item.durationMin, quantity: 1, start: startsAt, timeZone: loc.timezone });
         if (!price) throw new BookingError("no_price");
-        prepared.push({ item, service, startsAt, endsAt, bufferEnds, unit: price.unitCents, total: price.unitCents, resourceId: res.id, sessionId: null, qty, exclusive: service.booking_mode !== "instant_access" });
+        const unit = item.priceOverrideCents ?? price.unitCents;
+        prepared.push({ item, service, startsAt, endsAt, bufferEnds, unit, total: unit, resourceId: res.id, sessionId: null, qty, exclusive: service.booking_mode !== "instant_access" });
       }
 
       const subtotal = prepared.reduce((s, p) => s + p.total, 0);
@@ -150,9 +160,13 @@ export async function createBooking(input: CreateBookingInput): Promise<{ bookin
         await tx`insert into booking_items (booking_id, service_id, resource_id, class_session_id, starts_at, ends_at, buffer_ends_at, quantity, unit_price_cents, total_cents, tax_rate, status, hold_expires_at, exclusive)
           values (${booking!.id}, ${p.service.id}, ${p.resourceId}, ${p.sessionId}, ${p.startsAt}, ${p.endsAt}, ${p.bufferEnds}, ${p.qty}, ${p.unit}, ${p.total}, ${vat}, 'held', now() + make_interval(mins => ${HOLD_MINUTES}), ${p.exclusive})`;
       }
-      return { bookingId: booking!.id, reference: booking!.reference, totalCents: total, currency: loc.currency };
+      const result: Quote = { bookingId: booking!.id, reference: booking!.reference, totalCents: total, currency: loc.currency, subtotalCents: subtotal, discountCents: discount, taxCents: tax,
+        lines: prepared.map((p) => ({ serviceId: p.service.id, resourceId: p.resourceId, sessionId: p.sessionId, startsAt: p.startsAt, endsAt: p.endsAt, unitCents: p.unit, totalCents: p.total, qty: p.qty })) };
+      if (input.dryRun) throw new DryRun(result);
+      return result;
     });
   } catch (e) {
+    if (e instanceof DryRun) return e.result;
     if (e instanceof BookingError) throw e;
     const code = (e as { code?: string }).code;
     if (code === "23P01") throw new BookingError("slot_unavailable");
