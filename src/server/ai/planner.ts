@@ -42,13 +42,40 @@ export async function chooseLocation(slug: string | null, place: string | null, 
   return best ? getLocation(best.slug) : null;
 }
 
+/** Locations worth trying when the user named none: those covering the most requested services (up to 4). */
+async function candidateLocations(needs: Need["kind"][]) {
+  const score = (services: string[], universes: string[]) => needs.filter((k) => { const key = SERVICE_FOR[k]; return key && (services.includes(key) || universes.includes(key)); }).length;
+  const list = (await listLocations()).filter((l) => l.status !== "preparing").map((l) => ({ slug: l.slug, s: score(l.services, l.universes) })).sort((a, b) => b.s - a.s);
+  const top = list[0]?.s ?? 0;
+  return list.filter((l) => l.s >= top - 1).slice(0, 4).map((l) => l.slug);
+}
+
+/** How well a plan serves the request: steps that are bookable in time first, then fewer problems. */
+const planScore = (p: Plan) => p.steps.filter((s) => !s.issue || s.issue === "order_menu" || s.issue === "on_site").length * 10 - p.steps.filter((s) => s.issue === "after_deadline" || s.issue === "no_slot" || s.issue === "unavailable_here").length;
+
 /**
  * Builds a sequential plan from REAL availability (same slot engine and price rules as the booking flow).
  * Nothing is booked here: the user confirms, items go to the cart, and checkout re-validates everything.
  */
 export async function buildPlan(intent: Intent, locationSlug: string | null, now = new Date()): Promise<Plan | null> {
-  const loc = await chooseLocation(locationSlug, intent.place, intent.needs.map((n) => n.kind));
-  if (!loc) return null;
+  const kinds = intent.needs.map((n) => n.kind);
+  if (locationSlug || intent.place) {
+    const loc = await chooseLocation(locationSlug, intent.place, kinds);
+    return loc ? planAt(loc, intent, now) : null;
+  }
+  // No place given: compare a few well-equipped locations on REAL availability (e.g. a campus closed at night
+  // loses to a 24/7 airport hub) and keep the plan where the most steps fit before the deadline.
+  let best: Plan | null = null;
+  for (const slug of await candidateLocations(kinds)) {
+    const loc = await getLocation(slug);
+    if (!loc) continue;
+    const plan = await planAt(loc, intent, now);
+    if (!best || planScore(plan) > planScore(best)) best = plan;
+  }
+  return best;
+}
+
+async function planAt(loc: NonNullable<Awaited<ReturnType<typeof getLocation>>>, intent: Intent, now: Date): Promise<Plan> {
   const services = await servicesAt(loc.id);
   const steps: PlanStep[] = [];
   const latestEnd = intent.deadlineMin ? new Date(now.getTime() + (intent.deadlineMin - DEPARTURE_MARGIN_MIN) * 60_000) : null;
