@@ -1,9 +1,12 @@
+import { errKey } from "@/i18n/errors";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/i18n/server";
 import { requireUser } from "@/server/auth";
 import { withUser } from "@/server/db";
 import { cancellationPolicy } from "@/server/booking";
+import { integrations } from "@/server/env";
+import { SimulationBadge } from "@/components/simulation-badge";
 import { Alert, Badge, Card, Field, PageHeader, Select, Textarea } from "@/components/ui/primitives";
 import { buttonVariants } from "@/components/ui/button";
 import { ActionForm, SubmitButton } from "@/components/forms";
@@ -48,7 +51,16 @@ export default async function BookingDetail({ params, searchParams }: { params: 
       <div className="mb-6 space-y-3">
         {sp.paid && b.status === "confirmed" && <Alert tone="success">{t("booking.detail.paid")}</Alert>}
         {sp.ended && <Alert tone="success">{t("access.cabin.endDone")}</Alert>}
-        {sp.error && <Alert tone="danger">{t(`common.errors.${sp.error}`)}</Alert>}
+        {sp.cancelled && b.status === "cancelled" && (
+          <Alert tone="success">
+            {[t("booking.detail.cancelled"),
+              sp.refunded && Number(sp.refunded) > 0 ? t("booking.detail.refunded", { amount: formatMoney(Number(sp.refunded), b.currency, locale) }) : "",
+              sp.refundPending ? t("booking.detail.refundPending") : "",
+              sp.noRefund ? t("booking.detail.noRefund") : ""].filter(Boolean).join(" ")}
+            {sp.refunded && !integrations.stripe && <span className="ml-2 inline-block align-middle"><SimulationBadge label={t("common.simulation.payment")} /></span>}
+          </Alert>
+        )}
+        {sp.error && <Alert tone="danger">{t(errKey(sp.error))}</Alert>}
         {b.status === "pending_payment" && b.hold_expires_at && <Alert tone="warning">{t("booking.detail.holdExpires", { time: formatTime(b.hold_expires_at, locale, b.timezone) })}</Alert>}
       </div>
 

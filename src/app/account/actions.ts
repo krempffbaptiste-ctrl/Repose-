@@ -1,4 +1,5 @@
 "use server";
+import { errKey } from "@/i18n/errors";
 import { captureError } from "@/server/observability";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
@@ -22,7 +23,7 @@ export type FormState = { error?: string; ok?: string } | null;
 const POLICY_VERSION = "2026-12";
 const errMsg = async (e: unknown) => {
   const { t } = await getI18n();
-  if (e instanceof BookingError) return t(`common.errors.${e.code}`);
+  if (e instanceof BookingError) return t(errKey(e.code));
   void captureError(e, { kind: "action" });
   return t("common.errors.generic");
 };
@@ -38,14 +39,18 @@ export async function payBookingAction(form: FormData) {
 
 export async function cancelBookingAction(_: FormState, form: FormData): Promise<FormState> {
   const u = await requireUser();
-  const { t, locale } = await getI18n();
   const id = String(form.get("bookingId"));
+  let r: Awaited<ReturnType<typeof cancelBooking>>;
   try {
-    const r = await cancelBooking(u.id, id);
-    const [b] = await withUser(u.id, (tx) => tx<{ currency: string }[]>`select currency from bookings where id = ${id}`);
-    revalidatePath(`/account/bookings/${id}`);
-    return { ok: [t("booking.detail.cancelled"), r.refundedCents ? t("booking.detail.refunded", { amount: formatMoney(r.refundedCents, b?.currency ?? "EUR", locale) }) : r.refundFailed ? t("booking.detail.refundPending") : r.refundable ? "" : t("booking.detail.noRefund")].filter(Boolean).join(" ") };
+    r = await cancelBooking(u.id, id);
   } catch (e) { return { error: await errMsg(e) }; }
+  revalidatePath(`/account/bookings/${id}`);
+  // the cancel card disappears once the booking is cancelled: confirm at page level instead
+  const q = new URLSearchParams({ cancelled: "1" });
+  if (r.refundedCents) q.set("refunded", String(r.refundedCents));
+  if (r.refundFailed) q.set("refundPending", "1");
+  if (!r.refundedCents && !r.refundFailed && !r.refundable) q.set("noRefund", "1");
+  redirect(`/account/bookings/${id}?${q}`);
 }
 
 export async function reviewAction(_: FormState, form: FormData): Promise<FormState> {

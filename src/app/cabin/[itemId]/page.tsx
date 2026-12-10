@@ -1,3 +1,4 @@
+import { errKey } from "@/i18n/errors";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getI18n } from "@/i18n/server";
@@ -26,7 +27,7 @@ export default async function CabinPage({ params, searchParams }: { params: Prom
         <div><h1 className="font-display text-3xl">{L("title")}</h1><p className="text-sm text-muted">{s.resource_name} · {s.location_name}</p></div>
         <SimulationBadge label={t("common.simulation.iot")} />
       </div>
-      {error && <div className="mt-4"><Alert tone="danger">{t(`common.errors.${error}`)}</Alert></div>}
+      {error && <div className="mt-4"><Alert tone="danger">{t(errKey(error))}</Alert></div>}
       {!live ? <div className="mt-6"><Alert tone="warning">{L("notActive")}</Alert></div> : (
         <div className="mt-6 space-y-6">
           <CabinPanel itemId={itemId} initial={{ ...defaultCabinState, ...s.device_state }} endsAt={s.ends_at.toISOString()} sounds={s.sound_profiles} timeZone={s.timezone}

@@ -18,7 +18,7 @@ export const SLOT_STEP_MIN = 15;
 
 export type PractitionerRow = {
   id: string; display_name: string; profession: string; bio: Record<string, string>; languages: string[]; fee_cents: number; currency: string;
-  consultation_min: number; is_demo: boolean; location_id: string | null; location_name: string | null; location_slug: string | null; city: string | null; timezone: string | null; location_status: string | null;
+  consultation_min: number; is_demo: boolean; location_id: string | null; location_name: string | null; location_slug: string | null; city: string | null; country_code: string | null; timezone: string | null; location_status: string | null;
 };
 
 /** Public search — only verified practitioners (explicit filter; same rule as the RLS policy). */
@@ -27,7 +27,7 @@ export async function searchPractitioners(f: { profession?: string; location?: s
   const q = f.q?.trim().slice(0, 60) || null;
   return sql<PractitionerRow[]>`
     select p.id, p.display_name, p.profession, p.bio, p.languages, p.fee_cents, p.currency, p.consultation_min, p.is_demo,
-      l.id as location_id, l.name as location_name, l.slug as location_slug, l.city, l.timezone, l.status as location_status
+      l.id as location_id, l.name as location_name, l.slug as location_slug, l.city, l.country_code, l.timezone, l.status as location_status
     from practitioners p left join locations l on l.id = p.location_id
     where p.verification_status = 'verified'
       and (${prof}::text is null or p.profession = ${prof})
@@ -41,7 +41,7 @@ export async function getPractitioner(id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
   const [p] = await sql<PractitionerRow[]>`
     select p.id, p.display_name, p.profession, p.bio, p.languages, p.fee_cents, p.currency, p.consultation_min, p.is_demo,
-      l.id as location_id, l.name as location_name, l.slug as location_slug, l.city, l.timezone, l.status as location_status
+      l.id as location_id, l.name as location_name, l.slug as location_slug, l.city, l.country_code, l.timezone, l.status as location_status
     from practitioners p left join locations l on l.id = p.location_id where p.id = ${id} and p.verification_status = 'verified'`;
   if (!p) return null;
   const verifs = await sql<{ document_kind: string; status: string; reviewed_at: Date | null }[]>`
@@ -112,11 +112,11 @@ export async function bookAppointment(userId: string, practitionerId: string, st
   }
 }
 
-export type AppointmentRow = { id: string; starts_at: Date; ends_at: Date; status: string; price_cents: number; currency: string; practitioner_name: string; profession: string; location_name: string; location_slug: string; timezone: string; is_demo: boolean };
+export type AppointmentRow = { id: string; starts_at: Date; ends_at: Date; status: string; price_cents: number; currency: string; practitioner_name: string; profession: string; location_name: string; location_slug: string; country_code: string; timezone: string; is_demo: boolean };
 
 export async function myAppointments(userId: string) {
   return withUser(userId, (tx) => tx<AppointmentRow[]>`
-    select a.id, a.starts_at, a.ends_at, a.status, a.price_cents, a.currency, p.display_name as practitioner_name, p.profession, l.name as location_name, l.slug as location_slug, l.timezone, p.is_demo
+    select a.id, a.starts_at, a.ends_at, a.status, a.price_cents, a.currency, p.display_name as practitioner_name, p.profession, l.name as location_name, l.slug as location_slug, l.country_code, l.timezone, p.is_demo
     from appointments a join practitioners p on p.id = a.practitioner_id join locations l on l.id = a.location_id
     where a.patient_id = ${userId} order by a.starts_at desc limit 100`);
 }

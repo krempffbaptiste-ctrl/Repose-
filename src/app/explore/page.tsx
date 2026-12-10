@@ -8,7 +8,10 @@ import { LocationCard } from "@/components/locations/location-card";
 import { UNIVERSES } from "@/lib/universes";
 import { sql } from "@/server/db";
 
-export const metadata: Metadata = { title: "Explorer le réseau", description: "Carte et recherche des établissements RIPOSE." };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t("explore.title"), description: t("explore.description") };
+}
 
 export default async function ExplorePage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const { t, locale } = await getI18n();

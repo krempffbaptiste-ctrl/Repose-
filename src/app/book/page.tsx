@@ -1,3 +1,4 @@
+import { errKey } from "@/i18n/errors";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -14,7 +15,10 @@ import { zonedToUtc } from "@/lib/time";
 import { addToCartAction, bookNowAction, joinWaitlistAction } from "./actions";
 import { createBooking, BookingError } from "@/server/booking";
 
-export const metadata: Metadata = { title: "Réserver", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t("common.nav.book"), robots: { index: false } };
+}
 type SP = Record<string, string | undefined>;
 
 function qs(sp: SP, patch: SP) {
@@ -26,7 +30,7 @@ function qs(sp: SP, patch: SP) {
 function Steps({ current, t }: { current: number; t: (k: string) => string }) {
   const steps = ["location", "service", "slot", "summary"];
   return (
-    <ol className="mb-8 flex flex-wrap gap-2 text-sm" aria-label="Étapes">
+    <ol className="mb-8 flex flex-wrap gap-2 text-sm" aria-label={t("common.nav.steps")}>
       {steps.map((s, i) => (
         <li key={s} aria-current={i === current ? "step" : undefined} className={cn("flex items-center gap-2 rounded-full px-3 py-1.5", i === current ? "bg-primary text-primary-foreground" : i < current ? "bg-accent-soft text-accent" : "bg-surface-2 text-muted")}>
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-background/20 text-xs">{i < current ? <Check className="h-3 w-3" aria-hidden /> : i + 1}</span>
@@ -107,7 +111,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
 
   const today = todayIn(loc.timezone);
   const date = sp.date && sp.date >= today ? sp.date : today;
-  const errorMsg = sp.error ? t(`common.errors.${sp.error}`) : null;
+  const errorMsg = sp.error ? t(errKey(sp.error)) : null;
   const serviceHeader = (
     <div className="mb-6">
       <p className="text-xs font-semibold tracking-[0.16em] text-accent">{t(`common.universes.${service.universe}`)}</p>
@@ -237,7 +241,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
               <dt className="text-muted">{t("common.labels.duration")}</dt><dd>{formatDuration(duration, locale)}</dd>
             </dl>
             {service.cleaning_buffer_min > 0 && <p className="mt-3 text-xs text-muted">{t("booking.slot.buffer", { n: service.cleaning_buffer_min })}</p>}
-            {qErr && <div className="mt-4"><Alert tone="danger">{t(`common.errors.${qErr}`)}</Alert></div>}
+            {qErr && <div className="mt-4"><Alert tone="danger">{t(errKey(qErr))}</Alert></div>}
             <form method="get" className="mt-6 flex items-end gap-2">
               {Object.entries(sp).filter(([k, v]) => v && k !== "promo" && k !== "error").map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
               <div className="flex-1"><Label htmlFor="promo">{t("booking.summary.promo")}</Label><Input id="promo" name="promo" defaultValue={sp.promo ?? ""} maxLength={40} /></div>

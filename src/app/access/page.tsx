@@ -9,7 +9,10 @@ import { buttonVariants } from "@/components/ui/button";
 import { SimulationBadge } from "@/components/simulation-badge";
 import { formatDateTime } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Mon accès", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t("access.title"), robots: { index: false } };
+}
 
 export default async function AccessPage() {
   const { t, locale } = await getI18n();

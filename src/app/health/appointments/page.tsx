@@ -1,3 +1,5 @@
+import { emergencyKey } from "@/lib/emergency";
+import { errKey } from "@/i18n/errors";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getI18n } from "@/i18n/server";
@@ -46,8 +48,9 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
       <div className="mb-6 space-y-3">
         {sp.booked && <Alert tone="success">{t("health.appointments.booked")}</Alert>}
         {sp.cancelled && <Alert tone="success">{t("health.appointments.cancelled")}</Alert>}
-        {sp.error && <Alert tone="danger">{t(`common.errors.${sp.error}`)}</Alert>}
-        <Alert tone="warning">{t("health.universe.emergency")}</Alert>
+        {sp.error && <Alert tone="danger">{t(errKey(sp.error))}</Alert>}
+        {[...new Set(all.map((a) => emergencyKey(a.country_code)))].map((k) => <Alert key={k} tone="warning">{t(k)}</Alert>)}
+        {!all.length && <Alert tone="warning">{t("health.universe.emergency")}</Alert>}
       </div>
       {!all.length && <EmptyState title={t("health.appointments.empty")} />}
       {upcoming.length > 0 && <><h2 className="mb-3 font-display text-xl">{t("health.appointments.upcoming")}</h2><ul className="mb-8 space-y-3">{upcoming.map((a) => row(a, a.starts_at.getTime() > now))}</ul></>}

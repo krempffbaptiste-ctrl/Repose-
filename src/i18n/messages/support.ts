@@ -28,7 +28,7 @@ export default defineMessages({
     page: {
       title: "Help & support", description: "We are here to help. Create a ticket and a human will answer you.",
       newTicket: "New request", category: "Topic", subject: "Subject", message: "Message", booking: "Related booking (optional)", email: "Your email",
-      submit: "Send request", sent: "Your request {ref} has been recorded. You will receive an answer by email.", myTickets: "My requests", noTickets: "You have no request yet.",
+      submit: "Send request", emailSimulated: "(Demo: email sending is simulated — your answer will appear under “My requests”.)", sent: "Your request {ref} has been recorded. You will receive an answer by email.", myTickets: "My requests", noTickets: "You have no request yet.",
       loginHint: "Sign in to follow your requests and link a booking.", reply: "Reply", status: { open: "Open", pending_customer: "Waiting for you", resolved: "Resolved", closed: "Closed" },
       ticket: "Request {ref}", staff: "RIPOSE team", you: "You", inbox: "Support inbox", inboxEmpty: "No open request.", resolve: "Mark as resolved", reopen: "Reopen", replied: "Message sent.",
       lostText: "Lost something? Create a “Lost item” request with the location and time: found items are kept 90 days.", refundText: "Refunds follow the cancellation policy; exceptional cases are reviewed by a human.",
@@ -44,7 +44,7 @@ export default defineMessages({
     page: {
       title: "Aide & assistance", description: "Nous sommes là pour vous aider. Créez une demande et une personne de l'équipe vous répondra.",
       newTicket: "Nouvelle demande", category: "Sujet", subject: "Objet", message: "Message", booking: "Réservation concernée (facultatif)", email: "Votre email",
-      submit: "Envoyer la demande", sent: "Votre demande {ref} a bien été enregistrée. Vous recevrez une réponse par email.", myTickets: "Mes demandes", noTickets: "Vous n'avez encore aucune demande.",
+      submit: "Envoyer la demande", emailSimulated: "(Démo : l'envoi d'emails est simulé — la réponse apparaîtra dans « Mes demandes ».)", sent: "Votre demande {ref} a bien été enregistrée. Vous recevrez une réponse par email.", myTickets: "Mes demandes", noTickets: "Vous n'avez encore aucune demande.",
       loginHint: "Connectez-vous pour suivre vos demandes et lier une réservation.", reply: "Répondre", status: { open: "Ouverte", pending_customer: "En attente de votre réponse", resolved: "Résolue", closed: "Clôturée" },
       ticket: "Demande {ref}", staff: "Équipe RIPOSE", you: "Vous", inbox: "Boîte de réception support", inboxEmpty: "Aucune demande ouverte.", resolve: "Marquer comme résolue", reopen: "Rouvrir", replied: "Message envoyé.",
       lostText: "Vous avez perdu un objet ? Créez une demande « Objet perdu » en indiquant le lieu et l'heure : les objets trouvés sont conservés 90 jours.", refundText: "Les remboursements suivent la politique d'annulation ; les cas exceptionnels sont étudiés par un humain.",

@@ -44,7 +44,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Header />
         <main id="main" tabIndex={-1} className="focus:outline-none">{children}</main>
         <Footer />
-        <BottomNav labels={{ home: t("common.mobile.home"), explore: t("common.mobile.explore"), book: t("common.mobile.book"), access: t("common.mobile.access"), profile: t("common.mobile.profile") }} />
+        <BottomNav labels={{ home: t("common.mobile.home"), explore: t("common.mobile.explore"), book: t("common.mobile.book"), access: t("common.mobile.access"), profile: t("common.mobile.profile"), nav: t("common.nav.mobileNav") }} />
         {!consent && <CookieBanner privacyHref="/legal/cookies" labels={{ title: t("common.cookie.title"), text: t("common.cookie.text"), accept: t("common.cookie.accept"), refuse: t("common.cookie.refuse") }} />}
         <SwRegister />
       </body>

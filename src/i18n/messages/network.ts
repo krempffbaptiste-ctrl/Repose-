@@ -2,7 +2,7 @@ import { defineMessages } from "../define";
 
 export default defineMessages({
   en: {
-    form: { fullName: "Full name", email: "Email", company: "Company (optional)", country: "Country", city: "City / target area", message: "Your project", consent: "I agree that RIPOSE processes this information to answer my request (kept 3 years maximum, see privacy policy).", submit: "Send my application", sent: "Thank you. Your request has been recorded; the team will reply by email.", error: "Please fill in the required fields and accept the processing of your data.", kind: "You are" },
+    form: { fullName: "Full name", email: "Email", company: "Company (optional)", country: "Country", city: "City / target area", message: "Your project", consent: "I agree that RIPOSE processes this information to answer my request (kept 3 years maximum, see privacy policy).", submit: "Send my application", submitInvestor: "Request the investor pack", submitBusiness: "Request a pilot", submitPartner: "Send my request", sent: "Thank you. Your request has been recorded; the team will reply by email.", error: "Please fill in the required fields and accept the processing of your data.", kind: "You are" },
     franchise: {
       eyebrow: "OPEN A RIPOSE", title: "Open a RIPOSE in your city", lead: "RIPOSE is preparing a franchise and licence model to bring rest, work, wellness and essential services to airports, stations, campuses and city centres.",
       status: "The franchise model is being designed: no franchise contract is offered yet. Applications help us prioritise territories.",
@@ -22,7 +22,7 @@ export default defineMessages({
     },
   },
   fr: {
-    form: { fullName: "Nom complet", email: "Email", company: "Société (facultatif)", country: "Pays", city: "Ville / zone visée", message: "Votre projet", consent: "J'accepte que RIPOSE traite ces informations pour répondre à ma demande (conservation 3 ans maximum, voir la politique de confidentialité).", submit: "Envoyer ma candidature", sent: "Merci. Votre demande est enregistrée ; l'équipe vous répondra par email.", error: "Merci de remplir les champs obligatoires et d'accepter le traitement de vos données.", kind: "Vous êtes" },
+    form: { fullName: "Nom complet", email: "Email", company: "Société (facultatif)", country: "Pays", city: "Ville / zone visée", message: "Votre projet", consent: "J'accepte que RIPOSE traite ces informations pour répondre à ma demande (conservation 3 ans maximum, voir la politique de confidentialité).", submit: "Envoyer ma candidature", submitInvestor: "Demander le dossier investisseur", submitBusiness: "Demander un pilote", submitPartner: "Envoyer ma demande", sent: "Merci. Votre demande est enregistrée ; l'équipe vous répondra par email.", error: "Merci de remplir les champs obligatoires et d'accepter le traitement de vos données.", kind: "Vous êtes" },
     franchise: {
       eyebrow: "OUVRIR UN RIPOSE", title: "Ouvrez un RIPOSE dans votre ville", lead: "RIPOSE prépare un modèle de franchise et de licence pour apporter repos, travail, bien-être et services essentiels dans les aéroports, gares, campus et centres-villes.",
       status: "Le modèle de franchise est en cours de conception : aucun contrat de franchise n'est encore proposé. Les candidatures nous aident à prioriser les territoires.",

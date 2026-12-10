@@ -7,7 +7,10 @@ import { Field, Input } from "@/components/ui/primitives";
 import { loginAction } from "../actions";
 import { OAuthButtons } from "../oauth";
 
-export const metadata: Metadata = { title: "Connexion", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t("common.nav.login"), robots: { index: false } };
+}
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { t } = await getI18n();

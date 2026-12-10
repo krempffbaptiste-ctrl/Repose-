@@ -18,6 +18,8 @@
 | `CRON_SECRET` | yes (≥ 32 chars) | Without it, `/api/cron/tick` returns 503 in production. |
 | `ALLOW_DEMO_ACCOUNTS` | defaults to `false` in prod | Keep `false` in public production. |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | for live payments | Both are needed, otherwise sandbox. |
+| `ALLOW_SANDBOX_PAYMENTS` | defaults to `false` in prod | Without Stripe, a production build refuses to start a payment unless this is `true` (demo/preview deployments only; no money moves). |
+| `CLIENT_IP_HEADER` | recommended | Header your host sets with the real client IP (Vercel: `x-real-ip`). Empty = right-most `X-Forwarded-For` hop. Used by rate limits. |
 | `RESEND_API_KEY`, `EMAIL_FROM` | for real email | Otherwise emails are stored as `simulated` in `email_outbox`. |
 | `AI_PROVIDER` (`local`/`anthropic`), `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | optional | External AI is used only with user consent. Other providers need an adapter. |
 | `SENTRY_DSN` | optional | Error monitoring with data scrubbing (`src/server/observability.ts`). |

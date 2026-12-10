@@ -1,3 +1,5 @@
+import { SimulationBadge } from "@/components/simulation-badge";
+import { integrations } from "@/server/env";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
@@ -17,6 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const KINDS = ["toilet", "shower", "locker_room"] as const;
+
+/** Spending monthly credits at checkout is planned (FEATURES_STATUS: plan_credits) — flagged wherever credits are listed. */
+const CREDIT_RE = /cr[ée]dit/i;
 
 export default async function PassPage({ searchParams }: { searchParams: Promise<{ error?: string; activated?: string }> }) {
   const sp = await searchParams;
@@ -39,6 +44,7 @@ export default async function PassPage({ searchParams }: { searchParams: Promise
       <Container className="py-12">
         <div className="space-y-3">
           <Alert tone="warning">{t("pass.hypothesis")}</Alert>
+          {!integrations.stripe && <SimulationBadge label={t("common.simulation.payment")} />}
           {sp.error && <Alert tone="danger">{t(`pass.errors.${errKey}`)}</Alert>}
           {sp.activated && <Alert tone="success">{t("pass.activated")}</Alert>}
           {current && <Alert>{t("pass.current")} : <strong>{current.key.toUpperCase()}</strong> — <Link href="/account/subscription" className="underline underline-offset-4">{t("pass.manage")}</Link></Alert>}
@@ -52,7 +58,7 @@ export default async function PassPage({ searchParams }: { searchParams: Promise
               <li key={p.key} id={`plan-${p.key}`} className={cn("flex scroll-mt-24 flex-col rounded-[1.5rem] border p-6", featured ? "border-night bg-night text-ivory" : "border-border bg-surface")}>
                 <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-semibold tracking-[0.18em]">{tr(p.name, locale)}</h2><Badge tone={featured ? "sand" : "neutral"}>{t(`pass.audience.${p.audience}`)}</Badge></div>
                 <p className="mt-4 font-display text-4xl">{price(p)}{p.price_cents > 0 && <span className="text-sm opacity-70"> {t("pass.perMonth")}</span>}</p>
-                <ul className="mt-5 flex-1 space-y-2 text-sm">{(p.benefits[locale] ?? p.benefits.en ?? []).map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />{b}</li>)}</ul>
+                <ul className="mt-5 flex-1 space-y-2 text-sm">{(p.benefits[locale] ?? p.benefits.en ?? []).map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span>{b}{CREDIT_RE.test(b) && <> <Badge tone={featured ? "sand" : "warning"}>{t("common.comingSoon")}</Badge></>}</span></li>)}</ul>
                 {p.audience === "student" && <p className="mt-3 text-xs opacity-80">{t("pass.studentNote")}</p>}
                 {p.audience === "business" && <p className="mt-3 text-xs opacity-80">{t("pass.businessNote")} <Link href="/business" className="underline">{t("pass.seeBusiness")}</Link></p>}
                 <div className="mt-6">
@@ -72,7 +78,7 @@ export default async function PassPage({ searchParams }: { searchParams: Promise
             <thead><tr className="border-b border-border text-left"><th scope="col" className="p-3">{t("pass.feature")}</th>{plans.map((p) => <th key={p.key} scope="col" className="p-3">{tr(p.name, locale)}</th>)}</tr></thead>
             <tbody>
               <tr className="border-b border-border"><th scope="row" className="p-3 text-left font-normal text-muted">{t("pass.price")}</th>{plans.map((p) => <td key={p.key} className="p-3">{price(p)}</td>)}</tr>
-              <tr className="border-b border-border"><th scope="row" className="p-3 text-left font-normal text-muted">{t("pass.credits")}</th>{plans.map((p) => <td key={p.key} className="p-3">{p.monthly_credit_cents ? formatMoney(p.monthly_credit_cents, p.currency, locale) : t("pass.none")}</td>)}</tr>
+              <tr className="border-b border-border"><th scope="row" className="p-3 text-left font-normal text-muted">{t("pass.credits")} <Badge tone="warning">{t("common.comingSoon")}</Badge></th>{plans.map((p) => <td key={p.key} className="p-3">{p.monthly_credit_cents ? formatMoney(p.monthly_credit_cents, p.currency, locale) : t("pass.none")}</td>)}</tr>
               <tr className="border-b border-border"><th scope="row" className="p-3 text-left font-normal text-muted">{t("pass.discount")}</th>{plans.map((p) => <td key={p.key} className="p-3">{p.discount_pct ? `−${p.discount_pct} %` : t("pass.none")}</td>)}</tr>
               {KINDS.map((k) => <tr key={k} className="border-b border-border"><th scope="row" className="p-3 text-left font-normal text-muted">{t("pass.included")} — {t(`access.kind.${k}`)}</th>{plans.map((p) => <td key={p.key} className="p-3">{p.included_access[k]?.per_month ?? t("pass.none")}</td>)}</tr>)}
               <tr><th scope="row" className="p-3 text-left font-normal text-muted">{t("pass.priority")}</th>{plans.map((p) => <td key={p.key} className="p-3">{p.priority_booking ? t("pass.yes") : t("pass.no")}</td>)}</tr>

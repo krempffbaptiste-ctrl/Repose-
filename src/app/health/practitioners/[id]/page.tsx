@@ -1,3 +1,5 @@
+import { emergencyKey } from "@/lib/emergency";
+import { errKey as errorKey } from "@/i18n/errors";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -34,7 +36,7 @@ export default async function PractitionerPage({ params, searchParams }: Params)
   const slots = await practitionerSlots(p.id, date);
   const chosen = sp.start ? slots.find((s) => s.start.toISOString() === new Date(sp.start!).toISOString()) : undefined;
   const consent = user ? await hasHealthConsent(user.id) : false;
-  const errKey = sp.error ? (["consent_required", "forbidden"].includes(sp.error) ? `health.errors.${sp.error}` : `common.errors.${sp.error}`) : null;
+  const errKey = sp.error ? (["consent_required", "forbidden"].includes(sp.error) ? `health.errors.${sp.error}` : errorKey(sp.error)) : null;
   const langName = (l: string) => { try { return new Intl.DisplayNames([locale], { type: "language" }).of(l) ?? l; } catch { return l; } };
   const qs = (o: Record<string, string>) => `?${new URLSearchParams(o).toString()}`;
 
@@ -45,7 +47,7 @@ export default async function PractitionerPage({ params, searchParams }: Params)
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">{t(`health.professions.${p.profession}`)}</p>
           <h1 className="mt-2 font-display text-4xl">{p.display_name}</h1>
-          <div className="mt-3 flex flex-wrap gap-2"><Badge tone="success">{t("health.search.verified")}</Badge>{p.is_demo && <Badge tone="sand">{t("health.search.demo")}</Badge>}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{p.is_demo ? <Badge tone="sand">{t("health.search.verifiedDemo")}</Badge> : <Badge tone="success">{t("health.search.verified")}</Badge>}{p.is_demo && <Badge tone="sand">{t("health.search.demo")}</Badge>}</div>
           {p.is_demo && <div className="mt-4"><Alert>{t("health.profile.demoNote")}</Alert></div>}
           <h2 className="mt-8 font-display text-xl">{t("health.profile.about")}</h2>
           <p className="mt-2 whitespace-pre-line text-muted">{tr(p.bio, locale) || "—"}</p>
@@ -55,9 +57,9 @@ export default async function PractitionerPage({ params, searchParams }: Params)
             <div><dt className="text-muted">{t("common.labels.duration")}</dt><dd>{t("health.search.consultation", { min: p.consultation_min })}</dd></div>
             <div><dt className="text-muted">{t("common.labels.price")}</dt><dd>{formatMoney(p.fee_cents, p.currency, locale)}</dd></div>
           </dl>
-          <h2 className="mt-8 font-display text-xl">{t("health.profile.verifications")}</h2>
-          <ul className="mt-2 space-y-1 text-sm">{p.verifications.map((v, i) => <li key={i}>✓ {t(`health.profile.docKinds.${v.document_kind}`)}{v.reviewed_at ? ` — ${t("health.profile.verifiedOn", { date: formatDateTime(v.reviewed_at, locale, tz, { day: "numeric", month: "long", year: "numeric" }) })}` : ""}</li>)}</ul>
-          <div className="mt-8 space-y-3"><Alert tone="warning" title={t("health.universe.emergencyTitle")}>{t("health.universe.emergency")}</Alert><Alert>{t("health.universe.payOnSite")}</Alert></div>
+          <h2 className="mt-8 font-display text-xl">{t(p.is_demo ? "health.profile.verificationsDemo" : "health.profile.verifications")}</h2>
+          <ul className="mt-2 space-y-1 text-sm">{p.verifications.map((v, i) => <li key={i}>{p.is_demo ? "• " : "✓ "}{t(`health.profile.docKinds.${v.document_kind}`)}{v.reviewed_at && !p.is_demo ? ` — ${t("health.profile.verifiedOn", { date: formatDateTime(v.reviewed_at, locale, tz, { day: "numeric", month: "long", year: "numeric" }) })}` : ""}</li>)}</ul>
+          <div className="mt-8 space-y-3"><Alert tone="warning" title={t("health.universe.emergencyTitle")}>{t(emergencyKey(p.country_code))}</Alert><Alert>{t("health.universe.payOnSite")}</Alert></div>
         </div>
 
         <Card className="h-fit p-5 lg:sticky lg:top-24">

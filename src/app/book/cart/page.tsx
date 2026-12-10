@@ -1,3 +1,4 @@
+import { errKey } from "@/i18n/errors";
 import Link from "next/link";
 import { getI18n } from "@/i18n/server";
 import { readCart } from "@/server/cart";
@@ -16,7 +17,7 @@ export default async function CartPage({ searchParams }: { searchParams: Promise
   const sp = await searchParams;
   const cart = await readCart();
   const user = await getCurrentUser();
-  const err = sp.error ? (sp.error === "oneLocation" ? t("booking.cart.oneLocation") : t(`common.errors.${sp.error}`)) : null;
+  const err = sp.error ? (sp.error === "oneLocation" ? t("booking.cart.oneLocation") : t(errKey(sp.error))) : null;
   if (!cart) return <Container className="py-10"><PageHeader title={t("booking.cart.title")} />{err && <Alert tone="danger">{err}</Alert>}<EmptyState title={t("booking.cart.empty")} action={<Link href="/book" className={buttonVariants()}>{t("common.nav.book")}</Link>} /></Container>;
   const [loc] = await sql<{ name: string; timezone: string; currency: string }[]>`select name, timezone, currency from locations where id = ${cart.locationId}`;
   const svc = await sql<{ id: string; name: Record<string, string> }[]>`select id, name from services where id = any(${cart.items.map((i) => i.serviceId)}::uuid[])`;
@@ -32,7 +33,7 @@ export default async function CartPage({ searchParams }: { searchParams: Promise
     <Container className="py-10">
       <PageHeader title={t("booking.cart.title")} description={`${loc?.name} · ${t("booking.cart.items", { n: cart.items.length })}`} />
       {sp.added && <div className="mb-4"><Alert tone="success">{t("booking.cart.added")}</Alert></div>}
-      {(err || qErr) && <div className="mb-4"><Alert tone="danger">{err ?? t(`common.errors.${qErr}`)}</Alert></div>}
+      {(err || qErr) && <div className="mb-4"><Alert tone="danger">{err ?? t(errKey(qErr))}</Alert></div>}
       <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
         <ul className="space-y-3">
           {cart.items.map((it, i) => (

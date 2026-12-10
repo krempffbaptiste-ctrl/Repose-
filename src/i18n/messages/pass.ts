@@ -2,7 +2,7 @@ import { defineMessages } from "../define";
 
 export default defineMessages({
   en: {
-    eyebrow: "RIPOSE PASS", title: "One pass for rest, work and movement", lead: "Monthly credits, member discounts and bounded access quotas. No commitment, cancel at any time from your account.",
+    eyebrow: "RIPOSE PASS", title: "One pass for rest, work and movement", lead: "Member discounts and bounded access quotas (monthly credits coming soon). No commitment, cancel at any time from your account.",
     hypothesis: "These plans and prices are commercial hypotheses under study. They may change before launch and are shown here to test the offer.",
     perMonth: "/ month", free: "Free", subscribe: "Choose {plan}", current: "Your current plan", loginToSubscribe: "Sign in to subscribe", manage: "Manage my subscription",
     compare: "Compare plans", feature: "Feature", price: "Monthly price", credits: "Monthly credits", discount: "Member discount", priority: "Priority booking", included: "Included access per month",
@@ -20,7 +20,7 @@ export default defineMessages({
     },
   },
   fr: {
-    eyebrow: "RIPOSE PASS", title: "Un seul pass pour se reposer, travailler et bouger", lead: "Crédits mensuels, réductions membres et quotas d'accès plafonnés. Sans engagement, résiliable à tout moment depuis votre compte.",
+    eyebrow: "RIPOSE PASS", title: "Un seul pass pour se reposer, travailler et bouger", lead: "Réductions membres et quotas d'accès plafonnés (crédits mensuels bientôt disponibles). Sans engagement, résiliable à tout moment depuis votre compte.",
     hypothesis: "Ces formules et ces prix sont des hypothèses commerciales à l'étude. Ils peuvent évoluer avant le lancement et sont présentés ici pour tester l'offre.",
     perMonth: "/ mois", free: "Gratuit", subscribe: "Choisir {plan}", current: "Votre formule actuelle", loginToSubscribe: "Se connecter pour s'abonner", manage: "Gérer mon abonnement",
     compare: "Comparer les formules", feature: "Caractéristique", price: "Prix mensuel", credits: "Crédits mensuels", discount: "Réduction membre", priority: "Réservation prioritaire", included: "Accès inclus par mois",

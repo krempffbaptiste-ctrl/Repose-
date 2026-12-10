@@ -50,11 +50,11 @@ export function Alert({ tone = "info", title, children }: { tone?: "info" | "war
     </div>
   );
 }
-export function EmptyState({ title, description, action, icon }: { title: string; description?: string; action?: ReactNode; icon?: ReactNode }) {
+export function EmptyState({ title, description, action, icon, asHeading }: { title: string; description?: string; action?: ReactNode; icon?: ReactNode; /** render the title as the page h1 (error / offline pages) */ asHeading?: boolean }) {
   return (
     <div className="flex flex-col items-center rounded-[1.25rem] border border-dashed border-border px-6 py-12 text-center">
       {icon && <div className="mb-3 text-muted">{icon}</div>}
-      <p className="font-display text-xl">{title}</p>
+      {asHeading ? <h1 className="font-display text-xl">{title}</h1> : <p className="font-display text-xl">{title}</p>}
       {description && <p className="mt-2 max-w-md text-sm text-muted">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>

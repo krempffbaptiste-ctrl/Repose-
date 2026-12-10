@@ -20,7 +20,7 @@ export default async function PartnersPage() {
       <p className="mt-4 max-w-2xl text-lg text-muted">{t("network.partners.lead")}</p>
       <div className="mt-8">{signed.length ? <ul className="grid gap-3 sm:grid-cols-3">{signed.map((p) => <li key={p.id}><Card className="p-4 font-medium">{p.name}</Card></li>)}</ul> : <Alert>{t("network.partners.none")}</Alert>}</div>
       <Card className="mt-8 p-6"><h2 className="font-display text-2xl">{t("network.partners.offer")}</h2><p className="mt-3">{t("network.partners.offerList")}</p></Card>
-      <Card className="mt-10 p-6"><h2 className="mb-6 font-display text-2xl">{t("network.partners.contact")}</h2><ApplicationForm t={t} kinds={["travel_partner", "institutional_partner", "landlord"]} /></Card>
+      <Card className="mt-10 p-6"><h2 className="mb-6 font-display text-2xl">{t("network.partners.contact")}</h2><ApplicationForm t={t} kinds={["travel_partner", "institutional_partner", "landlord"]} submitLabel={t("network.form.submitPartner")} /></Card>
     </Container>
   );
 }

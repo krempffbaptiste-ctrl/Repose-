@@ -1,4 +1,5 @@
 "use server";
+import { integrations } from "@/server/env";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -36,7 +37,8 @@ export async function createTicketAction(_: FormState, form: FormData): Promise<
       return tk!.reference;
     });
     await notify(user.id, { kind: "support_ticket", title: { fr: `Demande ${ref} reçue`, en: `Request ${ref} received` }, body: { fr: "Un membre de l'équipe vous répondra.", en: "A team member will answer you." }, link: "/support" });
-    return { ok: t("support.page.sent", { ref }) };
+    revalidatePath("/support");
+    return { ok: [t("support.page.sent", { ref }), integrations.email ? "" : t("support.page.emailSimulated")].filter(Boolean).join(" ") };
   }
   ref = await asSystem(async (tx) => {
     const [tk] = await tx<{ id: string; reference: string }[]>`insert into support_tickets (contact_email, category, subject) values (${d.email!}, ${d.category}, ${d.subject}) returning id, reference`;
@@ -44,7 +46,7 @@ export async function createTicketAction(_: FormState, form: FormData): Promise<
     return tk!.reference;
   });
   await sendEmail({ to: d.email!, template: "support_ticket_received", subject: `RIPOSE — ${ref}`, text: `Nous avons bien reçu votre demande ${ref}. / We received your request ${ref}.` });
-  return { ok: t("support.page.sentAnon", { ref }) };
+  return { ok: [t("support.page.sentAnon", { ref }), integrations.email ? "" : t("support.page.emailSimulated")].filter(Boolean).join(" ") };
 }
 
 async function ticketAccess(userId: string, ticketId: string) {

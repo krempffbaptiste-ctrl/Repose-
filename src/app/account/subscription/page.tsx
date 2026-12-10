@@ -29,7 +29,7 @@ export default async function SubscriptionPage() {
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="font-display text-2xl">{tr(s.name, locale)}</h2>
           <Badge tone={s.status === "active" ? "success" : "warning"}>{t(`account.subscription.statuses.${s.status}`)}</Badge>
-          <span className="ml-auto font-medium">{formatMoney(s.price_cents, s.currency, locale)}{t("common.labels.perMonth")}</span>
+          <span className="ml-auto font-medium">{formatMoney(s.price_cents, s.currency, locale)} {t("common.labels.perMonth")}</span>
         </div>
         {s.is_hypothesis && <p className="mt-1 text-xs text-muted">{t("common.labels.hypothesis")}</p>}
         {s.current_period_start && s.current_period_end && <p className="mt-3 text-sm text-muted">{t("account.subscription.period", { from: formatDateTime(s.current_period_start, locale), to: end })}</p>}
@@ -40,7 +40,7 @@ export default async function SubscriptionPage() {
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {Object.entries(s.included_access).map(([k, v]) => <li key={k} className="rounded-xl bg-surface-2 px-3 py-2 text-sm">{t(`access.kind.${k}`)} — {t("account.subscription.used", { used: usage.find((u) => u.access_kind === k)?.n ?? 0, quota: v.per_month })}</li>)}
           </ul>
-          {s.credits_remaining_cents > 0 && <p className="mt-3 text-sm">{t("account.subscription.credits")} : {formatMoney(s.credits_remaining_cents, s.currency, locale)}</p>}
+          {s.credits_remaining_cents > 0 && <p className="mt-3 text-sm">{t("account.subscription.credits")} : {formatMoney(s.credits_remaining_cents, s.currency, locale)} <Badge tone="warning">{t("common.comingSoon")}</Badge></p>}
           <div className="mt-6 border-t border-border pt-4">
             {s.cancel_at_period_end ? <><p className="mb-3 text-sm">{t("account.subscription.cancelled", { date: end })}</p><form action={resumeSubscriptionAction}><SubmitButton variant="secondary">{t("account.subscription.resume")}</SubmitButton></form></>
               : <><p className="mb-3 text-sm text-muted">{t("account.subscription.cancelText", { date: end })}</p><form action={cancelSubscriptionAction}><SubmitButton variant="secondary">{t("account.subscription.cancel")}</SubmitButton></form></>}

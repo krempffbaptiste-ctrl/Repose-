@@ -13,7 +13,7 @@ export default defineMessages({
     universes: { eyebrow: "Eight universes, one account", title: "Everything you need between two moments of your day.", cta: "Discover" },
     availability: { eyebrow: "Live availability", title: "Right now in the network", text: "Computed from real bookings in the database. Sensor data will be added once hardware is connected.", cabinsFree: "cabins free now", locations: "bookable locations", sessions: "sessions today", demo: "Demo data" },
     map: { eyebrow: "Global network", title: "Find a RIPOSE near you", cta: "Open the map" },
-    pass: { eyebrow: "RIPOSE PASS", title: "A membership that adapts to your rhythm.", text: "Monthly credits, discounts and bounded sanitary quotas. Cancel in one click, renewal stated clearly.", cta: "Compare plans" },
+    pass: { eyebrow: "RIPOSE PASS", title: "A membership that adapts to your rhythm.", text: "Member discounts and bounded sanitary quotas (monthly credits coming soon). Cancel in one click, renewal stated clearly.", cta: "Compare plans" },
     ai: { eyebrow: "RIPOSE AI", title: "Tell us your time, we build your stopover.", example: "“My flight leaves in four hours. I'd like to sleep 90 minutes, shower, eat and work for an hour.”", text: "The assistant builds a coherent plan from real availability, your budget and time — and always asks for confirmation before booking.", cta: "Try RIPOSE AI" },
     segments: {
       eyebrow: "Made for you", title: "One network, many lives.",
@@ -38,7 +38,7 @@ export default defineMessages({
     universes: { eyebrow: "Huit univers, un seul compte", title: "Tout ce dont vous avez besoin entre deux moments de votre journée.", cta: "Découvrir" },
     availability: { eyebrow: "Disponibilités en direct", title: "En ce moment dans le réseau", text: "Calculées à partir des réservations réelles en base de données. Les données capteurs s'ajouteront une fois le matériel connecté.", cabinsFree: "cabines libres maintenant", locations: "établissements réservables", sessions: "séances aujourd'hui", demo: "Données de démo" },
     map: { eyebrow: "Réseau mondial", title: "Trouvez un RIPOSE près de vous", cta: "Ouvrir la carte" },
-    pass: { eyebrow: "RIPOSE PASS", title: "Un abonnement qui s'adapte à votre rythme.", text: "Crédits mensuels, réductions et quotas sanitaires plafonnés. Résiliation en un clic, renouvellement annoncé clairement.", cta: "Comparer les offres" },
+    pass: { eyebrow: "RIPOSE PASS", title: "Un abonnement qui s'adapte à votre rythme.", text: "Réductions membres et quotas sanitaires plafonnés (crédits mensuels bientôt disponibles). Résiliation en un clic, renouvellement annoncé clairement.", cta: "Comparer les offres" },
     ai: { eyebrow: "RIPOSE AI", title: "Donnez-nous votre temps, nous construisons votre escale.", example: "« Mon avion décolle dans quatre heures. Je voudrais dormir 90 minutes, prendre une douche, manger et travailler une heure. »", text: "L'assistant compose un parcours cohérent à partir des disponibilités réelles, de votre budget et de votre temps — et demande toujours confirmation avant de réserver.", cta: "Essayer RIPOSE AI" },
     segments: {
       eyebrow: "Pensé pour vous", title: "Un réseau, mille vies.",

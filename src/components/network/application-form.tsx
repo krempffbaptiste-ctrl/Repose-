@@ -3,7 +3,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/primitives";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { submitApplicationAction } from "@/app/franchise/actions";
 
-export function ApplicationForm({ t, kinds }: { t: TFn; kinds: string[] }) {
+export function ApplicationForm({ t, kinds, submitLabel }: { t: TFn; kinds: string[]; submitLabel?: string }) {
   return (
     <ActionForm action={submitApplicationAction} className="grid gap-4 md:grid-cols-2">
       {kinds.length > 1 ? (
@@ -17,7 +17,7 @@ export function ApplicationForm({ t, kinds }: { t: TFn; kinds: string[] }) {
       <div className="md:col-span-2"><Field label={t("network.form.message")} htmlFor="message"><Textarea id="message" name="message" rows={5} required minLength={10} maxLength={4000} /></Field></div>
       <div className="hidden" aria-hidden><label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="flex items-start gap-2 text-sm md:col-span-2"><input type="checkbox" name="consent" required className="mt-0.5 h-4 w-4" />{t("network.form.consent")}</label>
-      <div className="md:col-span-2"><SubmitButton>{t("network.form.submit")}</SubmitButton></div>
+      <div className="md:col-span-2"><SubmitButton>{submitLabel ?? t("network.form.submit")}</SubmitButton></div>
     </ActionForm>
   );
 }

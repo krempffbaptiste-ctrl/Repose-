@@ -24,7 +24,7 @@ export async function planAction(_: PlanState, form: FormData): Promise<PlanStat
   const { intent, provider } = await parseIntent(text, { consented });
   if (!intent.needs.length) return { error: intent.medical ? undefined : "noNeeds", medical: intent.medical, provider };
   const slug = String(form.get("location") ?? "") || null;
-  const plan = await buildPlan(intent, slug && /^[a-z0-9-]{1,80}$/.test(slug) ? slug : null);
+  const plan = await buildPlan(intent, slug && /^[a-z0-9-]{1,80}$/.test(slug) ? slug : null, new Date(), text);
   if (!plan) return { error: "noLocation", provider };
   return { plan, provider, medical: intent.medical };
 }

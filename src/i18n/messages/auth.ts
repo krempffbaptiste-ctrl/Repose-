@@ -5,7 +5,7 @@ export default defineMessages({
     login: { title: "Welcome back", subtitle: "Sign in to your RIPOSE ID.", submit: "Sign in", noAccount: "No account yet?", forgot: "Forgot password?", invalid: "Incorrect email or password." },
     register: {
       title: "Create your RIPOSE ID", subtitle: "One account for every RIPOSE space and service.", submit: "Create my account", hasAccount: "Already have an account?",
-      terms: "I accept the terms of use and have read the privacy policy.", marketing: "I would like to receive RIPOSE news and offers (optional, can be withdrawn at any time).",
+      terms: "I accept the terms of use and have read the privacy policy.", termsLink: "Terms of use", privacyLink: "Privacy policy", newTab: "(opens in a new tab)", marketing: "I would like to receive RIPOSE news and offers (optional, can be withdrawn at any time).",
       exists: "An account already exists with this email.", termsRequired: "You must accept the terms of use.", referral: "Referral code (optional)",
     },
     fields: { email: "Email", password: "Password", firstName: "First name", lastName: "Last name", newPassword: "New password", code: "6-digit code" },
@@ -21,7 +21,7 @@ export default defineMessages({
     login: { title: "Bon retour", subtitle: "Connectez-vous à votre RIPOSE ID.", submit: "Se connecter", noAccount: "Pas encore de compte ?", forgot: "Mot de passe oublié ?", invalid: "Email ou mot de passe incorrect." },
     register: {
       title: "Créez votre RIPOSE ID", subtitle: "Un seul compte pour tous les espaces et services RIPOSE.", submit: "Créer mon compte", hasAccount: "Déjà un compte ?",
-      terms: "J'accepte les conditions d'utilisation et j'ai lu la politique de confidentialité.", marketing: "Je souhaite recevoir les actualités et offres RIPOSE (facultatif, retrait possible à tout moment).",
+      terms: "J'accepte les conditions d'utilisation et j'ai lu la politique de confidentialité.", termsLink: "Conditions d'utilisation", privacyLink: "Politique de confidentialité", newTab: "(s'ouvre dans un nouvel onglet)", marketing: "Je souhaite recevoir les actualités et offres RIPOSE (facultatif, retrait possible à tout moment).",
       exists: "Un compte existe déjà avec cet email.", termsRequired: "Vous devez accepter les conditions d'utilisation.", referral: "Code de parrainage (facultatif)",
     },
     fields: { email: "Email", password: "Mot de passe", firstName: "Prénom", lastName: "Nom", newPassword: "Nouveau mot de passe", code: "Code à 6 chiffres" },

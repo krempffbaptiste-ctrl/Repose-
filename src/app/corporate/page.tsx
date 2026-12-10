@@ -1,3 +1,4 @@
+import { errKey } from "@/i18n/errors";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getI18n } from "@/i18n/server";
@@ -39,7 +40,7 @@ export default async function CorporatePage({ searchParams }: { searchParams: Pr
         {current.is_demo && <Badge tone="warning">{t("business.corporate.demo")}</Badge>}
       </PageHeader>
       <div className="space-y-3">
-        {sp.error && <Alert tone="danger">{t(`common.errors.${sp.error}`)}</Alert>}
+        {sp.error && <Alert tone="danger">{t(errKey(sp.error))}</Alert>}
         {sp.invited && <Alert tone="success">{t("business.corporate.invite.sent")}</Alert>}
         {sp.updated && <Alert tone="success">{t("business.corporate.updated")}</Alert>}
         {sp.joined && <Alert tone="success">{t("business.join.done")}</Alert>}

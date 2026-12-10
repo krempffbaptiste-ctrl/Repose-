@@ -2,6 +2,7 @@ import "server-only";
 import { getLocation, listLocations, priceGrid, resourcesFor, servicesAt, sessionsAt, slotsFor, type ServiceRow } from "../catalog";
 import { localDateStr, addMinutes } from "@/lib/time";
 import type { Intent, Need } from "./intent";
+import { matchPlace } from "./place";
 
 export type PlanStep = {
   kind: Need["kind"]; serviceId: string | null; serviceKey: string | null; serviceName: Record<string, string> | null;
@@ -11,6 +12,8 @@ export type PlanStep = {
 };
 export type Plan = {
   location: { id: string; slug: string; name: string; timezone: string; currency: string; demo: boolean };
+  /** how the location was chosen: picked by the user, recognised in the message, inferred from a hint ("flight"), or automatic */
+  placeMatch: "selected" | "recognised" | "inferred" | "auto";
   steps: PlanStep[]; totalCents: number; endsAt: string | null; deadlineAt: string | null; fitsDeadline: boolean | null; medical: boolean;
 };
 
@@ -57,25 +60,37 @@ const planScore = (p: Plan) => p.steps.filter((s) => !s.issue || s.issue === "or
  * Builds a sequential plan from REAL availability (same slot engine and price rules as the booking flow).
  * Nothing is booked here: the user confirms, items go to the cart, and checkout re-validates everything.
  */
-export async function buildPlan(intent: Intent, locationSlug: string | null, now = new Date()): Promise<Plan | null> {
+export async function buildPlan(intent: Intent, locationSlug: string | null, now = new Date(), text = ""): Promise<Plan | null> {
   const kinds = intent.needs.map((n) => n.kind);
-  if (locationSlug || intent.place) {
-    const loc = await chooseLocation(locationSlug, intent.place, kinds);
-    return loc ? planAt(loc, intent, now) : null;
+  const at = async (loc: NonNullable<Awaited<ReturnType<typeof getLocation>>>, how: Plan["placeMatch"]) => ({ ...(await planAt(loc, intent, now)), placeMatch: how });
+  if (locationSlug) {
+    const loc = await chooseLocation(locationSlug, null, kinds);
+    if (loc && loc.slug === locationSlug) return at(loc, "selected");
   }
-  // No place given: compare a few well-equipped locations on REAL availability (e.g. a campus closed at night
+  // A place named anywhere in the message ("from Paris airport", "depuis Genève"), or a strong hint ("my flight").
+  const open = (await listLocations()).filter((l) => l.status !== "preparing");
+  const match = matchPlace(`${text} ${intent.place ?? ""}`, open);
+  let candidates: string[] = match?.slugs ?? [];
+  let how: Plan["placeMatch"] = match ? (match.by === "city" ? "recognised" : "inferred") : "auto";
+  if (!candidates.length && intent.place) {
+    const loc = await chooseLocation(null, intent.place, kinds);
+    const q = (await listLocations({ q: intent.place })).some((l) => l.slug === loc?.slug);
+    if (loc && q) return at(loc, "recognised");
+  }
+  // Otherwise compare a few well-equipped locations on REAL availability (e.g. a campus closed at night
   // loses to a 24/7 airport hub) and keep the plan where the most steps fit before the deadline.
+  if (!candidates.length) { candidates = await candidateLocations(kinds); how = "auto"; }
   let best: Plan | null = null;
-  for (const slug of await candidateLocations(kinds)) {
+  for (const slug of candidates) {
     const loc = await getLocation(slug);
     if (!loc) continue;
-    const plan = await planAt(loc, intent, now);
+    const plan = await at(loc, how);
     if (!best || planScore(plan) > planScore(best)) best = plan;
   }
   return best;
 }
 
-async function planAt(loc: NonNullable<Awaited<ReturnType<typeof getLocation>>>, intent: Intent, now: Date): Promise<Plan> {
+async function planAt(loc: NonNullable<Awaited<ReturnType<typeof getLocation>>>, intent: Intent, now: Date): Promise<Omit<Plan, "placeMatch">> {
   const services = await servicesAt(loc.id);
   const steps: PlanStep[] = [];
   const latestEnd = intent.deadlineMin ? new Date(now.getTime() + (intent.deadlineMin - DEPARTURE_MARGIN_MIN) * 60_000) : null;

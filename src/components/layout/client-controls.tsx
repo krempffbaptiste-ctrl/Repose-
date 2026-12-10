@@ -49,7 +49,7 @@ export function ThemeToggle({ initial, labels }: { initial: string; labels: { th
   );
 }
 
-export function BottomNav({ labels }: { labels: { home: string; explore: string; book: string; access: string; profile: string } }) {
+export function BottomNav({ labels }: { labels: { home: string; explore: string; book: string; access: string; profile: string; nav: string } }) {
   const path = usePathname();
   const items = [
     { href: "/", label: labels.home, icon: Home, match: (p: string) => p === "/" },
@@ -59,7 +59,7 @@ export function BottomNav({ labels }: { labels: { home: string; explore: string;
     { href: "/account", label: labels.profile, icon: User, match: (p: string) => p.startsWith("/account") },
   ];
   return (
-    <nav aria-label="Navigation mobile" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
+    <nav aria-label={labels.nav} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
       <ul className="grid grid-cols-5">
         {items.map(({ href, label, icon: Icon, match }) => {
           const active = match(path);

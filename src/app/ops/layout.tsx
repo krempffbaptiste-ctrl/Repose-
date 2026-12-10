@@ -1,21 +1,16 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { getI18n } from "@/i18n/server";
 import { requireUser } from "@/server/auth";
 import { myPerms } from "@/server/admin";
 import { Alert, Container } from "@/components/ui/primitives";
 
-const NAV: [string, string, string[]][] = [
-  ["desk", "/ops", ["bookings.read", "access.manage"]],
-  ["cleaning", "/ops/cleaning", ["ops.cleaning"]],
-  ["maintenance", "/ops/maintenance", ["ops.maintenance"]],
-  ["incidents", "/ops/incidents", ["ops.incidents", "ops.security"]],
-  ["kitchen", "/ops/kitchen", ["food.manage"]],
-  ["devices", "/ops/devices", ["access.manage"]],
-];
+import { OPS_NAV as NAV } from "./nav";
 
 export default async function OpsLayout({ children }: { children: React.ReactNode }) {
-  const user = await requireUser("/ops");
+  const path = (await headers()).get("x-pathname") ?? "/ops";
+  const user = await requireUser(path.startsWith("/ops") ? path : "/ops");
   const perms = await myPerms(user.id, [...new Set(NAV.flatMap(([, , p]) => p))]);
   if (!perms.size) redirect("/forbidden");
   const { t } = await getI18n();

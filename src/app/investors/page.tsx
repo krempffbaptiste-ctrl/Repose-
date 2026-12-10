@@ -20,7 +20,7 @@ export default async function InvestorsPage() {
         <Card className="p-6"><h2 className="font-display text-2xl">{t("network.investors.hypotheses")}</h2><p className="mt-3">{t("network.investors.hypoList")}</p></Card>
       </div>
       <div className="mt-8"><Alert>{t("network.investors.note")}</Alert></div>
-      <Card className="mt-10 p-6"><h2 className="mb-6 font-display text-2xl">{t("network.investors.contact")}</h2><ApplicationForm t={t} kinds={["investor"]} /></Card>
+      <Card className="mt-10 p-6"><h2 className="mb-6 font-display text-2xl">{t("network.investors.contact")}</h2><ApplicationForm t={t} kinds={["investor"]} submitLabel={t("network.form.submitInvestor")} /></Card>
     </Container>
   );
 }

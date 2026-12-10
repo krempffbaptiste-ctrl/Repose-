@@ -53,7 +53,7 @@ export default async function BusinessPage() {
               <div className="flex items-center justify-between gap-3"><h2 className="font-display text-2xl">{t("business.plan.title")}</h2>{plan.is_hypothesis && <Badge tone="warning">{t("business.plan.hypothesis")}</Badge>}</div>
               <p className="mt-2 text-lg font-medium">{tr(plan.name, locale)}</p>
               <p className="mt-3"><span className="font-display text-4xl">{formatMoney(plan.price_cents, plan.currency, locale)}</span> <span className="text-muted">{t("business.plan.perMonth")}</span></p>
-              {plan.monthly_credit_cents > 0 && <p className="mt-2 text-sm">{t("business.plan.credit", { amount: formatMoney(plan.monthly_credit_cents, plan.currency, locale) })}</p>}
+              {plan.monthly_credit_cents > 0 && <p className="mt-2 text-sm">{t("business.plan.credit", { amount: formatMoney(plan.monthly_credit_cents, plan.currency, locale) })} <Badge tone="warning">{t("common.comingSoon")}</Badge></p>}
               <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">{(plan.benefits[locale] ?? plan.benefits.en ?? []).map((b) => <li key={b}>{b}</li>)}</ul>
             </Card>
           )}
@@ -67,7 +67,7 @@ export default async function BusinessPage() {
             </ul>
           </Card>
         </div>
-        <Card className="mt-12 p-6" id="contact"><h2 className="mb-6 font-display text-2xl">{t("business.contact.title")}</h2><ApplicationForm t={t} kinds={["corporate"]} /></Card>
+        <Card className="mt-12 p-6" id="contact"><h2 className="mb-6 font-display text-2xl">{t("business.contact.title")}</h2><ApplicationForm t={t} kinds={["corporate"]} submitLabel={t("network.form.submitBusiness")} /></Card>
       </Container>
     </>
   );

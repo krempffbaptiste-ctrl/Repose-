@@ -24,8 +24,8 @@ export async function Header() {
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
       <a href="#main" className="skip-link">{t("common.nav.skip")}</a>
       <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="RIPOSE — accueil" className="shrink-0"><Logo className="[&>span]:max-[359px]:sr-only" /></Link>
-        <nav aria-label="Navigation principale" className="ml-6 hidden items-center gap-1 text-sm font-medium lg:flex">
+        <Link href="/" aria-label={t("common.nav.homeLabel")} className="shrink-0"><Logo className="[&>span]:max-[359px]:sr-only" /></Link>
+        <nav aria-label={t("common.nav.mainNav")} className="ml-6 hidden items-center gap-1 text-sm font-medium lg:flex">
           <details className="group relative">
             <summary className="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 hover:bg-surface-2">
               {t("common.nav.universes")} <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden />
@@ -55,8 +55,8 @@ export async function Header() {
                 {unread > 0 && <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-danger" />}
               </Link>
               <details className="relative">
-                <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-border py-1 pl-1 pr-3 text-sm hover:bg-surface-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{user.displayName.slice(0, 1).toUpperCase()}</span>
+                <summary aria-label={t("common.nav.userMenu", { name: user.displayName })} className="flex cursor-pointer list-none items-center gap-2 rounded-full border border-border py-1 pl-1 pr-3 text-sm hover:bg-surface-2">
+                  <span aria-hidden className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">{user.displayName.slice(0, 1).toUpperCase()}</span>
                   <span className="hidden max-w-28 truncate sm:inline">{user.displayName}</span>
                 </summary>
                 <div className="absolute right-0 top-11 w-60 rounded-2xl border border-border bg-surface p-2 text-sm shadow-xl">

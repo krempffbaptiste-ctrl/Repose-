@@ -21,7 +21,7 @@ export function LocationCard({ l, t, locale }: { l: LocationSummary; t: TFn; loc
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs font-medium uppercase tracking-wider text-muted">{t(`common.locationKind.${l.kind}`)} · {l.city}</p>
-        <h3 className="mt-1 font-display text-xl">{l.name}</h3>
+        <h2 className="mt-1 font-display text-xl">{l.name}</h2>
         <p className="mt-1 flex items-center gap-1 text-sm text-muted"><MapPin className="h-3.5 w-3.5" aria-hidden />{l.address}</p>
         <p className="mt-3 line-clamp-2 text-sm text-muted">{tr(l.description, locale)}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">

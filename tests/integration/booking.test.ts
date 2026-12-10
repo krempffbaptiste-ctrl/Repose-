@@ -81,10 +81,12 @@ describe("booking engine", () => {
   });
 
   it("enforces class session capacity under concurrency", async () => {
+    // a dedicated capacity-1 session, cloned from a seeded one, so repeated runs never run out of free sessions
     const [s] = await sql<{ id: string; location_id: string; service_id: string }[]>`
-      select cs.id, cs.location_id, cs.service_id from class_sessions cs join services sv on sv.id = cs.service_id
-      where sv.key = 'sport.coaching' and cs.starts_at > now() + interval '1 day'
-        and not exists (select 1 from booking_items bi where bi.class_session_id = cs.id) order by cs.starts_at limit 1`;
+      insert into class_sessions (location_id, service_id, resource_id, coach_id, title, starts_at, ends_at, capacity, price_cents, level, status)
+      select cs.location_id, cs.service_id, cs.resource_id, cs.coach_id, cs.title, ${futureSlot(60, 10)}, ${futureSlot(60, 11)}, 1, cs.price_cents, cs.level, cs.status
+      from class_sessions cs join services sv on sv.id = cs.service_id where sv.key = 'sport.coaching' limit 1
+      returning id, location_id, service_id`;
     const users = await Promise.all([1, 2, 3].map((i) => makeUser(`cap${i}`)));
     const res = await Promise.allSettled(users.map((u) => createBooking({ userId: u, locationId: s!.location_id, items: [{ serviceId: s!.service_id, classSessionId: s!.id, startsAt: new Date(), durationMin: 60 }] })));
     expect(res.filter((r) => r.status === "fulfilled")).toHaveLength(1);

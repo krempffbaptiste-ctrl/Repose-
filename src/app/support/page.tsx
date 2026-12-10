@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getI18n } from "@/i18n/server";
 import { getCurrentUser, hasPerm } from "@/server/auth";
-import { withUser } from "@/server/db";
+import { sql, withUser } from "@/server/db";
 import { myBookings } from "@/server/account";
 import { Alert, Badge, Card, Container, EmptyState, Field, Input, PageHeader, Select, Textarea } from "@/components/ui/primitives";
 import { ActionForm, SubmitButton } from "@/components/forms";
 import { FaqList } from "@/components/faq-list";
-import { formatDateTime } from "@/lib/utils";
+import { formatDateTime, tr } from "@/lib/utils";
 import { createTicketAction } from "./actions";
 
 const CATS = ["question", "booking", "access_problem", "refund", "lost_item", "technical", "billing", "privacy", "human_contact"];
@@ -27,6 +27,10 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
     myBookings(user.id), hasPerm(user.id, "support.manage"),
   ]) : [[], [], false];
   const cat = CATS.includes(sp.category ?? "") ? sp.category : "question";
+  // Bookings worth a support request: recent ones (60 days) that were not simply abandoned unpaid holds.
+  // Cancelled bookings stay listed (labelled): refund questions are about them.
+  const recent = bookings.filter((b) => b.status !== "expired" && new Date(b.last_end ?? b.created_at).getTime() > Date.now() - 60 * 86_400_000).slice(0, 20);
+  const serviceNames = recent.length ? new Map((await sql<{ key: string; name: Record<string, string> }[]>`select key, name from services where key = any(${[...new Set(recent.flatMap((b) => b.services))]})`).map((s) => [s.key, tr(s.name, locale)])) : new Map<string, string>();
   return (
     <Container className="py-10">
       <PageHeader title={t("support.page.title")} description={t("support.page.description")}>
@@ -40,7 +44,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
           <ActionForm action={createTicketAction} className="mt-4 grid gap-4">
             <Field label={t("support.page.category")} htmlFor="category"><Select id="category" name="category" defaultValue={cat}>{CATS.map((c) => <option key={c} value={c}>{t(`support.categories.${c}`)}</option>)}</Select></Field>
             {!user && <Field label={t("support.page.email")} htmlFor="email"><Input id="email" name="email" type="email" required autoComplete="email" maxLength={254} /></Field>}
-            {user && bookings.length > 0 && <Field label={t("support.page.booking")} htmlFor="bookingId"><Select id="bookingId" name="bookingId" defaultValue={sp.booking ?? ""}><option value="">—</option>{bookings.slice(0, 20).map((b) => <option key={b.id} value={b.id}>{b.reference} · {b.location_name}</option>)}</Select></Field>}
+            {user && recent.length > 0 && <Field label={t("support.page.booking")} htmlFor="bookingId"><Select id="bookingId" name="bookingId" defaultValue={sp.booking ?? ""}><option value="">—</option>{recent.map((b) => <option key={b.id} value={b.id}>{[b.first_start ? formatDateTime(b.first_start, locale, b.timezone, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : null, b.services.map((k) => serviceNames.get(k) ?? k).join(" + "), b.location_name, b.reference, b.status === "cancelled" ? t("common.bookingStatus.cancelled") : null].filter(Boolean).join(" · ")}</option>)}</Select></Field>}
             <Field label={t("support.page.subject")} htmlFor="subject"><Input id="subject" name="subject" required minLength={3} maxLength={200} /></Field>
             <Field label={t("support.page.message")} htmlFor="message"><Textarea id="message" name="message" required minLength={5} maxLength={5000} rows={6} /></Field>
             <div><SubmitButton>{t("support.page.submit")}</SubmitButton></div>

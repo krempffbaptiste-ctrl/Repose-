@@ -50,7 +50,7 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
           <div><Label htmlFor="q">{t("health.search.q")}</Label><Input id="q" name="q" defaultValue={sp.q ?? ""} maxLength={60} /></div>
           <div className="flex items-end"><Button type="submit" className="w-full">{t("health.search.submit")}</Button></div>
         </form>
-        <p className="mt-4 text-sm text-muted" role="status">{t("health.search.results", { n: results.length })}</p>
+        <p className="mt-4 text-sm text-muted" role="status">{t(results.length === 1 ? "health.search.results_one" : "health.search.results_other", { n: results.length })}</p>
         {!results.length ? <div className="mt-4"><EmptyState title={t("health.search.empty")} /></div> : (
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {results.map((p) => (
@@ -64,7 +64,7 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
                     </div>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    <Badge tone="success">{t("health.search.verified")}</Badge>
+                    {p.is_demo ? <Badge tone="sand">{t("health.search.verifiedDemo")}</Badge> : <Badge tone="success">{t("health.search.verified")}</Badge>}
                     {p.is_demo && <Badge tone="sand">{t("health.search.demo")}</Badge>}
                     {p.languages.map((l) => <Badge key={l}>{langName(l)}</Badge>)}
                   </div>

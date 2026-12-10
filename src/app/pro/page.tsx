@@ -1,3 +1,4 @@
+import { errKey } from "@/i18n/errors";
 import { redirect } from "next/navigation";
 import { getI18n } from "@/i18n/server";
 import { hasPerm, requireUser } from "@/server/auth";
@@ -47,7 +48,7 @@ export default async function ProPage({ searchParams }: { searchParams: Promise<
         <Badge tone={statusTone as never}>{t(`pro.status.${p.verification_status}`)}</Badge>
       </PageHeader>
       <div className="space-y-3">
-        {sp.error && <Alert tone="danger">{t(`common.errors.${sp.error}`)}</Alert>}
+        {sp.error && <Alert tone="danger">{t(errKey(sp.error))}</Alert>}
         {sp.cancelled && <Alert tone="success">{t("pro.agenda.saved")}</Alert>}
         <Alert tone={p.verification_status === "verified" ? "success" : "warning"}>{t(`pro.statusText.${p.verification_status}`)}{p.is_demo ? ` ${t("pro.demo")}` : ""}</Alert>
         <Alert>{t("pro.agenda.privacy")}</Alert>

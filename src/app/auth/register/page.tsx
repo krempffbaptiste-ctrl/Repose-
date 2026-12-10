@@ -7,7 +7,10 @@ import { Field, Input } from "@/components/ui/primitives";
 import { registerAction } from "../actions";
 import { OAuthButtons } from "../oauth";
 
-export const metadata: Metadata = { title: "Créer un compte", robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const { t } = await getI18n();
+  return { title: t("common.nav.register"), robots: { index: false } };
+}
 
 export default async function RegisterPage({ searchParams }: { searchParams: Promise<{ next?: string; ref?: string }> }) {
   const { t } = await getI18n();
@@ -24,7 +27,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
         <Field label={t("auth.fields.email")} htmlFor="email"><Input id="email" name="email" type="email" autoComplete="email" required /></Field>
         <Field label={t("auth.fields.password")} htmlFor="password" hint={t("auth.password.hint")}><Input id="password" name="password" type="password" autoComplete="new-password" minLength={12} required /></Field>
         <Field label={t("auth.register.referral")} htmlFor="referral"><Input id="referral" name="referral" defaultValue={ref ?? ""} maxLength={40} /></Field>
-        <label className="flex items-start gap-3 text-sm"><input type="checkbox" name="terms" required className="mt-1 h-4 w-4" /> <span>{t("auth.register.terms")} <Link href="/legal/terms" className="underline">↗</Link> <Link href="/legal/privacy" className="underline">↗</Link></span></label>
+        <label className="flex items-start gap-3 text-sm"><input type="checkbox" name="terms" required className="mt-1 h-4 w-4" /> <span>{t("auth.register.terms")} <span className="whitespace-nowrap">(<Link href="/legal/terms" target="_blank" rel="noopener" className="underline">{t("auth.register.termsLink")}<span className="sr-only"> {t("auth.register.newTab")}</span></Link> · <Link href="/legal/privacy" target="_blank" rel="noopener" className="underline">{t("auth.register.privacyLink")}<span className="sr-only"> {t("auth.register.newTab")}</span></Link>)</span></span></label>
         <label className="flex items-start gap-3 text-sm text-muted"><input type="checkbox" name="marketing" className="mt-1 h-4 w-4" /> {t("auth.register.marketing")}</label>
         <SubmitButton className="w-full">{t("auth.register.submit")}</SubmitButton>
       </ActionForm>

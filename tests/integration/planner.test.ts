@@ -26,3 +26,17 @@ describe("AI planner — group sessions (#19)", () => {
     expect(ok.bookable).toBe(ok.priceCents != null);
   });
 });
+
+describe("AI planner — location from the message (#5)", () => {
+  it("plans at the place named anywhere in the text and says how it was chosen", async () => {
+    const intent = { needs: [{ kind: "sleep" as const, durationMin: 90 }, { kind: "shower" as const, durationMin: null }], deadlineMin: 240, place: null, medical: false };
+    const p = await buildPlan(intent, null, new Date(), "My flight leaves in four hours from Paris airport. I want to sleep 90 minutes and shower.");
+    expect(p!.location.slug).toBe("demo-paris-airport");
+    expect(p!.placeMatch).toBe("recognised");
+    const auto = await buildPlan(intent, null, new Date(), "I want to sleep 90 minutes and shower.");
+    expect(auto!.placeMatch).toBe("auto");
+    const chosen = await buildPlan(intent, "demo-geneva-center", new Date(), "from Paris airport");
+    expect(chosen!.location.slug).toBe("demo-geneva-center");
+    expect(chosen!.placeMatch).toBe("selected");
+  });
+});

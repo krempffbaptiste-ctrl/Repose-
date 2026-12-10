@@ -1,5 +1,8 @@
 import { getI18n } from "@/i18n/server";
-import { hasPerm } from "@/server/auth";
+import { redirect } from "next/navigation";
+import { hasPerm, requireUser } from "@/server/auth";
+import { myPerms } from "@/server/admin";
+import { OPS_NAV } from "./nav";
 import { activeStaffGrants, resourcesAt, servicesForLocation, todaysBookings } from "@/server/ops";
 import { Badge, Card, EmptyState, Field, Input, PageHeader, Select } from "@/components/ui/primitives";
 import { ActionForm, SubmitButton } from "@/components/forms";
@@ -8,6 +11,13 @@ import { LocationPicker, opsContext } from "./shared";
 import { checkInAction, issueAccessAction, revokeAccessAction } from "./actions";
 
 export default async function FrontDesk({ searchParams }: { searchParams: Promise<{ loc?: string }> }) {
+  // staff without front-desk rights (cleaners, technicians…) land on their own section instead of /forbidden
+  const me = await requireUser("/ops");
+  const perms = await myPerms(me.id, [...new Set(OPS_NAV.flatMap(([, , p]) => p))]);
+  if (!perms.has("bookings.read") && !perms.has("access.manage")) {
+    const first = OPS_NAV.find(([, , need]) => need.some((p) => perms.has(p)));
+    redirect(first ? first[1] : "/forbidden");
+  }
   const { user, locations, current } = await opsContext(["bookings.read", "access.manage"], "/ops", (await searchParams).loc);
   const { t, locale } = await getI18n();
   const [canRead, canAccess, canManage] = await Promise.all([hasPerm(user.id, "bookings.read", current.id), hasPerm(user.id, "access.manage", current.id), hasPerm(user.id, "bookings.manage", current.id)]);

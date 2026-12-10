@@ -8,7 +8,7 @@ export default defineMessages({
       home: "Home", explore: "Explore", book: "Book", myAccess: "My access", profile: "Profile", universes: "Universes",
       pass: "RIPOSE PASS", ai: "RIPOSE AI", business: "Business", login: "Sign in", register: "Create account", logout: "Sign out",
       account: "My account", admin: "Command Center", ops: "Operations", pro: "Pro space", partner: "Partner portal", corporate: "Company space",
-      skip: "Skip to content", menu: "Menu", close: "Close", language: "Language", theme: "Theme", light: "Light", dark: "Dark", system: "System",
+      skip: "Skip to content", homeLabel: "RIPOSE — home", mainNav: "Main navigation", mobileNav: "Mobile navigation", userMenu: "Account menu of {name}", steps: "Steps", menu: "Menu", close: "Close", language: "Language", theme: "Theme", light: "Light", dark: "Dark", system: "System",
       support: "Help", notifications: "Notifications",
     },
     universes: {
@@ -59,7 +59,7 @@ export default defineMessages({
       home: "Accueil", explore: "Explorer", book: "Réserver", myAccess: "Mon accès", profile: "Profil", universes: "Univers",
       pass: "RIPOSE PASS", ai: "RIPOSE AI", business: "Entreprises", login: "Connexion", register: "Créer un compte", logout: "Déconnexion",
       account: "Mon compte", admin: "Command Center", ops: "Opérations", pro: "Espace pro", partner: "Portail partenaire", corporate: "Espace entreprise",
-      skip: "Aller au contenu", menu: "Menu", close: "Fermer", language: "Langue", theme: "Thème", light: "Clair", dark: "Sombre", system: "Système",
+      skip: "Aller au contenu", homeLabel: "RIPOSE — accueil", mainNav: "Navigation principale", mobileNav: "Navigation mobile", userMenu: "Menu du compte de {name}", steps: "Étapes", menu: "Menu", close: "Fermer", language: "Langue", theme: "Thème", light: "Clair", dark: "Sombre", system: "Système",
       support: "Aide", notifications: "Notifications",
     },
     universes: {
