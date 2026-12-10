@@ -7,17 +7,21 @@ export async function createSubscription(userId: string, planKey: string) {
   if (!plan) throw new BookingError("invalid_items");
   // replace any stale pending subscription
   await sql`update subscriptions set status = 'cancelled', cancelled_at = now() where user_id = ${userId} and status = 'pending_payment'`;
-  const active = await sql`select 1 from subscriptions where user_id = ${userId} and status in ('active','past_due')`;
+  // an unpaid renewal does not lock the customer out: it lapses and a new subscription can start
+  await sql`update subscriptions set status = 'expired' where user_id = ${userId} and status = 'past_due'`;
+  const active = await sql`select 1 from subscriptions where user_id = ${userId} and status = 'active'`;
   if (active.length) throw new BookingError("already_subscribed");
-  const [s] = await sql<{ id: string }[]>`insert into subscriptions (user_id, plan_id, status) values (${userId}, ${plan.id}, ${plan.price_cents === 0 ? "active" : "pending_payment"}) returning id`;
+  const [s] = await sql<{ id: string }[]>`insert into subscriptions (user_id, plan_id, status) values (${userId}, ${plan.id}, 'pending_payment') returning id`;
   if (plan.price_cents === 0) await activateSubscriptionInTx(sql as unknown as Tx, s!.id);
   return { subscriptionId: s!.id, free: plan.price_cents === 0 };
 }
 
-export async function activateSubscriptionInTx(tx: Tx, subscriptionId: string) {
-  await tx`update subscriptions s set status = 'active', current_period_start = now(), current_period_end = now() + interval '1 month',
+/** Starts (or renews, from past_due) a paid period. Returns false if the subscription is no longer payable. */
+export async function activateSubscriptionInTx(tx: Tx, subscriptionId: string): Promise<boolean> {
+  const r = await tx`update subscriptions s set status = 'active', current_period_start = now(), current_period_end = now() + interval '1 month',
       credits_remaining_cents = p.monthly_credit_cents
-    from membership_plans p where p.id = s.plan_id and s.id = ${subscriptionId}`;
+    from membership_plans p where p.id = s.plan_id and s.id = ${subscriptionId} and s.status in ('pending_payment','past_due') returning s.id`;
+  return r.length > 0;
 }
 
 /** Simple, transparent cancellation: access continues until the end of the paid period. */
@@ -34,6 +38,8 @@ export async function resumeSubscription(userId: string) {
 export async function processSubscriptionPeriods() {
   await sql`update subscriptions set status = 'expired' where status = 'active' and current_period_end < now() and cancel_at_period_end`;
   await sql`update subscriptions set status = 'past_due' where status = 'active' and current_period_end < now() and not cancel_at_period_end`;
+  // 7-day grace period for renewal, then the subscription lapses
+  await sql`update subscriptions set status = 'expired' where status = 'past_due' and current_period_end < now() - interval '7 days'`;
 }
 
 /** Use one included access from the active plan quota, if any. Returns the usage id when consumed, else null. */
@@ -49,6 +55,11 @@ export async function consumeIncludedAccess(userId: string, kind: string): Promi
     const [u] = await tx<{ id: string }[]>`insert into subscription_usage (subscription_id, access_kind, period_start) values (${s.id}, ${kind}, ${s.current_period_start}) returning id`;
     return u!.id;
   }) as Promise<string | null>;
+}
+
+/** Tie consumed quota to the booking so expiry/cancellation can give it back. */
+export async function linkIncludedAccess(usageIds: string[], bookingId: string) {
+  if (usageIds.length) await sql`update subscription_usage set booking_id = ${bookingId} where id = any(${usageIds}::uuid[])`;
 }
 
 /** Give back included accesses consumed for a booking that could not be created. */

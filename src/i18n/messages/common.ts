@@ -40,6 +40,7 @@ export default defineMessages({
       service_unavailable: "This service is not available here.", not_payable: "This item cannot be paid.", not_cancellable: "This booking can no longer be cancelled.",
       booking_not_found: "Booking not found.", corporate_unavailable: "The company account is not available for this payment.", corporate_allowance: "This exceeds your monthly company allowance.", corporate_budget: "The company monthly budget is reached.", corporate_balance: "Insufficient company credit. Please contact your administrator.", forbidden_action: "You are not allowed to do this.", nothing_to_pay: "Nothing to pay.", resource_required: "Please choose a space.",
       over_capacity: "Capacity exceeded.", out_of_stock: "A product is out of stock.", quota_exceeded: "Your plan's monthly quota is used up.",
+      hold_expired: "Your temporary reservation has expired. Please book again.", refund_failed: "The refund could not be processed. Nothing was debited; please try again or contact support.", already_refunded: "This payment has already been fully refunded.", not_refundable: "This payment cannot be refunded.", too_many_requests: "Too many attempts. Please wait a few minutes.",
     },
     footer: {
       tagline: "A global network of spaces to rest, work, move and live better — in airports, stations, campuses and cities.",
@@ -90,6 +91,7 @@ export default defineMessages({
       service_unavailable: "Ce service n'est pas proposé ici.", not_payable: "Cet élément ne peut pas être payé.", not_cancellable: "Cette réservation ne peut plus être annulée.",
       booking_not_found: "Réservation introuvable.", corporate_unavailable: "Le compte entreprise n'est pas disponible pour ce paiement.", corporate_allowance: "Cela dépasse votre enveloppe mensuelle entreprise.", corporate_budget: "Le budget mensuel de l'entreprise est atteint.", corporate_balance: "Crédit entreprise insuffisant. Contactez votre administrateur.", forbidden_action: "Vous n'êtes pas autorisé à effectuer cette action.", nothing_to_pay: "Rien à payer.", resource_required: "Merci de choisir un espace.",
       over_capacity: "Capacité dépassée.", out_of_stock: "Un produit est en rupture de stock.", quota_exceeded: "Le quota mensuel de votre abonnement est épuisé.",
+      hold_expired: "Votre réservation temporaire a expiré. Merci de réserver à nouveau.", refund_failed: "Le remboursement n'a pas pu être traité. Rien n'a été débité ; réessayez ou contactez le support.", already_refunded: "Ce paiement a déjà été intégralement remboursé.", not_refundable: "Ce paiement ne peut pas être remboursé.", too_many_requests: "Trop de tentatives. Merci de patienter quelques minutes.",
     },
     footer: {
       tagline: "Un réseau international d'espaces pour se reposer, travailler, bouger et mieux vivre — dans les aéroports, les gares, les campus et les villes.",

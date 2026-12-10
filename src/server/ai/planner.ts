@@ -92,7 +92,11 @@ async function planAt(loc: NonNullable<Awaited<ReturnType<typeof getLocation>>>,
       const svc = sess ? services.find((s) => s.id === sess.service_id) ?? null : null;
       if (!sess || !svc) { steps.push({ ...base, serviceId: null, serviceKey: key, serviceName: null, start: cursor.toISOString(), end: cursor.toISOString(), durationMin: 0, bookable: false, issue: "no_slot" }); continue; }
       const dur = Math.round((sess.ends_at.getTime() - sess.starts_at.getTime()) / 60_000);
-      steps.push({ ...base, serviceId: svc.id, serviceKey: svc.key, serviceName: sess.title, start: sess.starts_at.toISOString(), end: sess.ends_at.toISOString(), durationMin: dur, classSessionId: sess.id, priceCents: sess.price_cents, bookable: true, issue: null });
+      const sessStep = { ...base, serviceId: svc.id, serviceKey: svc.key, serviceName: sess.title, start: sess.starts_at.toISOString(), end: sess.ends_at.toISOString(), durationMin: dur, classSessionId: sess.id };
+      if (latestEnd && sess.ends_at > latestEnd) { steps.push({ ...sessStep, bookable: false, issue: "after_deadline" }); continue; }
+      // a session without its own price uses the service price rules at its start time; no price → not bookable here
+      const price = sess.price_cents ?? (await priceGrid(loc.id, { ...svc, durations_min: [dur] }, ["standard"], loc.timezone, sess.starts_at))[0]?.cents ?? null;
+      steps.push({ ...sessStep, priceCents: price, bookable: price != null, issue: price != null ? null : "on_site" });
       cursor = addMinutes(sess.ends_at, TRANSITION_MIN);
       continue;
     }
@@ -122,7 +126,7 @@ async function planAt(loc: NonNullable<Awaited<ReturnType<typeof getLocation>>>,
       steps.push({ ...base, serviceId: svc.id, serviceKey: svc.key, serviceName: svc.name, start: best.start.toISOString(), end: addMinutes(best.start, duration).toISOString(), durationMin: duration, bookable: false, issue: "after_deadline" });
       continue;
     }
-    const grid = await priceGrid(loc.id, { ...svc, durations_min: [duration] }, [r.category], loc.timezone);
+    const grid = await priceGrid(loc.id, { ...svc, durations_min: [duration] }, [r.category], loc.timezone, best.start);
     const end = addMinutes(best.start, duration);
     steps.push({ ...base, serviceId: svc.id, serviceKey: svc.key, serviceName: svc.name, start: best.start.toISOString(), end: end.toISOString(), durationMin: duration, resourceId: r.id, resourceName: r.name, priceCents: grid[0]?.cents ?? null, bookable: grid[0]?.cents != null, issue: null });
     // the luggage locker runs in parallel with the rest of the plan

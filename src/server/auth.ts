@@ -26,7 +26,11 @@ export type CurrentUser = {
 
 export async function clientFingerprint() {
   const h = await headers();
-  const ip = (h.get("x-forwarded-for") ?? "").split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
+  // The left-most X-Forwarded-For entry is client-controlled (spoofable): use the platform header if
+  // configured, else the right-most hop, which is appended by the proxy in front of the app.
+  const configured = env.CLIENT_IP_HEADER ? h.get(env.CLIENT_IP_HEADER)?.trim() : "";
+  const hops = (h.get("x-forwarded-for") ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const ip = configured || hops[hops.length - 1] || h.get("x-real-ip") || "unknown";
   return { ipHash: sha256hex(env.SESSION_SECRET + ip).slice(0, 32), userAgent: (h.get("user-agent") ?? "").slice(0, 300), ip };
 }
 

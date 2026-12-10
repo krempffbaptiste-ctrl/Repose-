@@ -61,9 +61,9 @@ export async function resourcesFor(locationId: string, serviceId: string): Promi
 }
 
 /** Price grid for display, computed with the same resolver as bookings. */
-export async function priceGrid(locationId: string, service: ServiceRow, categories: string[], timeZone: string) {
+/** Prices per category/duration; `at` = slot start (time-of-day and weekday rules), defaults to now. */
+export async function priceGrid(locationId: string, service: ServiceRow, categories: string[], timeZone: string, at: Date = new Date()) {
   const rules = await loadPriceRules(sql, locationId);
-  const at = new Date();
   const out: { category: string; durationMin: number; cents: number; currency: string }[] = [];
   const durations = service.durations_min.length ? service.durations_min : [60];
   for (const category of categories.length ? categories : ["standard"]) for (const d of durations) {

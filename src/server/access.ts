@@ -6,6 +6,7 @@ import { sha256hex } from "./crypto";
 import { iotAdapter } from "./adapters/iot";
 import { rateLimit } from "./rate-limit";
 import { audit } from "./audit";
+import { BookingError } from "./booking";
 
 export type AccessResult =
   | "granted" | "denied_invalid" | "denied_expired" | "denied_not_yet_valid" | "denied_used"
@@ -30,7 +31,9 @@ function deviceAccepts(d: Device, g: Grant, deviceServiceId: string | null) {
     if (g.resource_id) return g.resource_id === d.resource_id;
     return deviceServiceId != null && g.service_id === deviceServiceId;
   }
-  return true; // location-level door (e.g. sanitary area entrance)
+  // location-level door (e.g. sanitary area entrance): never opens for a food pickup code
+  if (g.kind === "pickup" && (d.kind === "door_lock" || d.kind === "turnstile")) return false;
+  return true;
 }
 
 async function logEvent(e: { grantId: string | null; device: Device; method: "qr" | "pin" | "staff_override"; result: AccessResult }) {
@@ -49,7 +52,9 @@ export async function verifyAccess(device: Device, input: { token?: string; pin?
     return { result: "denied_device_disabled", simulated: true };
   }
   const method = input.pin ? "pin" : "qr";
-  if (!(await rateLimit(`dev:${device.id}:${method}`, method === "pin" ? 8 : 60, 60))) {
+  // per device AND per location for PINs (10^6 space: spreading guesses over many readers must not help)
+  if (!(await rateLimit(`dev:${device.id}:${method}`, method === "pin" ? 8 : 60, 60))
+    || (method === "pin" && !(await rateLimit(`pin:loc:${device.location_id}`, 30, 60)))) {
     await logEvent({ grantId: null, device, method, result: "denied_rate_limited" });
     return { result: "denied_rate_limited", simulated: true };
   }
@@ -87,11 +92,16 @@ export async function verifyAccess(device: Device, input: { token?: string; pin?
     if (g.status === "used" || g.use_count >= g.max_uses) { lastDenial = "denied_used"; continue; }
     if (now < g.valid_from) { lastDenial = "denied_not_yet_valid"; continue; }
     if (now >= g.valid_until || g.status === "expired") { lastDenial = "denied_expired"; continue; }
+    if (g.user_id) {
+      const [owner] = await sql<{ status: string }[]>`select status from users where id = ${g.user_id}`;
+      if (owner?.status !== "active") { lastDenial = "denied_revoked"; continue; }
+    }
 
     const [claimed] = await sql<{ id: string }[]>`
       update access_grants set use_count = use_count + 1,
         status = case when use_count + 1 >= max_uses then 'used' else status end
       where id = ${g.id} and status = 'active' and use_count < max_uses and now() >= valid_from and now() < valid_until
+        and (user_id is null or exists (select 1 from users u where u.id = access_grants.user_id and u.status = 'active'))
       returning id`;
     if (!claimed) { lastDenial = "denied_used"; continue; }
 
@@ -107,9 +117,10 @@ export async function verifyAccess(device: Device, input: { token?: string; pin?
 
 /** Post-access rules: cabin check-in, cleaning thresholds for sanitary resources. */
 async function onAccessGranted(g: Grant, device: Device) {
-  if (g.kind === "cabin" || g.kind === "workspace") {
-    await sql`update bookings set status = 'checked_in' where status = 'confirmed' and id = (select booking_id from booking_items where id = (select booking_item_id from access_grants where id = ${g.id}))`;
-    if (g.resource_id) await sql`update resources set status = 'occupied' where id = ${g.resource_id} and status in ('available','reserved')`;
+  // first granted access of any booking-linked pass = the customer showed up (cabin, shower, locker, gym…)
+  await sql`update bookings set status = 'checked_in' where status = 'confirmed' and id = (select booking_id from booking_items where id = (select booking_item_id from access_grants where id = ${g.id}))`;
+  if ((g.kind === "cabin" || g.kind === "workspace") && g.resource_id) {
+    await sql`update resources set status = 'occupied' where id = ${g.resource_id} and status in ('available','reserved')`;
   }
   const resourceId = g.resource_id ?? device.resource_id;
   if (resourceId && (g.kind === "toilet" || g.kind === "shower" || g.kind === "locker_room")) {
@@ -168,6 +179,12 @@ export async function staffIssueGrant(actorId: string, input: { locationId: stri
   const r = await asSystem(async (tx) => {
     const ok = await tx<{ ok: boolean }[]>`select app.has_perm('access.manage', ${input.locationId}::uuid) as ok from (select set_config('app.user_id', ${actorId}, true)) s`;
     if (!ok[0]?.ok) throw new Error("forbidden");
+    const [offered] = await tx`select 1 from location_services where location_id = ${input.locationId} and service_id = ${input.serviceId} and active`;
+    if (!offered) throw new BookingError("forbidden_action");
+    if (input.resourceId) {
+      const [res] = await tx`select 1 from resources where id = ${input.resourceId} and location_id = ${input.locationId} and service_id = ${input.serviceId}`;
+      if (!res) throw new BookingError("forbidden_action");
+    }
     const now = new Date();
     return issueGrant(tx, { userId: null, locationId: input.locationId, serviceId: input.serviceId, resourceId: input.resourceId ?? null, kind: input.kind, validFrom: now, validUntil: new Date(now.getTime() + input.minutes * 60_000), maxUses: 1, issuedVia: input.reason });
   });

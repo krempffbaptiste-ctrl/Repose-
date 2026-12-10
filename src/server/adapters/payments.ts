@@ -11,6 +11,8 @@ export type CheckoutInput = {
   customerEmail: string;
   successPath: string;
   cancelPath: string;
+  /** Checkout must not be payable after this time (Stripe: between 30 min and 24 h from now). */
+  expiresAt: Date;
 };
 export type CheckoutResult = { provider: "sandbox" | "stripe"; providerRef: string; redirectUrl: string };
 
@@ -48,6 +50,7 @@ class StripeProvider implements PaymentProvider {
         payment_intent_data: { metadata: { payment_id: i.paymentId } },
         success_url: `${env.APP_URL}${i.successPath}`,
         cancel_url: `${env.APP_URL}${i.cancelPath}`,
+        expires_at: Math.floor(Math.min(i.expiresAt.getTime(), Date.now() + 23.5 * 3600_000) / 1000),
       },
       { idempotencyKey: i.idempotencyKey },
     );
@@ -67,6 +70,10 @@ class StripeProvider implements PaymentProvider {
 
 let provider: PaymentProvider | null = null;
 export function paymentProvider(): PaymentProvider {
+  if (!provider && !integrations.stripe && env.ALLOW_SANDBOX_PAYMENTS !== "true") {
+    // Never silently "accept" simulated payments on a production deployment.
+    throw new Error("Payments are not configured: set STRIPE_SECRET_KEY + STRIPE_WEBHOOK_SECRET, or ALLOW_SANDBOX_PAYMENTS=true for a demo deployment.");
+  }
   provider ??= integrations.stripe ? new StripeProvider() : new SandboxProvider();
   return provider;
 }

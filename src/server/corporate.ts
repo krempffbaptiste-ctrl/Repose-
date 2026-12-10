@@ -1,7 +1,7 @@
 import "server-only";
 import { asSystem, sql, withUser } from "./db";
 import { BookingError } from "./booking";
-import { confirmPayment } from "./payments";
+import { confirmPaymentInTx, settleConfirmation } from "./payments";
 import { randomToken, sha256 } from "./crypto";
 import { sendEmail } from "./adapters/email";
 import { audit } from "./audit";
@@ -30,7 +30,8 @@ async function memberMonthSpend(q: typeof sql, corpId: string, userId: string) {
  * checked and debited atomically (row lock on the account). Confirmation then follows the normal path.
  */
 export async function payBookingWithCorporate(userId: string, bookingId: string, corpId: string) {
-  const paymentId = await asSystem(async (tx) => {
+  // Debit and confirmation run in ONE transaction: the company balance can never be debited without the booking being confirmed.
+  const outcome = await asSystem(async (tx) => {
     const [b] = await tx<{ total_cents: number; currency: string; status: string }[]>`select total_cents, currency, status from bookings where id = ${bookingId} and user_id = ${userId} for update`;
     if (!b || b.status !== "pending_payment") throw new BookingError("not_payable");
     const [m] = await tx<{ monthly_allowance_cents: number | null }[]>`select monthly_allowance_cents from corporate_members where corporate_account_id = ${corpId} and user_id = ${userId} and status = 'active'`;
@@ -47,10 +48,10 @@ export async function payBookingWithCorporate(userId: string, bookingId: string,
     await tx`update corporate_accounts set credit_balance_cents = credit_balance_cents - ${b.total_cents} where id = ${corpId}`;
     await tx`update bookings set corporate_account_id = ${corpId} where id = ${bookingId}`;
     const [p] = await tx<{ id: string }[]>`insert into payments (user_id, booking_id, purpose, provider, provider_ref, idempotency_key, amount_cents, currency, status)
-      values (${userId}, ${bookingId}, 'booking', 'corporate_credit', ${`corp:${corpId}:${bookingId}`}, ${`corp:${bookingId}`}, ${b.total_cents}, ${b.currency}, 'processing') returning id`;
-    return p!.id;
+      values (${userId}, ${bookingId}, 'booking', 'corporate_credit', ${`corp:${corpId}:${bookingId}`}, ${`corp:${bookingId}:${Date.now()}`}, ${b.total_cents}, ${b.currency}, 'processing') returning id`;
+    return confirmPaymentInTx(tx, p!.id);
   });
-  return confirmPayment(paymentId);
+  return settleConfirmation(outcome);
 }
 
 async function assertCorpAdmin(userId: string, corpId: string) {

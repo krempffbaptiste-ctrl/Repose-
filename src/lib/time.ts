@@ -38,3 +38,8 @@ export function minutesOfDay(hhmm: string) {
   return h * 60 + m;
 }
 export const addMinutes = (d: Date, min: number) => new Date(d.getTime() + min * 60_000);
+/** Calendar arithmetic on a YYYY-MM-DD string (no timezone involved). */
+export function shiftDateStr(dateStr: string, days: number) {
+  const [y, m, d] = dateStr.split("-").map(Number) as [number, number, number];
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}

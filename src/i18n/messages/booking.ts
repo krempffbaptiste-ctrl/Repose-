@@ -26,7 +26,7 @@ export default defineMessages({
     },
     detail: {
       title: "Booking {ref}", items: "Details", paid: "Payment confirmed. Your access codes are ready.", access: "Open my access", cancel: "Cancel booking", cancelConfirm: "Cancel this booking?",
-      cancelled: "Booking cancelled.", refunded: "Refund of {amount} issued.", noRefund: "This cancellation is not refundable (less than 2 hours before start).",
+      cancelled: "Booking cancelled.", refunded: "Refund of {amount} issued.", noRefund: "This cancellation is not refundable (less than 2 hours before start).", refundPending: "The refund could not be processed yet; our team will retry it.",
       pay: "Pay now", extend: "Extend", extendText: "Add time if the next slot is free.", extended: "Extension added: pay it to confirm.",
       review: "Rate your experience", reviewThanks: "Thank you for your review.", report: "Report a problem", reportText: "Describe the issue: our team is alerted immediately.", reported: "Problem reported. A team member has been notified.",
       reportKinds: { dirty: "Not clean", broken: "Equipment broken", access_problem: "Access problem", noise: "Noise", other: "Other" },
@@ -58,7 +58,7 @@ export default defineMessages({
     },
     detail: {
       title: "Réservation {ref}", items: "Détail", paid: "Paiement confirmé. Vos codes d'accès sont prêts.", access: "Ouvrir mon accès", cancel: "Annuler la réservation", cancelConfirm: "Annuler cette réservation ?",
-      cancelled: "Réservation annulée.", refunded: "Remboursement de {amount} effectué.", noRefund: "Cette annulation n'est pas remboursable (moins de 2 heures avant le début).",
+      cancelled: "Réservation annulée.", refunded: "Remboursement de {amount} effectué.", noRefund: "Cette annulation n'est pas remboursable (moins de 2 heures avant le début).", refundPending: "Le remboursement n'a pas encore pu être traité ; notre équipe le relance.",
       pay: "Payer maintenant", extend: "Prolonger", extendText: "Ajoutez du temps si le créneau suivant est libre.", extended: "Prolongation ajoutée : payez-la pour la confirmer.",
       review: "Évaluez votre expérience", reviewThanks: "Merci pour votre avis.", report: "Signaler un problème", reportText: "Décrivez le problème : notre équipe est alertée immédiatement.", reported: "Problème signalé. Un membre de l'équipe a été prévenu.",
       reportKinds: { dirty: "Pas propre", broken: "Équipement défectueux", access_problem: "Problème d'accès", noise: "Bruit", other: "Autre" },

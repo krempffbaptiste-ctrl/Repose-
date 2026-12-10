@@ -10,7 +10,7 @@ const spec = {
       cron: { type: "http", scheme: "bearer", description: "CRON_SECRET" },
     },
     schemas: {
-      AccessResult: { type: "string", enum: ["granted", "denied_invalid", "denied_expired", "denied_not_yet_valid", "denied_used", "denied_revoked", "denied_wrong_device", "denied_device_disabled", "denied_rate_limited"] },
+      AccessResult: { type: "string", enum: ["granted", "denied"], description: "Generic on purpose: the precise reason is logged server-side only." },
       Error: { type: "object", properties: { error: { type: "string" } }, required: ["error"] },
     },
   },

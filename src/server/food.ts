@@ -3,6 +3,7 @@ import { asSystem, sql, withUser, type Tx } from "./db";
 import { BookingError, issueGrant } from "./booking";
 import { includedTax } from "@/lib/pricing";
 import { addMinutes } from "@/lib/time";
+import { audit } from "./audit";
 
 export type CartLine = { productId: string; quantity: number };
 
@@ -38,12 +39,14 @@ export async function createOrder(userId: string, locationId: string, lines: Car
   });
 }
 
-export async function confirmOrderInTx(tx: Tx, orderId: string) {
+/** Returns false when the order can no longer be paid (cancelled, already paid): the caller refunds. */
+export async function confirmOrderInTx(tx: Tx, orderId: string): Promise<boolean> {
   const [o] = await tx<{ id: string; user_id: string; location_id: string; status: string }[]>`select id, user_id, location_id, status from orders where id = ${orderId} for update`;
-  if (!o || o.status !== "pending_payment") return;
+  if (!o || o.status !== "pending_payment") return false;
   await tx`update orders set status = 'paid' where id = ${orderId}`;
   const now = new Date();
   await issueGrant(tx, { userId: o.user_id, locationId: o.location_id, orderId, kind: "pickup", validFrom: now, validUntil: addMinutes(now, 24 * 60), maxUses: 1 });
+  return true;
 }
 
 /** Unpaid orders older than 20 minutes are cancelled and their stock released. */
@@ -51,13 +54,37 @@ export async function releaseStaleOrders() {
   await asSystem(async (tx) => {
     const stale = await tx<{ id: string; location_id: string }[]>`update orders set status = 'cancelled' where status = 'pending_payment' and created_at < now() - interval '20 minutes' returning id, location_id`;
     for (const o of stale) {
+      await tx`update payments set status = 'cancelled', failure_reason = 'order_expired' where order_id = ${o.id} and status = 'requires_payment'`;
       await tx`update inventory i set quantity = i.quantity + oi.quantity from order_items oi where oi.order_id = ${o.id} and i.product_id = oi.product_id and i.location_id = ${o.location_id}`;
     }
   });
 }
 
+const ORDER_TRANSITIONS: Record<string, string[]> = {
+  paid: ["preparing", "ready", "cancelled"],
+  preparing: ["ready", "cancelled"],
+  ready: ["collected", "cancelled"],
+};
+
+/** Staff order workflow. Only forward transitions are allowed; cancelling a paid order refunds it and revokes the pickup code. */
 export async function setOrderStatus(actorId: string, orderId: string, status: "preparing" | "ready" | "collected" | "cancelled") {
-  return withUser(actorId, (tx) => tx`update orders set status = ${status} where id = ${orderId} and app.has_perm('food.manage', location_id) returning id`);
+  const rows = await withUser(actorId, async (tx) => {
+    const [o] = await tx<{ id: string; status: string; location_id: string }[]>`select id, status, location_id from orders where id = ${orderId} and app.has_perm('food.manage', location_id) for update`;
+    if (!o || !(ORDER_TRANSITIONS[o.status] ?? []).includes(status)) return [];
+    await tx`update orders set status = ${status} where id = ${orderId}`;
+    if (status === "cancelled") {
+      await tx`update inventory i set quantity = i.quantity + oi.quantity from order_items oi where oi.order_id = ${orderId} and i.product_id = oi.product_id and i.location_id = ${o.location_id}`;
+    }
+    return [{ id: o.id, location_id: o.location_id }];
+  });
+  if (rows[0]) await audit({ actorId, action: `food.order_${status}`, entity: "order", entityId: orderId, locationId: rows[0].location_id });
+  if (rows.length && status === "cancelled") {
+    await sql`update access_grants set status = 'revoked', revoked_at = now(), revoked_by = ${actorId}, revoke_reason = 'order_cancelled' where order_id = ${orderId} and status = 'active'`;
+    const { refundPayment } = await import("./payments");
+    const pays = await sql<{ id: string; amount_cents: number; refunded_cents: number }[]>`select id, amount_cents, refunded_cents from payments where order_id = ${orderId} and status in ('succeeded','partially_refunded')`;
+    for (const p of pays) await refundPayment(p.id, p.amount_cents - p.refunded_cents, "order_cancelled_by_staff", actorId, { key: `order-cancel:${orderId}:${p.id}` });
+  }
+  return rows;
 }
 
 /** Customer cancels an unpaid order: stock is released atomically. Paid orders go through support/refund. */

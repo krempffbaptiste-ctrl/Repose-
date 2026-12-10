@@ -44,7 +44,7 @@ export async function cancelBookingAction(_: FormState, form: FormData): Promise
     const r = await cancelBooking(u.id, id);
     const [b] = await withUser(u.id, (tx) => tx<{ currency: string }[]>`select currency from bookings where id = ${id}`);
     revalidatePath(`/account/bookings/${id}`);
-    return { ok: [t("booking.detail.cancelled"), r.refundedCents ? t("booking.detail.refunded", { amount: formatMoney(r.refundedCents, b?.currency ?? "EUR", locale) }) : r.refundable ? "" : t("booking.detail.noRefund")].filter(Boolean).join(" ") };
+    return { ok: [t("booking.detail.cancelled"), r.refundedCents ? t("booking.detail.refunded", { amount: formatMoney(r.refundedCents, b?.currency ?? "EUR", locale) }) : r.refundFailed ? t("booking.detail.refundPending") : r.refundable ? "" : t("booking.detail.noRefund")].filter(Boolean).join(" ") };
   } catch (e) { return { error: await errMsg(e) }; }
 }
 
@@ -63,10 +63,14 @@ export async function reportAction(_: FormState, form: FormData): Promise<FormSt
   const { t } = await getI18n();
   if (!(await rateLimit(`report:${u.id}`, 10, 3600))) return { error: t("common.errors.rateLimited") };
   const id = String(form.get("bookingId"));
-  const [b] = await withUser(u.id, (tx) => tx<{ location_id: string; resource_id: string | null }[]>`
-    select b.location_id, (select resource_id from booking_items where booking_id = b.id and resource_id is not null limit 1) as resource_id
+  const [b] = await withUser(u.id, (tx) => tx<{ location_id: string; resource_id: string | null; live: boolean }[]>`
+    select b.location_id, (select resource_id from booking_items where booking_id = b.id and resource_id is not null limit 1) as resource_id,
+      (b.status in ('confirmed','checked_in') and exists (select 1 from booking_items bi where bi.booking_id = b.id and bi.status = 'active'
+        and now() between bi.starts_at - interval '10 minutes' and bi.ends_at)) as live
     from bookings b where b.id = ${id} and b.user_id = ${u.id}`);
   if (!b) return { error: t("common.errors.booking_not_found") };
+  // SOS flags the space as an emergency: only possible while the customer is actually there
+  if (String(form.get("kind")) === "sos" && !b.live) return { error: t("common.errors.forbidden_action") };
   try {
     await reportIncident(u.id, { locationId: b.location_id, resourceId: b.resource_id, kind: String(form.get("kind")), description: String(form.get("description") ?? "") });
     return { ok: t("booking.detail.reported") };

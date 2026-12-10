@@ -33,6 +33,7 @@ jobs:
       SESSION_SECRET: ci-session-secret-0123456789abcdef0123456789
       ACCESS_TOKEN_SECRET: ci-access-secret-0123456789abcdef01234567
       ENCRYPTION_KEY: ci-encryption-key-0123456789abcdef012345678
+      ALLOW_SANDBOX_PAYMENTS: "true"
       CRON_SECRET: ci-cron-secret-0123456789abcdef0123456789ab
       DEMO_PASSWORD: CiDemo-Password-2026!
       ALLOW_DEMO_ACCOUNTS: "true"

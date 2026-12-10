@@ -84,9 +84,9 @@ export async function createBooking(input: CreateBookingInput): Promise<Quote> {
   await releaseExpiredHolds();
 
   // promo lookup (security definer function, no broad read access)
-  let promo: { id: string; kind: "percent" | "fixed"; value: number; universes: string[] | null } | null = null;
+  let promo: { id: string; kind: "percent" | "fixed"; value: number; universes: string[] | null; currency: string | null } | null = null;
   if (input.promoCode) {
-    const [p] = await withUser(input.userId, (tx) => tx<{ id: string; kind: "percent" | "fixed"; value: number; universes: string[] | null }[]>`select * from app.find_promo(${input.promoCode!.trim()})`);
+    const [p] = await withUser(input.userId, (tx) => tx<{ id: string; kind: "percent" | "fixed"; value: number; universes: string[] | null; currency: string | null }[]>`select * from app.find_promo(${input.promoCode!.trim()})`);
     if (!p) throw new BookingError("invalid_promo");
     promo = p;
   }
@@ -96,6 +96,8 @@ export async function createBooking(input: CreateBookingInput): Promise<Quote> {
       const [loc] = await tx<LocationRow[]>`select id, status, timezone, currency, vat_rate, opening_hours from locations where id = ${input.locationId}`;
       if (!loc) throw new BookingError("location_not_found");
       if (loc.status === "preparing") throw new BookingError("location_not_open");
+      // a fixed-amount promo is expressed in one currency: never apply 10 EUR as 10 GBP / 1000 JPY
+      if (promo?.kind === "fixed" && promo.currency && promo.currency.trim() !== loc.currency) throw new BookingError("promo_not_applicable");
       const rules = await loadPriceRules(tx, loc.id);
       const [member] = await tx<{ discount_pct: number }[]>`select discount_pct from app.my_membership()`;
       const vat = Number(loc.vat_rate);
@@ -108,7 +110,8 @@ export async function createBooking(input: CreateBookingInput): Promise<Quote> {
           where s.id = ${item.serviceId} and s.active`;
         if (!service) throw new BookingError("service_unavailable");
         if (promo?.universes?.length && !promo.universes.includes(service.universe)) throw new BookingError("promo_not_applicable");
-        const qty = Math.max(1, Math.min(item.quantity ?? 1, 50));
+        // instant access (shared WC, shower area…) is one person per pass: the grant is single-entry
+        const qty = service.booking_mode === "instant_access" ? 1 : Math.max(1, Math.min(item.quantity ?? 1, 50));
 
         if (service.booking_mode === "session") {
           if (!item.classSessionId) throw new BookingError("session_required");
@@ -139,6 +142,11 @@ export async function createBooking(input: CreateBookingInput): Promise<Quote> {
         if (!isOpenAt(loc.opening_hours, startsAt, loc.timezone, Math.min(item.durationMin, 24 * 60))) throw new BookingError("closed");
         if (qty > res.capacity) throw new BookingError("over_capacity");
         const endsAt = addMinutes(startsAt, item.durationMin);
+        if (service.booking_mode === "instant_access") {
+          // non-exclusive resource: serialize and count concurrent passes against its capacity
+          const [load] = await tx<{ n: number }[]>`select app.resource_load(${res.id}, ${startsAt}, ${endsAt}) as n`;
+          if ((load?.n ?? 0) + qty > res.capacity) throw new BookingError("slot_unavailable");
+        }
         const bufferEnds = addMinutes(endsAt, res.cleaning_buffer_min ?? service.cleaning_buffer_min);
         const price = resolvePrice(rules, { serviceId: service.id, locationId: loc.id, category: res.category, durationMin: item.durationMin, quantity: 1, start: startsAt, timeZone: loc.timezone });
         if (!price) throw new BookingError("no_price");
@@ -149,10 +157,15 @@ export async function createBooking(input: CreateBookingInput): Promise<Quote> {
       const subtotal = prepared.reduce((s, p) => s + p.total, 0);
       const { discount, total } = applyPromo(subtotal, promo, member?.discount_pct ?? 0);
       const tax = includedTax(total, vat);
+      // reserve the promo now (rolled back with the transaction on dry runs and failures)
+      if (promo) {
+        const [r] = await tx<{ ok: boolean }[]>`select app.reserve_promo(${promo.id}) as ok`;
+        if (!r?.ok) throw new BookingError("invalid_promo");
+      }
       const [booking] = await tx<{ id: string; reference: string }[]>`
-        insert into bookings (user_id, location_id, status, subtotal_cents, discount_cents, tax_cents, total_cents, currency, promo_code_id,
+        insert into bookings (user_id, location_id, status, subtotal_cents, discount_cents, tax_cents, total_cents, currency, promo_code_id, promo_reserved,
           corporate_account_id, source, partner_id, group_size, recurrence_group, hold_expires_at)
-        values (${input.userId}, ${loc.id}, 'pending_payment', ${subtotal}, ${discount}, ${tax}, ${total}, ${loc.currency}, ${promo?.id ?? null},
+        values (${input.userId}, ${loc.id}, 'pending_payment', ${subtotal}, ${discount}, ${tax}, ${total}, ${loc.currency}, ${promo?.id ?? null}, ${!!promo},
           ${input.corporateAccountId ?? null}, ${input.source ?? "web"}, ${input.partnerId ?? null}, ${input.groupSize ?? 1}, ${input.recurrenceGroup ?? null},
           now() + make_interval(mins => ${HOLD_MINUTES}))
         returning id, reference`;
@@ -190,13 +203,21 @@ export async function issueGrant(
 }
 
 /** Called (system context) once payment is verified server-side, or immediately for free bookings. */
-export async function confirmBookingInTx(tx: Tx, bookingId: string, issuedVia = "payment"): Promise<{ ok: true } | { ok: false; reason: "slot_lost" }> {
-  const [b] = await tx<{ id: string; user_id: string; location_id: string; status: string; promo_code_id: string | null; total_cents: number; partner_id: string | null }[]>`
-    select id, user_id, location_id, status, promo_code_id, total_cents, partner_id from bookings where id = ${bookingId} for update`;
+export type ConfirmResult = { ok: true; already?: boolean } | { ok: false; reason: "slot_lost" | "not_payable" };
+
+/**
+ * Confirms a booking whose payment is verified. Only a booking awaiting payment (or whose hold just lapsed)
+ * can be confirmed: a booking cancelled by the customer or staff is never brought back to life by a late payment.
+ */
+export async function confirmBookingInTx(tx: Tx, bookingId: string, issuedVia = "payment"): Promise<ConfirmResult> {
+  const [b] = await tx<{ id: string; user_id: string; location_id: string; status: string; promo_code_id: string | null; promo_reserved: boolean; total_cents: number; partner_id: string | null }[]>`
+    select id, user_id, location_id, status, promo_code_id, promo_reserved, total_cents, partner_id from bookings where id = ${bookingId} for update`;
   if (!b) throw new BookingError("booking_not_found");
-  if (["confirmed", "checked_in", "completed"].includes(b.status)) return { ok: true };
+  if (["confirmed", "checked_in", "completed"].includes(b.status)) return { ok: true, already: true };
+  if (!["pending_payment", "expired"].includes(b.status)) return { ok: false, reason: "not_payable" };
   try {
     await tx.savepoint(async (sp) => {
+      // 'cancelled' items here can only come from an expired hold (the booking itself is pending_payment/expired)
       await sp`update booking_items set status = 'active', hold_expires_at = null where booking_id = ${bookingId} and status in ('held','cancelled')`;
       // capacity re-check for class sessions (a lapsed hold may have been taken meanwhile)
       const over = await sp`select 1 from booking_items bi join class_sessions cs on cs.id = bi.class_session_id
@@ -212,7 +233,11 @@ export async function confirmBookingInTx(tx: Tx, bookingId: string, issuedVia = 
     throw e;
   }
   await tx`update bookings set status = 'confirmed', hold_expires_at = null where id = ${bookingId}`;
-  if (b.promo_code_id) await tx`update promo_codes set redeemed_count = redeemed_count + 1 where id = ${b.promo_code_id}`;
+  // the promo was reserved at creation; if the hold lapsed and released it, count it again (the customer paid the discounted price)
+  if (b.promo_code_id && !b.promo_reserved) {
+    await tx`update promo_codes set redeemed_count = redeemed_count + 1 where id = ${b.promo_code_id}`;
+    await tx`update bookings set promo_reserved = true where id = ${bookingId}`;
+  }
 
   const items = await tx<{ id: string; resource_id: string | null; service_id: string; key: string; starts_at: Date; ends_at: Date; universe: string }[]>`
     select bi.id, bi.resource_id, bi.service_id, s.key, bi.starts_at, bi.ends_at, s.universe

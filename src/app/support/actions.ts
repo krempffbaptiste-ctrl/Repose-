@@ -24,6 +24,7 @@ export async function createTicketAction(_: FormState, form: FormData): Promise<
   if (!(await rateLimit(`ticket:${user?.id ?? ipHash}`, 5, 3600))) return { error: t("support.page.errorRate") };
   const p = schema.safeParse(Object.fromEntries(form));
   if (!p.success || (!user && !p.data.email)) return { error: t("support.page.invalid") };
+  if (!user && !(await rateLimit(`ticket:email:${p.data.email!.toLowerCase()}`, 3, 3600))) return { error: t("support.page.errorRate") };
   const d = p.data;
   let ref: string;
   if (user) {

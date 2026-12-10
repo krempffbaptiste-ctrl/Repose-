@@ -105,6 +105,7 @@ const PRIVILEGED = ["admin", "superadmin"];
 export async function searchUsers(actorId: string, q: string) {
   if (!(await hasPerm(actorId, "users.manage"))) throw new AdminError("forbidden");
   const term = `%${q.trim().slice(0, 100)}%`;
+  if (q.trim()) await audit({ actorId, action: "users.search", entity: "user", metadata: { length: q.trim().length } });
   return withUser(actorId, (tx) => tx<{ id: string; email: string; status: string; is_demo: boolean; created_at: Date; display_name: string | null; roles: { id: string; role_key: string; location: string | null; organization: string | null }[] }[]>`
     select u.id, u.email::text, u.status, u.is_demo, u.created_at, p.display_name,
       coalesce((select json_agg(json_build_object('id', ra.id, 'role_key', ra.role_key, 'location', l.name, 'organization', o.name)) from role_assignments ra
@@ -156,6 +157,7 @@ export async function setUserStatus(actorId: string, userId: string, status: "ac
 /* ---------------------------------------------------------------- outbox (system table) */
 export async function emailOutbox(actorId: string) {
   if (!(await hasPerm(actorId, "users.manage")) && !(await hasPerm(actorId, "support.manage"))) throw new AdminError("forbidden");
+  await audit({ actorId, action: "email_outbox.view", entity: "email_outbox" });
   // Recipient addresses are masked: the viewer is for delivery monitoring, not for reading customer emails.
   return sql<{ id: string; to_masked: string; template: string; subject: string; category: string; status: string; provider: string | null; created_at: Date }[]>`
     select id, regexp_replace(to_email::text, '^(.).*(@.*)$', '\\1***\\2') as to_masked, template, subject, category, status, provider, created_at
@@ -182,6 +184,7 @@ export async function adminRefund(actorId: string, paymentId: string, amountCent
   if (!Number.isInteger(amountCents) || amountCents <= 0) throw new AdminError("invalid");
   try {
     const r = await refundPayment(paymentId, amountCents, reason.slice(0, 200) || "staff_refund", actorId);
+    if (!r.ok) throw new AdminError("refund_failed");
     await audit({ actorId, action: "finance.refund", entity: "payment", entityId: paymentId, locationId: p.location_id, metadata: { amountCents: r.amount, reason } });
     return r;
   } catch (e) {

@@ -85,8 +85,13 @@ export async function completeCleaning(actorId: string, taskId: string, notes: s
 
 export async function createManualCleaning(actorId: string, locationId: string, resourceId: string | null) {
   if (!(await hasPerm(actorId, "ops.cleaning", locationId))) throw new AdminError("forbidden");
+  if (resourceId) {
+    const [r] = await sql`select 1 from resources where id = ${resourceId} and location_id = ${locationId}`;
+    if (!r) throw new AdminError("forbidden");
+  }
   const { createCleaningTask } = await import("./access");
   await createCleaningTask(locationId, resourceId, "manual", 15);
+  await audit({ actorId, action: "ops.cleaning_manual", entity: "resource", entityId: resourceId, locationId });
 }
 
 /* ---------------------------------------------------------------- maintenance */
@@ -118,8 +123,9 @@ export async function setMaintenanceStatus(actorId: string, taskId: string, stat
 
 export async function adjustPart(actorId: string, partId: string, delta: number) {
   if (![-1, 1].includes(delta)) throw new AdminError("invalid");
-  const r = await withUser(actorId, (tx) => tx`update spare_parts set quantity = greatest(0, quantity + ${delta}) where id = ${partId} returning id`);
+  const r = await withUser(actorId, (tx) => tx<{ id: string; location_id: string | null }[]>`update spare_parts set quantity = greatest(0, quantity + ${delta}) where id = ${partId} returning id, location_id`);
   if (!r.length) throw new AdminError("forbidden");
+  await audit({ actorId, action: "ops.spare_part_adjust", entity: "spare_part", entityId: partId, locationId: r[0]!.location_id, metadata: { delta } });
 }
 
 /* ---------------------------------------------------------------- incidents & SOS */

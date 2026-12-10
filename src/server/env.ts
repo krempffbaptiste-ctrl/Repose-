@@ -20,6 +20,10 @@ const schema = z.object({
   ANTHROPIC_MODEL: z.string().default("claude-opus-5-5"),
   SENTRY_DSN: z.string().optional(),
   CRON_SECRET: isProd ? z.string().min(32, "CRON_SECRET must be set in production") : z.string().optional(),
+  /** Explicit opt-in to run the simulated payment provider on a production build (demo/preview only). */
+  ALLOW_SANDBOX_PAYMENTS: z.enum(["true", "false"]).default(isProd ? "false" : "true"),
+  /** Header set by YOUR hosting platform with the real client IP (e.g. "x-real-ip" on Vercel). Empty = right-most X-Forwarded-For hop. */
+  CLIENT_IP_HEADER: z.string().default(""),
   ALLOW_DEMO_ACCOUNTS: z.enum(["true", "false"]).default(isProd ? "false" : "true"),
 });
 

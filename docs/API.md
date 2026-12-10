@@ -25,7 +25,7 @@ curl -s -X POST "$APP_URL/api/v1/access/verify" \
   -d '{"pin":"123456"}'
 ```
 
-Response: `{"result":"granted"|"denied_invalid"|"denied_expired"|"denied_not_yet_valid"|"denied_used"|"denied_revoked"|"denied_wrong_device"|"denied_device_disabled"|"denied_rate_limited","unlock":bool,"simulated":bool}`.
+Response: `{"result":"granted"|"denied","unlock":bool,"simulated":bool}` (HTTP 429 when rate limited). The precise reason (invalid, expired, used, revoked, wrong device, …) is never returned to the device; it is recorded in `access_events` and shown to staff in the operations reader console.
 
 Status codes:
 - 401: unknown device

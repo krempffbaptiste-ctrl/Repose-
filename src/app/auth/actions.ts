@@ -3,17 +3,17 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 import { sql } from "@/server/db";
 import { createSession, clientFingerprint, getPendingMfaUserId, getSessionRow } from "@/server/auth";
-import { decrypt, hashPassword, randomToken, sha256, verifyPassword, verifyTotp } from "@/server/crypto";
+import { decrypt, hashPassword, randomToken, sha256, verifyPassword, totpCounter } from "@/server/crypto";
 import { rateLimit } from "@/server/rate-limit";
 import { env } from "@/server/env";
 import { sendEmail } from "@/server/adapters/email";
 import { getI18n } from "@/i18n/server";
 import { audit } from "@/server/audit";
 import { passwordOk } from "@/lib/password";
+import { safeNext } from "@/lib/safe-redirect";
 
 export type FormState = { error?: string; ok?: string } | null;
 
-const safeNext = (n: unknown) => (typeof n === "string" && n.startsWith("/") && !n.startsWith("//") ? n : "/account");
 
 export async function loginAction(_: FormState, form: FormData): Promise<FormState> {
   const { t } = await getI18n();
@@ -75,7 +75,11 @@ export async function mfaAction(_: FormState, form: FormData): Promise<FormState
   if (!(await rateLimit(`mfa:${userId}`, 6, 300))) return { error: t("common.errors.rateLimited") };
   const [u] = await sql<{ mfa_secret_enc: string | null }[]>`select mfa_secret_enc from users where id = ${userId}`;
   const code = String(form.get("code") ?? "").replace(/\s/g, "");
-  if (!u?.mfa_secret_enc || !verifyTotp(decrypt(u.mfa_secret_enc, env.ENCRYPTION_KEY), code)) return { error: t("auth.mfa.invalid") };
+  const counter = u?.mfa_secret_enc ? totpCounter(decrypt(u.mfa_secret_enc, env.ENCRYPTION_KEY), code) : null;
+  if (counter === null) return { error: t("auth.mfa.invalid") };
+  // a code is accepted once: replaying an intercepted code within its 90 s window is refused
+  const fresh = await sql`update users set mfa_last_counter = ${counter} where id = ${userId} and (mfa_last_counter is null or mfa_last_counter < ${counter}) returning id`;
+  if (!fresh.length) return { error: t("auth.mfa.invalid") };
   await sql`update auth_sessions set mfa_passed = true where id = ${s.id}`;
   redirect(safeNext(form.get("next")));
 }
@@ -84,7 +88,7 @@ export async function forgotAction(_: FormState, form: FormData): Promise<FormSt
   const { t } = await getI18n();
   const email = String(form.get("email") ?? "").trim().toLowerCase().slice(0, 254);
   const { ip } = await clientFingerprint();
-  if (!(await rateLimit(`forgot:${ip}`, 5, 900))) return { error: t("common.errors.rateLimited") };
+  if (!(await rateLimit(`forgot:${ip}`, 5, 900)) || !(await rateLimit(`forgot:email:${email}`, 3, 3600))) return { error: t("common.errors.rateLimited") };
   const [u] = await sql<{ id: string }[]>`select id from users where email = ${email} and status = 'active'`;
   if (u) {
     const token = randomToken(32);

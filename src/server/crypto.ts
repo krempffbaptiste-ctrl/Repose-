@@ -95,12 +95,16 @@ export function totp(secretB32: string, timeMs = Date.now(), step = 30, digits =
   return String(code % 10 ** digits).padStart(digits, "0");
 }
 export function verifyTotp(secretB32: string, code: string, timeMs = Date.now(), window = 1): boolean {
-  if (!/^\d{6}$/.test(code)) return false;
+  return totpCounter(secretB32, code, timeMs, window) !== null;
+}
+/** The 30 s time-step counter the code matches (for replay protection), or null. */
+export function totpCounter(secretB32: string, code: string, timeMs = Date.now(), window = 1): number | null {
+  if (!/^\d{6}$/.test(code)) return null;
   for (let w = -window; w <= window; w++) {
-    const c = totp(secretB32, timeMs + w * 30_000);
-    if (safeEqual(Buffer.from(c), Buffer.from(code))) return true;
+    const t = timeMs + w * 30_000;
+    if (safeEqual(Buffer.from(totp(secretB32, t)), Buffer.from(code))) return Math.floor(t / 30_000);
   }
-  return false;
+  return null;
 }
 export function otpauthUrl(secret: string, account: string) {
   return `otpauth://totp/${encodeURIComponent("RIPOSE:" + account)}?secret=${secret}&issuer=RIPOSE&algorithm=SHA1&digits=6&period=30`;

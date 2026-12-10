@@ -4,10 +4,13 @@ import { requireUser } from "@/server/auth";
 import { BookingError, confirmFreeBooking, createBooking } from "@/server/booking";
 import { startPayment } from "@/server/payments";
 import { parseItem, readCart, writeCart, type CartItem } from "@/server/cart";
-import { consumeIncludedAccess, releaseIncludedAccess } from "@/server/subscriptions";
+import { consumeIncludedAccess, linkIncludedAccess, releaseIncludedAccess } from "@/server/subscriptions";
 import { payBookingWithCorporate } from "@/server/corporate";
 import { sql, withUser } from "@/server/db";
 import { rateLimit } from "@/server/rate-limit";
+import { safeNext } from "@/lib/safe-redirect";
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 function itemsFromForm(form: FormData): CartItem[] {
   const base = {
@@ -52,6 +55,7 @@ async function checkout(userId: string, locationId: string, items: CartItem[], p
     const code = e instanceof BookingError ? e.code : "generic";
     redirect(`/book/cart?error=${encodeURIComponent(code)}`);
   }
+  await linkIncludedAccess(usageIds, bookingId);
   await writeCart(null);
   if (total === 0) {
     const allIncluded = prepared.every((p) => p.priceOverrideCents === 0);
@@ -110,8 +114,11 @@ export async function checkoutCartAction(form: FormData) {
 export async function joinWaitlistAction(form: FormData) {
   const user = await requireUser();
   const sessionId = String(form.get("classSessionId") ?? "");
+  if (!UUID_RE.test(sessionId)) redirect("/book");
+  if (!(await rateLimit(`waitlist:${user.id}`, 20, 3600))) redirect("/book");
   const [s] = await sql<{ location_id: string; service_id: string }[]>`select location_id, service_id from class_sessions where id = ${sessionId}`;
   if (!s) redirect("/book");
   await withUser(user.id, (tx) => tx`insert into waitlist_entries (user_id, location_id, service_id, class_session_id) values (${user.id}, ${s.location_id}, ${s.service_id}, ${sessionId})`);
-  redirect(`${String(form.get("back") ?? "/book")}&waitlisted=1`);
+  const back = safeNext(form.get("back"), "/book");
+  redirect(`${back}${back.includes("?") ? "&" : "?"}waitlisted=1`);
 }

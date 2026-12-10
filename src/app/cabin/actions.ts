@@ -1,7 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { requireUser } from "@/server/auth";
-import { endCabinSession, extendBooking, getCabinSession, reportIncident, setCabinState } from "@/server/cabin";
+import { endCabinSession, extendBooking, getCabinSession, isLive, reportIncident, setCabinState } from "@/server/cabin";
 import { startPayment } from "@/server/payments";
 import { BookingError } from "@/server/booking";
 import type { CabinState } from "@/server/adapters/iot";
@@ -16,8 +16,11 @@ export async function cabinStateAction(itemId: string, patch: Partial<CabinState
 
 export async function cabinAssistanceAction(itemId: string, kind: "assistance" | "sos") {
   const u = await requireUser();
+  if (kind !== "assistance" && kind !== "sos") return { ok: false };
+  if (!(await rateLimit(`cabin-help:${u.id}`, 5, 600))) return { ok: false, error: "rateLimited" };
   const s = await getCabinSession(u.id, itemId);
-  if (!s) return { ok: false };
+  // only during the stay (the physical emergency button and staff remain the primary safety mechanism)
+  if (!s || !isLive(s)) return { ok: false };
   await reportIncident(u.id, { locationId: s.location_id, resourceId: s.resource_id, kind, description: kind === "sos" ? "SOS déclenché depuis l'application" : "Demande d'assistance depuis l'application" });
   return { ok: true };
 }
@@ -26,8 +29,10 @@ export async function endSessionAction(form: FormData) {
   const u = await requireUser();
   const itemId = String(form.get("itemId"));
   const s = await getCabinSession(u.id, itemId);
-  await endCabinSession(u.id, itemId);
-  redirect(`/account/bookings/${s?.booking_id}?ended=1`);
+  if (!s) redirect("/account/bookings");
+  try { await endCabinSession(u.id, itemId); }
+  catch { redirect(`/account/bookings/${s.booking_id}`); }
+  redirect(`/account/bookings/${s.booking_id}?ended=1`);
 }
 
 export async function extendAction(form: FormData) {

@@ -17,10 +17,16 @@ export async function runTick() {
     and not exists (select 1 from booking_items bi where bi.booking_id = b.id and bi.status = 'active' and bi.ends_at > now()) returning id`).length;
   out.noShow = (await sql`update bookings b set status = 'no_show' where status = 'confirmed'
     and exists (select 1 from booking_items bi where bi.booking_id = b.id)
-    and not exists (select 1 from booking_items bi where bi.booking_id = b.id and bi.status = 'active' and bi.ends_at > now() - interval '15 minutes') returning id`).length;
+    and not exists (select 1 from booking_items bi where bi.booking_id = b.id and bi.status = 'active' and bi.ends_at > now() - interval '15 minutes')
+    and not exists (select 1 from access_grants g join booking_items bi on bi.id = g.booking_item_id where bi.booking_id = b.id and g.use_count > 0) returning id`).length;
+  // used but never flagged checked_in (e.g. before the check-in rule covered every kind): complete them instead
+  out.completed += (await sql`update bookings b set status = 'completed' where status = 'confirmed'
+    and exists (select 1 from access_grants g join booking_items bi on bi.id = g.booking_item_id where bi.booking_id = b.id and g.use_count > 0)
+    and not exists (select 1 from booking_items bi where bi.booking_id = b.id and bi.status = 'active' and bi.ends_at > now()) returning id`).length;
   // resources freed from cleaning after their buffer when no cleaning task is open
   out.resourcesReleased = (await sql`update resources r set status = 'available' where status = 'cleaning'
-    and not exists (select 1 from cleaning_tasks c where c.resource_id = r.id and c.status in ('pending','in_progress','failed_qc')) returning id`).length;
+    and not exists (select 1 from cleaning_tasks c where c.resource_id = r.id and c.status in ('pending','in_progress','failed_qc'))
+    and not exists (select 1 from booking_items bi where bi.resource_id = r.id and bi.status in ('active','held') and bi.ends_at <= now() and bi.buffer_ends_at > now()) returning id`).length;
   // reminders 60 min before start (once per booking)
   const due = await sql<{ id: string; user_id: string }[]>`select b.id, b.user_id from bookings b
     where b.status = 'confirmed' and b.user_id is not null

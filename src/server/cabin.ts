@@ -24,7 +24,7 @@ export async function getCabinSession(userId: string, itemId: string): Promise<C
   return { ...row, device_id: d?.id ?? null, device_state: { ...defaultCabinState, ...(d?.state ?? {}) }, sound_profiles: c?.sound_profiles ?? ["silence"] };
 }
 
-function isLive(s: CabinSession) {
+export function isLive(s: CabinSession) {
   const now = Date.now();
   return s.status === "active" && ["confirmed", "checked_in"].includes(s.booking_status) && now >= s.starts_at.getTime() - 10 * 60_000 && now < s.ends_at.getTime();
 }
@@ -52,7 +52,7 @@ export async function setCabinState(userId: string, itemId: string, patch: Parti
 /** Ends the session early: resource goes to cleaning, access revoked, cleaning task created. No refund for early end. */
 export async function endCabinSession(userId: string, itemId: string) {
   const s = await getCabinSession(userId, itemId);
-  if (!s || s.status !== "active") throw new BookingError("forbidden_action");
+  if (!s || !isLive(s)) throw new BookingError("forbidden_action");
   await asSystem(async (tx) => {
     const now = new Date();
     if (now < s.ends_at && now > s.starts_at) {

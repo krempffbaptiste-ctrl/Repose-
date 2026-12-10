@@ -35,6 +35,8 @@ export default async function SandboxCheckout({ params, searchParams }: { params
     const u = await requireUser();
     const pay = await load(paymentId, u.id);
     if (!pay) redirect("/account");
+    // a cancelled/superseded checkout can no longer be paid (a real provider would refuse it too)
+    if (!["requires_payment", "failed"].includes(pay.status)) redirect(successPath(pay).replace(/[?&](paid|gift)=1$/, ""));
     await confirmPayment(pay.id); // server-side confirmation, same path as a verified webhook
     redirect(successPath(pay));
   }
