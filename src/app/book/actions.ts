@@ -4,7 +4,8 @@ import { requireUser } from "@/server/auth";
 import { BookingError, confirmFreeBooking, createBooking } from "@/server/booking";
 import { startPayment } from "@/server/payments";
 import { parseItem, readCart, writeCart, type CartItem } from "@/server/cart";
-import { consumeIncludedAccess } from "@/server/subscriptions";
+import { consumeIncludedAccess, releaseIncludedAccess } from "@/server/subscriptions";
+import { payBookingWithCorporate } from "@/server/corporate";
 import { sql, withUser } from "@/server/db";
 import { rateLimit } from "@/server/rate-limit";
 
@@ -28,16 +29,18 @@ function itemsFromForm(form: FormData): CartItem[] {
 
 const ACCESS_KIND: Record<string, string> = { "access.toilet": "toilet", "access.shower": "shower", "access.locker_room": "locker_room" };
 
-async function checkout(userId: string, locationId: string, items: CartItem[], promo: string | null): Promise<never> {
+async function checkout(userId: string, locationId: string, items: CartItem[], promo: string | null, corpId: string | null = null): Promise<never> {
   if (!(await rateLimit(`book:${userId}`, 30, 600))) redirect(`/book/cart?error=rateLimited`);
   // subscription quotas for sanitary access (bounded, never unlimited)
   const keys = await sql<{ id: string; key: string }[]>`select id, key from services where id = any(${items.map((i) => i.serviceId)}::uuid[])`;
   const keyOf = new Map(keys.map((k) => [k.id, k.key]));
   const prepared = [];
+  const usageIds: string[] = [];
   for (const it of items) {
     const kind = ACCESS_KIND[keyOf.get(it.serviceId) ?? ""];
-    const included = kind ? await consumeIncludedAccess(userId, kind) : false;
-    prepared.push({ ...it, startsAt: new Date(it.startsAt), priceOverrideCents: included ? 0 : undefined });
+    const usage = kind ? await consumeIncludedAccess(userId, kind) : null;
+    if (usage) usageIds.push(usage);
+    prepared.push({ ...it, startsAt: new Date(it.startsAt), priceOverrideCents: usage ? 0 : undefined });
   }
   let bookingId: string;
   let total: number;
@@ -45,6 +48,7 @@ async function checkout(userId: string, locationId: string, items: CartItem[], p
     const b = await createBooking({ userId, locationId, items: prepared, promoCode: promo, source: "web" });
     bookingId = b.bookingId; total = b.totalCents;
   } catch (e) {
+    await releaseIncludedAccess(usageIds);
     const code = e instanceof BookingError ? e.code : "generic";
     redirect(`/book/cart?error=${encodeURIComponent(code)}`);
   }
@@ -53,6 +57,13 @@ async function checkout(userId: string, locationId: string, items: CartItem[], p
     const allIncluded = prepared.every((p) => p.priceOverrideCents === 0);
     await confirmFreeBooking(userId, bookingId, allIncluded ? "subscription" : "free_rule");
     redirect(`/account/bookings/${bookingId}?paid=1`);
+  }
+  if (corpId) {
+    // The booking is created (held) either way; if the company account refuses, the user can still pay personally.
+    let corpError: string | null = null;
+    try { await payBookingWithCorporate(userId, bookingId, corpId); }
+    catch (e) { corpError = e instanceof BookingError ? e.code : "generic"; }
+    redirect(corpError ? `/account/bookings/${bookingId}?error=${encodeURIComponent(corpError)}` : `/account/bookings/${bookingId}?paid=1`);
   }
   const { redirectUrl } = await startPayment(userId, "booking", bookingId);
   redirect(redirectUrl);
@@ -91,7 +102,9 @@ export async function checkoutCartAction(form: FormData) {
   const user = await requireUser("/book/cart");
   const cart = await readCart();
   if (!cart) redirect("/book/cart");
-  await checkout(user.id, cart.locationId, cart.items, (form.get("promo") as string) || null);
+  const corp = String(form.get("corp") ?? "");
+  const corpId = /^[0-9a-f-]{36}$/i.test(corp) ? corp : null;
+  await checkout(user.id, cart.locationId, cart.items, (form.get("promo") as string) || null, corpId);
 }
 
 export async function joinWaitlistAction(form: FormData) {

@@ -81,7 +81,8 @@ export async function verifyAccess(device: Device, input: { token?: string; pin?
   let lastGrant: Grant | null = null;
   for (const g of candidates) {
     lastGrant = g;
-    if (!deviceAccepts(device, g, deviceService?.service_id ?? null)) { lastDenial = "denied_wrong_device"; continue; }
+    // a denial from a grant meant for this door is more informative than "wrong device" from another grant sharing the PIN
+    if (!deviceAccepts(device, g, deviceService?.service_id ?? null)) { if (lastDenial === "denied_invalid") lastDenial = "denied_wrong_device"; continue; }
     if (g.status === "revoked") { lastDenial = "denied_revoked"; continue; }
     if (g.status === "used" || g.use_count >= g.max_uses) { lastDenial = "denied_used"; continue; }
     if (now < g.valid_from) { lastDenial = "denied_not_yet_valid"; continue; }

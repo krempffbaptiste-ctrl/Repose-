@@ -8,6 +8,7 @@ import { Alert, Card, Container, EmptyState, Input, Label, PageHeader } from "@/
 import { Button, buttonVariants } from "@/components/ui/button";
 import { SimulationBadge } from "@/components/simulation-badge";
 import { formatDateTime, formatDuration, formatMoney, tr } from "@/lib/utils";
+import { myMemberships } from "@/server/corporate";
 import { checkoutCartAction, clearCartAction, removeFromCartAction } from "../actions";
 
 export default async function CartPage({ searchParams }: { searchParams: Promise<{ error?: string; added?: string; promo?: string }> }) {
@@ -20,6 +21,7 @@ export default async function CartPage({ searchParams }: { searchParams: Promise
   const [loc] = await sql<{ name: string; timezone: string; currency: string }[]>`select name, timezone, currency from locations where id = ${cart.locationId}`;
   const svc = await sql<{ id: string; name: Record<string, string> }[]>`select id, name from services where id = any(${cart.items.map((i) => i.serviceId)}::uuid[])`;
   const res = await sql<{ id: string; name: string }[]>`select id, name from resources where id = any(${cart.items.map((i) => i.resourceId).filter(Boolean) as string[]}::uuid[])`;
+  const memberships = user ? await myMemberships(user.id) : [];
   let quote: Awaited<ReturnType<typeof createBooking>> | null = null;
   let qErr: string | null = null;
   if (user) {
@@ -61,7 +63,15 @@ export default async function CartPage({ searchParams }: { searchParams: Promise
           </form>
           <p className="mt-4 text-xs text-muted">{t("booking.summary.policy")}</p>
           {user ? (
-            <form action={checkoutCartAction} className="mt-4"><input type="hidden" name="promo" value={sp.promo ?? ""} /><Button type="submit" size="lg" className="w-full" disabled={!!qErr}>{t("booking.cart.checkout")}</Button></form>
+            <>
+              <form action={checkoutCartAction} className="mt-4"><input type="hidden" name="promo" value={sp.promo ?? ""} /><Button type="submit" size="lg" className="w-full" disabled={!!qErr}>{t("booking.cart.checkout")}</Button></form>
+              {memberships.filter((m) => m.currency === loc?.currency).map((m) => (
+                <form key={m.corporate_account_id} action={checkoutCartAction} className="mt-2">
+                  <input type="hidden" name="promo" value={sp.promo ?? ""} /><input type="hidden" name="corp" value={m.corporate_account_id} />
+                  <Button type="submit" variant="secondary" className="w-full" disabled={!!qErr}>{t("booking.cart.payCorporate", { name: m.name })}</Button>
+                </form>
+              ))}
+            </>
           ) : <Link href="/auth/login?next=/book/cart" className={buttonVariants({ size: "lg", className: "mt-4 w-full" })}>{t("booking.summary.loginToBook")}</Link>}
           <div className="mt-4"><SimulationBadge label={t("common.simulation.payment")} /></div>
         </Card>

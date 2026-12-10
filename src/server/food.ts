@@ -59,3 +59,34 @@ export async function releaseStaleOrders() {
 export async function setOrderStatus(actorId: string, orderId: string, status: "preparing" | "ready" | "collected" | "cancelled") {
   return withUser(actorId, (tx) => tx`update orders set status = ${status} where id = ${orderId} and app.has_perm('food.manage', location_id) returning id`);
 }
+
+/** Customer cancels an unpaid order: stock is released atomically. Paid orders go through support/refund. */
+export async function cancelPendingOrder(userId: string, orderId: string) {
+  return asSystem(async (tx) => {
+    const [o] = await tx<{ id: string; location_id: string }[]>`update orders set status = 'cancelled' where id = ${orderId} and user_id = ${userId} and status = 'pending_payment' returning id, location_id`;
+    if (!o) throw new BookingError("not_cancellable");
+    await tx`update inventory i set quantity = i.quantity + oi.quantity from order_items oi where oi.order_id = ${o.id} and i.product_id = oi.product_id and i.location_id = ${o.location_id}`;
+    await tx`update payments set status = 'cancelled' where order_id = ${o.id} and status = 'requires_payment'`;
+    return true;
+  });
+}
+
+export async function myOrders(userId: string, limit = 10) {
+  return withUser(userId, (tx) => tx<{ id: string; reference: string; status: string; total_cents: number; currency: string; created_at: Date; location_name: string }[]>`
+    select o.id, o.reference, o.status, o.total_cents, o.currency, o.created_at, l.name as location_name
+    from orders o join locations l on l.id = o.location_id where o.user_id = ${userId} order by o.created_at desc limit ${limit}`);
+}
+
+export async function orderDetail(userId: string, orderId: string) {
+  return withUser(userId, async (tx) => {
+    const [o] = await tx<{ id: string; reference: string; status: string; subtotal_cents: number; tax_cents: number; total_cents: number; currency: string; pickup_after: Date | null; created_at: Date; location_name: string; location_slug: string; timezone: string }[]>`
+      select o.id, o.reference, o.status, o.subtotal_cents, o.tax_cents, o.total_cents, o.currency, o.pickup_after, o.created_at, l.name as location_name, l.slug as location_slug, l.timezone
+      from orders o join locations l on l.id = o.location_id where o.id = ${orderId} and o.user_id = ${userId}`;
+    if (!o) return null;
+    const items = await tx<{ name: Record<string, string>; quantity: number; unit_price_cents: number }[]>`
+      select p.name, oi.quantity, oi.unit_price_cents from order_items oi join products p on p.id = oi.product_id where oi.order_id = ${orderId}`;
+    const [grant] = await tx<{ id: string }[]>`select id from access_grants where order_id = ${orderId} and status = 'active' and valid_until > now() limit 1`;
+    const [invoice] = await tx<{ id: string }[]>`select i.id from invoices i join payments p on p.id = i.payment_id where p.order_id = ${orderId} and i.kind = 'invoice' limit 1`;
+    return { order: o, items, grantId: grant?.id ?? null, invoiceId: invoice?.id ?? null };
+  });
+}

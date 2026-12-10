@@ -18,10 +18,11 @@ const schema = z.object({
   EMAIL_FROM: z.string().default("RIPOSE <no-reply@ripose.ai>"),
   AI_PROVIDER: z.enum(["local", "anthropic", "openai"]).default("local"),
   ANTHROPIC_API_KEY: z.string().optional(),
-  ANTHROPIC_MODEL: z.string().default("claude-sonnet-5-5"),
+  ANTHROPIC_MODEL: z.string().default("claude-opus-5-5"),
   OPENAI_API_KEY: z.string().optional(),
   OPENAI_MODEL: z.string().default("gpt-5"),
   SENTRY_DSN: z.string().optional(),
+  CRON_SECRET: isProd ? z.string().min(32, "CRON_SECRET must be set in production") : z.string().optional(),
   ALLOW_DEMO_ACCOUNTS: z.enum(["true", "false"]).default(isProd ? "false" : "true"),
 });
 
@@ -31,7 +32,7 @@ export const env = schema.parse(process.env);
 export const integrations = {
   stripe: Boolean(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET),
   email: Boolean(env.RESEND_API_KEY),
-  ai: env.AI_PROVIDER !== "local" && Boolean(env.AI_PROVIDER === "anthropic" ? env.ANTHROPIC_API_KEY : env.OPENAI_API_KEY),
+  ai: env.AI_PROVIDER === "anthropic" && Boolean(env.ANTHROPIC_API_KEY), // "openai" adapter not implemented yet → local
   iot: false, // no certified hardware adapter yet — always simulation
   sentry: Boolean(env.SENTRY_DSN),
   oauthGoogle: false,

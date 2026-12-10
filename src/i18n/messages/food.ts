@@ -1,6 +1,46 @@
 import { defineMessages } from "../define";
 
 export default defineMessages({
-  en: {},
-  fr: {},
+  en: {
+    eyebrow: "RIPOSE FOOD", title: "Eat simply, on the move", lead: "Pizzas, salads, meals, fruit, drinks and snacks — order ahead and collect with a QR code.",
+    chooseLocation: "Choose a location", noLocations: "No location offers food ordering yet.", menu: "Menu", change: "Change location",
+    nutritionNote: "Nutrition values are indicative, per 100 g, and are fictitious demo values until they are declared by suppliers. They are not health claims.",
+    allergensNote: "Allergens are listed for each product (EU 14). If you have a severe allergy, ask staff before eating: cross-contamination cannot be excluded.",
+    filterAllergens: "Exclude products containing", apply: "Apply", reset: "Reset",
+    allergens: { gluten: "Gluten", crustaceans: "Crustaceans", eggs: "Eggs", fish: "Fish", peanuts: "Peanuts", soy: "Soy", milk: "Milk", nuts: "Nuts", celery: "Celery", mustard: "Mustard", sesame: "Sesame", sulphites: "Sulphites", lupin: "Lupin", molluscs: "Molluscs" },
+    categories: { pizza: "Pizzas", salad: "Salads", meal: "Meals", fruit: "Fruit", dried_fruit: "Dried fruit", drink: "Drinks", coffee: "Coffee", tea: "Tea", snack: "Snacks", sport: "Sports nutrition" },
+    nutrition: { kcal: "kcal", fat_g: "fat", carbs_g: "carbs", protein_g: "protein", sugar_g: "sugars", fiber_g: "fibre", salt_g: "salt" }, per100: "per 100 g",
+    contains: "Contains: {list}", noAllergen: "No declared allergen", outOfStock: "Out of stock", inStock: "{n} left", quantity: "Quantity",
+    order: "Order and pay", orderHint: "Choose quantities, then order. Your order is held for 20 minutes during payment; stock is reserved immediately.", loginToOrder: "Sign in to order", emptyOrder: "Please choose at least one product.",
+    myOrders: "My recent orders", noOrders: "No order yet.",
+    how: { title: "Click & collect", s1: "Choose your products", s2: "Pay securely", s3: "Get your pickup QR code", s4: "Collect at the counter or locker" },
+    vending: "Connected vending machines", vendingText: "Integration with connected vending machines (stock and dispensing API) is planned and not active yet.",
+    orderPage: {
+      title: "Order {ref}", status: { pending_payment: "Awaiting payment", paid: "Paid — being prepared soon", preparing: "Being prepared", ready: "Ready for pickup", collected: "Collected", cancelled: "Cancelled", refunded: "Refunded" },
+      paid: "Payment confirmed. Show your pickup code at the counter.", pay: "Pay {amount}", cancel: "Cancel order", cancelled: "Order cancelled and stock released.", pickup: "Show my pickup code",
+      pickupAfter: "Available for pickup from {time}.", items: "Items", total: "Total", vat: "incl. VAT", invoice: "Invoice", back: "Back to the menu", location: "Pickup location",
+    },
+    errors: { invalid_items: "Please choose at least one available product.", out_of_stock: "A product is out of stock.", location_not_open: "This location does not take orders yet.", generic: "Something went wrong. Please try again.", not_cancellable: "This order can no longer be cancelled." },
+  },
+  fr: {
+    eyebrow: "RIPOSE FOOD", title: "Bien manger, en mouvement", lead: "Pizzas, salades, plats, fruits, boissons et snacks — commandez à l'avance et retirez avec un QR code.",
+    chooseLocation: "Choisissez un établissement", noLocations: "Aucun établissement ne propose encore la commande de repas.", menu: "Carte", change: "Changer d'établissement",
+    nutritionNote: "Les valeurs nutritionnelles sont indicatives, pour 100 g, et sont des valeurs de démonstration fictives tant qu'elles ne sont pas déclarées par les fournisseurs. Ce ne sont pas des allégations de santé.",
+    allergensNote: "Les allergènes sont indiqués pour chaque produit (14 allergènes UE). En cas d'allergie sévère, interrogez le personnel avant de consommer : une contamination croisée ne peut être exclue.",
+    filterAllergens: "Exclure les produits contenant", apply: "Appliquer", reset: "Réinitialiser",
+    allergens: { gluten: "Gluten", crustaceans: "Crustacés", eggs: "Œufs", fish: "Poisson", peanuts: "Arachides", soy: "Soja", milk: "Lait", nuts: "Fruits à coque", celery: "Céleri", mustard: "Moutarde", sesame: "Sésame", sulphites: "Sulfites", lupin: "Lupin", molluscs: "Mollusques" },
+    categories: { pizza: "Pizzas", salad: "Salades", meal: "Plats", fruit: "Fruits", dried_fruit: "Fruits secs", drink: "Boissons", coffee: "Café", tea: "Thé", snack: "Snacks", sport: "Nutrition sportive" },
+    nutrition: { kcal: "kcal", fat_g: "lipides", carbs_g: "glucides", protein_g: "protéines", sugar_g: "sucres", fiber_g: "fibres", salt_g: "sel" }, per100: "pour 100 g",
+    contains: "Contient : {list}", noAllergen: "Aucun allergène déclaré", outOfStock: "Rupture de stock", inStock: "{n} restants", quantity: "Quantité",
+    order: "Commander et payer", orderHint: "Choisissez les quantités, puis commandez. Votre commande est conservée 20 minutes pendant le paiement ; le stock est réservé immédiatement.", loginToOrder: "Se connecter pour commander", emptyOrder: "Merci de choisir au moins un produit.",
+    myOrders: "Mes commandes récentes", noOrders: "Aucune commande pour le moment.",
+    how: { title: "Click & collect", s1: "Choisissez vos produits", s2: "Payez en toute sécurité", s3: "Recevez votre QR code de retrait", s4: "Retirez au comptoir ou au casier" },
+    vending: "Distributeurs connectés", vendingText: "L'intégration avec des distributeurs automatiques connectés (API de stock et de distribution) est prévue et n'est pas encore active.",
+    orderPage: {
+      title: "Commande {ref}", status: { pending_payment: "En attente de paiement", paid: "Payée — bientôt en préparation", preparing: "En préparation", ready: "Prête à retirer", collected: "Retirée", cancelled: "Annulée", refunded: "Remboursée" },
+      paid: "Paiement confirmé. Présentez votre code de retrait au comptoir.", pay: "Payer {amount}", cancel: "Annuler la commande", cancelled: "Commande annulée, stock libéré.", pickup: "Afficher mon code de retrait",
+      pickupAfter: "Disponible au retrait à partir de {time}.", items: "Articles", total: "Total", vat: "dont TVA", invoice: "Facture", back: "Retour à la carte", location: "Lieu de retrait",
+    },
+    errors: { invalid_items: "Merci de choisir au moins un produit disponible.", out_of_stock: "Un produit est en rupture de stock.", location_not_open: "Cet établissement ne prend pas encore de commandes.", generic: "Une erreur est survenue. Merci de réessayer.", not_cancellable: "Cette commande ne peut plus être annulée." },
+  },
 });

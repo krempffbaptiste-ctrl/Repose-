@@ -2,7 +2,7 @@ import { defineMessages } from "../define";
 
 export default defineMessages({
   en: {
-    nav: { overview: "Wallet", bookings: "Bookings", access: "My access", subscription: "Subscription", rewards: "Rewards", invoices: "Invoices", profile: "Profile & preferences", security: "Security", privacy: "Privacy & data", notifications: "Notifications", favorites: "Favourites", sport: "Sport dashboard", support: "Support" },
+    nav: { overview: "Wallet", bookings: "Bookings", access: "My access", subscription: "Subscription", rewards: "Rewards", invoices: "Invoices", profile: "Profile & preferences", security: "Security", privacy: "Privacy & data", notifications: "Notifications", favorites: "Favourites", sport: "Sport dashboard", support: "Support", health: "Health appointments", corporate: "Company account" },
     overview: {
       hello: "Hello {name}", title: "RIPOSE WALLET", description: "Your bookings, credits, benefits and passes in one place.",
       upcoming: "Upcoming", noUpcoming: "Nothing planned yet.", credits: "Store credit", points: "Loyalty points", plan: "Plan", activePasses: "Active passes",
@@ -53,7 +53,7 @@ export default defineMessages({
     favorites: { title: "Favourite locations", empty: "No favourite yet. Tap the heart on a location page." },
   },
   fr: {
-    nav: { overview: "Wallet", bookings: "Réservations", access: "Mon accès", subscription: "Abonnement", rewards: "Fidélité", invoices: "Factures", profile: "Profil & préférences", security: "Sécurité", privacy: "Confidentialité & données", notifications: "Notifications", favorites: "Favoris", sport: "Tableau de bord sport", support: "Assistance" },
+    nav: { overview: "Wallet", bookings: "Réservations", access: "Mon accès", subscription: "Abonnement", rewards: "Fidélité", invoices: "Factures", profile: "Profil & préférences", security: "Sécurité", privacy: "Confidentialité & données", notifications: "Notifications", favorites: "Favoris", sport: "Tableau de bord sport", support: "Assistance", health: "Rendez-vous santé", corporate: "Compte entreprise" },
     overview: {
       hello: "Bonjour {name}", title: "RIPOSE WALLET", description: "Vos réservations, crédits, avantages et titres d'accès au même endroit.",
       upcoming: "À venir", noUpcoming: "Rien de prévu pour le moment.", credits: "Avoirs", points: "Points fidélité", plan: "Abonnement", activePasses: "Accès actifs",

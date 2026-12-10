@@ -147,6 +147,8 @@ export async function refundPayment(paymentId: string, amountCents: number, reas
     const newRefunded = refunded + amount;
     await tx`update payments set refunded_cents = ${newRefunded}, status = ${newRefunded >= p.amount_cents ? "refunded" : "partially_refunded"} where id = ${paymentId}`;
     await createInvoice(tx, p, "credit_note", { amount, reason });
+    // company-paid booking: the refund goes back to the corporate credit balance
+    if (p.provider === "corporate_credit" && p.booking_id) await tx`update corporate_accounts set credit_balance_cents = credit_balance_cents + ${amount} where id = (select corporate_account_id from bookings where id = ${p.booking_id})`;
     if (p.booking_id) {
       const pts = Math.floor(amount / 100);
       const rev = await tx`insert into loyalty_transactions (user_id, points, reason, ref_id) values (${p.user_id}, ${-pts}, 'refund_reversal', ${p.booking_id}) on conflict do nothing returning id`;

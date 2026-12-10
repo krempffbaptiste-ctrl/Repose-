@@ -233,7 +233,7 @@ async function main() {
     for (const [role, loc, org] of roles) await sql`insert into role_assignments (user_id, role_key, location_id, organization_id) values (${u!.id}, ${role}, ${loc}, ${org})`;
     return u!.id as string;
   };
-  await user("client@demo.ripose.ai", "Camille", "Démo");
+  const client = await user("client@demo.ripose.ai", "Camille", "Démo");
   await user("founder@demo.ripose.ai", "Fondateur", "Démo", [["superadmin", null, null]]);
   await user("admin@demo.ripose.ai", "Admin", "Démo", [["admin", null, null]]);
   await user("manager@demo.ripose.ai", "Manager", "Démo", [["location_manager", cdg, null]]);
@@ -268,6 +268,7 @@ async function main() {
   const [corp] = await sql`insert into corporate_accounts (organization_id, name, billing_email, credit_balance_cents, monthly_budget_cents, is_demo)
     values (${corpOrg!.id}, 'Entreprise Démo SAS (fictive)', 'billing@demo.ripose.ai', 50000, 200000, true) returning id`;
   await sql`insert into corporate_members (corporate_account_id, user_id, role) values (${corp!.id}, ${corpAdmin}, 'admin')`;
+  await sql`insert into corporate_members (corporate_account_id, user_id, role, monthly_allowance_cents) values (${corp!.id}, ${client}, 'member', 15000)`;
   await sql`insert into partners (organization_id, name, kind, status, is_demo, commission_pct, api_key_hash) values (${partnerOrg!.id}, 'Partenaire Voyage Démo (fictif, non signé)', 'travel_agency', 'prospect', true, 8, ${sha("demo-partner-key")})`;
   await sql`insert into spare_parts (location_id, sku, name, quantity, min_quantity) values (${cdg}, 'LED-STRIP', 'Bandeau LED cabine', 6, 4), (${cdg}, 'FAN-80', 'Ventilateur 80 mm', 1, 3), (${cdg}, 'LOCK-BAT', 'Pile serrure', 12, 10)`;
   await sql`insert into maintenance_tasks (location_id, kind, priority, title, description, scheduled_for) values (${cdg}, 'preventive', 'normal', 'Contrôle mensuel ventilation cabines', 'Vérifier filtres et débit (démo).', now() + interval '2 days')`;

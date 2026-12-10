@@ -19,7 +19,7 @@ export default defineMessages({
       pay: "Confirm and pay {amount}", confirmFree: "Confirm booking", addToCart: "Add to cart", included: "Included in your RIPOSE PASS",
       loginToBook: "Sign in to book", member: "Member discount applied",
     },
-    cart: { title: "Your cart", empty: "Your cart is empty.", remove: "Remove", checkout: "Checkout", oneLocation: "A cart can contain services from a single location. Empty it to book elsewhere.", added: "Added to your cart.", items: "{n} items", clear: "Empty cart" },
+    cart: { title: "Your cart", empty: "Your cart is empty.", remove: "Remove", checkout: "Checkout", oneLocation: "A cart can contain services from a single location. Empty it to book elsewhere.", added: "Added to your cart.", items: "{n} items", clear: "Empty cart", payCorporate: "Pay with company account ({name})" },
     sandbox: {
       title: "Sandbox payment", text: "No real payment provider is connected. This page simulates the payment provider: no card is requested and nothing is charged.",
       amount: "Amount", succeed: "Simulate successful payment", fail: "Simulate failed payment", failed: "Payment failed (simulated). Your slot remains held for a few minutes.", notYours: "This payment does not exist or is not yours.",
@@ -51,7 +51,7 @@ export default defineMessages({
       pay: "Confirmer et payer {amount}", confirmFree: "Confirmer la réservation", addToCart: "Ajouter au panier", included: "Inclus dans votre RIPOSE PASS",
       loginToBook: "Se connecter pour réserver", member: "Réduction abonné appliquée",
     },
-    cart: { title: "Votre panier", empty: "Votre panier est vide.", remove: "Retirer", checkout: "Passer au paiement", oneLocation: "Un panier ne peut contenir que des services d'un même établissement. Videz-le pour réserver ailleurs.", added: "Ajouté à votre panier.", items: "{n} éléments", clear: "Vider le panier" },
+    cart: { title: "Votre panier", empty: "Votre panier est vide.", remove: "Retirer", checkout: "Passer au paiement", oneLocation: "Un panier ne peut contenir que des services d'un même établissement. Videz-le pour réserver ailleurs.", added: "Ajouté à votre panier.", items: "{n} éléments", clear: "Vider le panier", payCorporate: "Payer avec le compte entreprise ({name})" },
     sandbox: {
       title: "Paiement sandbox", text: "Aucun prestataire de paiement réel n'est connecté. Cette page simule le prestataire : aucune carte n'est demandée et rien n'est débité.",
       amount: "Montant", succeed: "Simuler un paiement réussi", fail: "Simuler un échec de paiement", failed: "Paiement refusé (simulation). Votre créneau reste bloqué quelques minutes.", notYours: "Ce paiement n'existe pas ou ne vous appartient pas.",

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import "./globals.css";
 import { getI18n } from "@/i18n/server";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { BottomNav, CookieBanner } from "@/components/layout/client-controls";
+import { BottomNav, CookieBanner, SwRegister } from "@/components/layout/client-controls";
 import { env } from "@/server/env";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,12 +32,13 @@ const themeScript = `(function(){try{var m=document.cookie.match(/ripose_theme=(
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { t, locale, dir } = await getI18n();
   const jar = await cookies();
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   const theme = jar.get("ripose_theme")?.value;
   const consent = jar.get("ripose_consent")?.value;
   return (
     <html lang={locale} dir={dir} className={theme === "dark" ? "dark" : undefined} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
         <Header />
@@ -45,7 +46,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Footer />
         <BottomNav labels={{ home: t("common.mobile.home"), explore: t("common.mobile.explore"), book: t("common.mobile.book"), access: t("common.mobile.access"), profile: t("common.mobile.profile") }} />
         {!consent && <CookieBanner privacyHref="/legal/cookies" labels={{ title: t("common.cookie.title"), text: t("common.cookie.text"), accept: t("common.cookie.accept"), refuse: t("common.cookie.refuse") }} />}
-        <script dangerouslySetInnerHTML={{ __html: `if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}` }} />
+        <SwRegister />
       </body>
     </html>
   );

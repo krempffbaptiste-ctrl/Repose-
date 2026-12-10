@@ -94,3 +94,11 @@ export function CookieBanner({ labels, privacyHref }: { labels: { title: string;
     </div>
   );
 }
+
+/** Registers the service worker (offline fallback page + push). Never caches API responses or access codes. */
+export function SwRegister() {
+  useEffect(() => {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
+  return null;
+}

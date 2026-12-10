@@ -36,17 +36,22 @@ export async function processSubscriptionPeriods() {
   await sql`update subscriptions set status = 'past_due' where status = 'active' and current_period_end < now() and not cancel_at_period_end`;
 }
 
-/** Use one included access from the active plan quota, if any. Returns true when consumed. */
-export async function consumeIncludedAccess(userId: string, kind: string): Promise<boolean> {
+/** Use one included access from the active plan quota, if any. Returns the usage id when consumed, else null. */
+export async function consumeIncludedAccess(userId: string, kind: string): Promise<string | null> {
   return sql.begin(async (tx) => {
     const [s] = await tx<{ id: string; included_access: Record<string, { per_month: number }>; current_period_start: Date }[]>`
       select s.id, p.included_access, s.current_period_start from subscriptions s join membership_plans p on p.id = s.plan_id
       where s.user_id = ${userId} and s.status = 'active' and s.current_period_end > now() for update of s`;
     const quota = s?.included_access?.[kind]?.per_month;
-    if (!s || !quota) return false;
+    if (!s || !quota) return null;
     const [{ used }] = (await tx<{ used: number }[]>`select count(*)::int as used from subscription_usage where subscription_id = ${s.id} and access_kind = ${kind} and period_start = ${s.current_period_start}`) as unknown as [{ used: number }];
-    if (used >= quota) return false;
-    await tx`insert into subscription_usage (subscription_id, access_kind, period_start) values (${s.id}, ${kind}, ${s.current_period_start})`;
-    return true;
-  }) as Promise<boolean>;
+    if (used >= quota) return null;
+    const [u] = await tx<{ id: string }[]>`insert into subscription_usage (subscription_id, access_kind, period_start) values (${s.id}, ${kind}, ${s.current_period_start}) returning id`;
+    return u!.id;
+  }) as Promise<string | null>;
+}
+
+/** Give back included accesses consumed for a booking that could not be created. */
+export async function releaseIncludedAccess(usageIds: string[]) {
+  if (usageIds.length) await sql`delete from subscription_usage where id = any(${usageIds}::uuid[])`;
 }

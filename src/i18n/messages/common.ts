@@ -3,6 +3,7 @@ import { defineMessages } from "../define";
 export default defineMessages({
   en: {
     brand: { slogan: "EXPERIENCE YOUR BEST SLEEP!", signature: "Rest. Work. Move. Live.", founder: "Founded by Baptiste Krempff" },
+    offline: { title: "You are offline", text: "Reconnect to book or refresh your access code. Exiting any RIPOSE space never depends on the app or the network: doors always open from the inside. On site, reception can help you." },
     nav: {
       home: "Home", explore: "Explore", book: "Book", myAccess: "My access", profile: "Profile", universes: "Universes",
       pass: "RIPOSE PASS", ai: "RIPOSE AI", business: "Business", login: "Sign in", register: "Create account", logout: "Sign out",
@@ -34,10 +35,10 @@ export default defineMessages({
       forbiddenText: "Your account does not have the permission required for this page.", rateLimited: "Too many attempts. Please wait a moment.",
       slot_unavailable: "This slot has just been taken. Please choose another one.", invalid_promo: "This promo code is invalid or expired.",
       promo_not_applicable: "This promo code does not apply to this service.", closed: "The location is closed at that time.", in_the_past: "This time is in the past.",
-      invalid_duration: "This duration is not available.", no_price: "No price is configured for this option yet.", session_full: "This session is full.",
+      invalid_duration: "This duration is not available.", invalid_items: "Some information is missing or invalid.", no_price: "No price is configured for this option yet.", session_full: "This session is full.",
       session_unavailable: "This session is no longer available.", location_not_open: "This location is not open for bookings yet.", resource_out_of_service: "This space is temporarily out of service.",
       service_unavailable: "This service is not available here.", not_payable: "This item cannot be paid.", not_cancellable: "This booking can no longer be cancelled.",
-      booking_not_found: "Booking not found.", forbidden_action: "You are not allowed to do this.", nothing_to_pay: "Nothing to pay.", resource_required: "Please choose a space.",
+      booking_not_found: "Booking not found.", corporate_unavailable: "The company account is not available for this payment.", corporate_allowance: "This exceeds your monthly company allowance.", corporate_budget: "The company monthly budget is reached.", corporate_balance: "Insufficient company credit. Please contact your administrator.", forbidden_action: "You are not allowed to do this.", nothing_to_pay: "Nothing to pay.", resource_required: "Please choose a space.",
       over_capacity: "Capacity exceeded.", out_of_stock: "A product is out of stock.", quota_exceeded: "Your plan's monthly quota is used up.",
     },
     footer: {
@@ -52,6 +53,7 @@ export default defineMessages({
   },
   fr: {
     brand: { slogan: "EXPERIENCE YOUR BEST SLEEP!", signature: "Rest. Work. Move. Live.", founder: "Fondé par Baptiste Krempff" },
+    offline: { title: "Vous êtes hors ligne", text: "Reconnectez-vous pour réserver ou actualiser votre code d'accès. La sortie d'un espace RIPOSE ne dépend jamais de l'application ni du réseau : les portes s'ouvrent toujours de l'intérieur. Sur place, l'accueil peut vous aider." },
     nav: {
       home: "Accueil", explore: "Explorer", book: "Réserver", myAccess: "Mon accès", profile: "Profil", universes: "Univers",
       pass: "RIPOSE PASS", ai: "RIPOSE AI", business: "Entreprises", login: "Connexion", register: "Créer un compte", logout: "Déconnexion",
@@ -83,10 +85,10 @@ export default defineMessages({
       forbiddenText: "Votre compte ne dispose pas de l'autorisation nécessaire pour cette page.", rateLimited: "Trop de tentatives. Merci de patienter un instant.",
       slot_unavailable: "Ce créneau vient d'être réservé. Merci d'en choisir un autre.", invalid_promo: "Ce code promotionnel est invalide ou expiré.",
       promo_not_applicable: "Ce code promotionnel ne s'applique pas à ce service.", closed: "L'établissement est fermé à cet horaire.", in_the_past: "Cet horaire est déjà passé.",
-      invalid_duration: "Cette durée n'est pas proposée.", no_price: "Aucun tarif n'est encore configuré pour cette option.", session_full: "Cette séance est complète.",
+      invalid_duration: "Cette durée n'est pas proposée.", invalid_items: "Certaines informations sont manquantes ou invalides.", no_price: "Aucun tarif n'est encore configuré pour cette option.", session_full: "Cette séance est complète.",
       session_unavailable: "Cette séance n'est plus disponible.", location_not_open: "Cet établissement n'est pas encore ouvert à la réservation.", resource_out_of_service: "Cet espace est temporairement hors service.",
       service_unavailable: "Ce service n'est pas proposé ici.", not_payable: "Cet élément ne peut pas être payé.", not_cancellable: "Cette réservation ne peut plus être annulée.",
-      booking_not_found: "Réservation introuvable.", forbidden_action: "Vous n'êtes pas autorisé à effectuer cette action.", nothing_to_pay: "Rien à payer.", resource_required: "Merci de choisir un espace.",
+      booking_not_found: "Réservation introuvable.", corporate_unavailable: "Le compte entreprise n'est pas disponible pour ce paiement.", corporate_allowance: "Cela dépasse votre enveloppe mensuelle entreprise.", corporate_budget: "Le budget mensuel de l'entreprise est atteint.", corporate_balance: "Crédit entreprise insuffisant. Contactez votre administrateur.", forbidden_action: "Vous n'êtes pas autorisé à effectuer cette action.", nothing_to_pay: "Rien à payer.", resource_required: "Merci de choisir un espace.",
       over_capacity: "Capacité dépassée.", out_of_stock: "Un produit est en rupture de stock.", quota_exceeded: "Le quota mensuel de votre abonnement est épuisé.",
     },
     footer: {

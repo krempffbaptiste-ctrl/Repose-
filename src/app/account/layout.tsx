@@ -3,8 +3,8 @@ import { getI18n } from "@/i18n/server";
 import { requireUser } from "@/server/auth";
 import { Container } from "@/components/ui/primitives";
 
-const NAV = ["overview", "bookings", "access", "subscription", "rewards", "invoices", "favorites", "sport", "notifications", "profile", "security", "privacy"] as const;
-const HREF: Record<(typeof NAV)[number], string> = { overview: "/account", bookings: "/account/bookings", access: "/access", subscription: "/account/subscription", rewards: "/account/rewards", invoices: "/account/invoices", favorites: "/account/favorites", sport: "/account/sport", notifications: "/account/notifications", profile: "/account/profile", security: "/account/security", privacy: "/account/privacy" };
+const NAV = ["overview", "bookings", "access", "subscription", "rewards", "invoices", "favorites", "sport", "health", "corporate", "notifications", "profile", "security", "privacy"] as const;
+const HREF: Record<(typeof NAV)[number], string> = { overview: "/account", bookings: "/account/bookings", access: "/access", subscription: "/account/subscription", rewards: "/account/rewards", invoices: "/account/invoices", favorites: "/account/favorites", sport: "/account/sport", health: "/health/appointments", corporate: "/corporate", notifications: "/account/notifications", profile: "/account/profile", security: "/account/security", privacy: "/account/privacy" };
 
 export default async function AccountLayout({ children }: { children: React.ReactNode }) {
   await requireUser("/account");

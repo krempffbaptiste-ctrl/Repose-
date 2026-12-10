@@ -44,7 +44,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
 
   // ------------------------------------------------ step 1: location
   if (!sp.location) {
-    const locs = (await listLocations({ q: sp.q, universe: sp.universe })).filter((l) => l.status !== "preparing");
+    const locs = (await listLocations({ q: sp.q, universe: sp.universe })).filter((l) => l.status !== "preparing" && (!sp.service || l.services.includes(sp.service)));
     if (locs.length === 1 && sp.q) redirect(qs(sp, { location: locs[0]!.slug }));
     return (
       <Container className="py-10">
@@ -53,6 +53,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
         <form method="get" className="mt-6 flex max-w-xl gap-2">
           {sp.universe && <input type="hidden" name="universe" value={sp.universe} />}
           {sp.date && <input type="hidden" name="date" value={sp.date} />}
+          {sp.service && <input type="hidden" name="service" value={sp.service} />}
           <Input name="q" defaultValue={sp.q ?? ""} placeholder={t("home.hero.wherePlaceholder")} aria-label={t("home.hero.where")} />
           <Button type="submit">{t("common.actions.search")}</Button>
         </form>
