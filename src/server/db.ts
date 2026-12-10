@@ -11,7 +11,9 @@ const globalForDb = globalThis as unknown as { __riposeSql?: Sql };
 export const sql: Sql =
   globalForDb.__riposeSql ??
   postgres(env.DATABASE_URL, {
-    max: 10,
+    // serverless: few connections per instance; transaction poolers (Neon "-pooler", PgBouncer) need prepare: false
+    max: process.env.VERCEL ? 3 : 10,
+    prepare: !/-pooler\.|pgbouncer=true/.test(env.DATABASE_URL),
     idle_timeout: 20,
     transform: { undefined: null },
     onnotice: () => {},

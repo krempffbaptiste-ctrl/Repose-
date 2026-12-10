@@ -8,6 +8,19 @@
 > - enabling a real AI provider with personal data;
 > - anything touching health-data hosting (HDS).
 
+## 0. One-click demo deployment (Vercel + Neon)
+
+See the **Deploy** button in the README. Only `RIPOSE_SECRET` and `DEMO_PASSWORD` are required:
+- `RIPOSE_SECRET` (≥ 32 chars): `SESSION_SECRET`, `ACCESS_TOKEN_SECRET`, `ENCRYPTION_KEY` and `CRON_SECRET` are derived from it with HMAC-SHA256 under distinct labels (`src/server/env-platform.ts`). Setting one of them explicitly overrides the derived value. Rotating `RIPOSE_SECRET` rotates all of them (logs everyone out, invalidates live access codes and makes stored MFA secrets unreadable).
+- `DATABASE_URL` falls back to `POSTGRES_URL` set by the Neon integration; migrations and seed use the unpooled URL when available. Pooled URLs (`-pooler`) run with `prepare: false`.
+- `APP_URL` falls back to `https://$VERCEL_PROJECT_PRODUCTION_URL`.
+- `npm run vercel-build` = migrate → seed (only on an empty DB, only with `ALLOW_DEMO_ACCOUNTS=true`, requires `DEMO_PASSWORD`) → `next build`.
+- `.env.production` sets `ALLOW_DEMO_ACCOUNTS=true` and `ALLOW_SANDBOX_PAYMENTS=true` for this demo repository. Platform variables override it.
+- Migration `0013` grants the `ripose_app` role to the migration user (required on managed Postgres, where it is not a superuser).
+- `vercel.json` schedules `/api/cron/tick` once a day (Hobby plan limit). Holds also expire lazily; a more frequent tick needs a paid plan or an external scheduler.
+
+Verified locally: a fresh database owned by a non-superuser role with only these variables builds, seeds and passes the 44 end-to-end tests.
+
 ## 1. Environment variables (`src/server/env.ts`)
 
 | Variable | Required in prod | Notes |

@@ -3,10 +3,17 @@ import postgres from "postgres";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-const url = process.env.DATABASE_URL ?? "postgres://postgres@localhost:5432/ripose";
+// migrations need a direct (non-pooled) connection when the platform provides one
+const url = process.env.DATABASE_URL_UNPOOLED || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL || process.env.POSTGRES_URL || "postgres://postgres@localhost:5432/ripose";
 const reset = process.argv.includes("--reset");
 
 async function main() {
+  if (process.env.VERCEL && !(process.env.DATABASE_URL_UNPOOLED || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL || process.env.POSTGRES_URL)) {
+    throw new Error(
+      "No database connected. In Vercel: project > Storage > Create Database > Neon (Postgres) > Connect to this project, then Deployments > Redeploy. " +
+      "/ Aucune base connectée. Dans Vercel : projet > Storage > Create Database > Neon (Postgres) > connecter au projet, puis Deployments > Redeploy.",
+    );
+  }
   const dbName = new URL(url).pathname.slice(1);
   if (reset) {
     if (process.env.NODE_ENV === "production") throw new Error("Refusing --reset in production");

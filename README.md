@@ -14,6 +14,18 @@ Founder: Baptiste Krempff · Target domain: ripose.ai
 - Subscription plans and prices are **hypotheses** stored in the database (`membership_plans.is_hypothesis`).
 - The full real / simulated / planned list lives in [`docs/FEATURES_STATUS.md`](docs/FEATURES_STATUS.md). The same list is rendered at `/status`.
 
+## Put the demo online (Vercel + Neon, free tiers)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fkrempffbaptiste-ctrl%2Frepose-&project-name=ripose&repository-name=ripose&env=RIPOSE_SECRET,DEMO_PASSWORD&envDescription=RIPOSE_SECRET%3A%2040%2B%20random%20characters%20(all%20app%20secrets%20are%20derived%20from%20it).%20DEMO_PASSWORD%3A%20password%20of%20the%20demo%20accounts%20(10%2B%20characters).&envLink=https%3A%2F%2Fgithub.com%2Fkrempffbaptiste-ctrl%2Frepose-%2Fblob%2Fmain%2Fdocs%2FDEPLOYMENT.md)
+
+1. Click **Deploy**, sign in with GitHub, and fill in the two variables:
+   - `RIPOSE_SECRET`: at least 40 random characters. Every app secret (sessions, access codes, encryption, cron) is derived from it.
+   - `DEMO_PASSWORD`: the password of the demo accounts (`client@demo.ripose.ai`, `founder@demo.ripose.ai`, …), 10+ characters. Keep it private: these accounts include admin roles.
+2. The first build stops with "No database connected". This is expected. In the new project: **Storage → Create Database → Neon (Postgres) → Connect**, then **Deployments → Redeploy**.
+3. Each build applies the database migrations and, on an empty database, seeds the fictitious demo data. Your site is then live at `https://<project>.vercel.app`.
+
+What runs in this demo deployment (`.env.production`): sandbox payments (no money moves), simulated doors/cabins, simulated emails, and the local AI assistant, all labelled as such in the UI. For a real launch, follow [docs/PRE_PRODUCTION_CHECKLIST.md](docs/PRE_PRODUCTION_CHECKLIST.md): Stripe, Resend, legal entity, `ALLOW_DEMO_ACCOUNTS=false`, `ALLOW_SANDBOX_PAYMENTS=false`, and the custom domain `ripose.ai`.
+
 ## Stack
 
 - Next.js 16 (App Router, server actions, `src/proxy.ts` for the CSP nonce), React 19, TypeScript strict

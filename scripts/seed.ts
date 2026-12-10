@@ -5,11 +5,20 @@
  * Demo passwords: DEMO_PASSWORD env var, or a random one printed once.
  */
 import postgres from "postgres";
+import { loadEnvConfig } from "@next/env";
 import { createHash, randomBytes } from "node:crypto";
 import { hashPassword, randomToken } from "../src/server/crypto";
 
-if (process.env.NODE_ENV === "production") throw new Error("Refusing to seed demo data in production");
-const sql = postgres(process.env.DATABASE_URL ?? "postgres://postgres@localhost:5432/ripose", { onnotice: () => {} });
+loadEnvConfig(process.cwd()); // same .env files as the app (never overrides platform variables)
+// A production build only seeds the fictitious demo data for an explicit demo deployment.
+if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEMO_ACCOUNTS !== "true") {
+  console.log("Production without ALLOW_DEMO_ACCOUNTS=true: demo data not seeded.");
+  process.exit(0);
+}
+if (process.env.NODE_ENV === "production" && (process.env.DEMO_PASSWORD ?? "").length < 10) {
+  throw new Error("Set DEMO_PASSWORD (10+ characters) in the platform settings: it becomes the password of the demo accounts.");
+}
+const sql = postgres(process.env.DATABASE_URL_UNPOOLED || process.env.POSTGRES_URL_NON_POOLING || process.env.DATABASE_URL || process.env.POSTGRES_URL || "postgres://postgres@localhost:5432/ripose", { onnotice: () => {} });
 const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? randomToken(12);
 
 const H24 = { mon: [["00:00", "24:00"]], tue: [["00:00", "24:00"]], wed: [["00:00", "24:00"]], thu: [["00:00", "24:00"]], fri: [["00:00", "24:00"]], sat: [["00:00", "24:00"]], sun: [["00:00", "24:00"]] };

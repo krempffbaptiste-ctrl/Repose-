@@ -1,5 +1,7 @@
 import "server-only";
 import { z } from "zod";
+import { createHmac } from "node:crypto";
+import { applyPlatformDefaults } from "./env-platform";
 
 const isProd = process.env.NODE_ENV === "production";
 const devSecret = (name: string) =>
@@ -27,7 +29,7 @@ const schema = z.object({
   ALLOW_DEMO_ACCOUNTS: z.enum(["true", "false"]).default(isProd ? "false" : "true"),
 });
 
-export const env = schema.parse(process.env);
+export const env = schema.parse(applyPlatformDefaults({ ...process.env }, (master, name) => createHmac("sha256", master).update(`ripose:${name}`).digest("base64url")));
 
 /** Which external integrations are really connected. Anything false runs in sandbox/simulation. */
 export const integrations = {
