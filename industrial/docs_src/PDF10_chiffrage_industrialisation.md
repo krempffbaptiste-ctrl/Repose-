@@ -221,7 +221,7 @@ Conclusions :
 # Hypothèses retenues
 
 - Prix unitaires indicatifs de petite série (10–50 u.), sans consultation fournisseur ; taux horaire de 55 €/h.
-- Temps de gamme série : ONE 45 h, SNOW 78 h, COOL 74 h, MOUNTAIN 80 h, ACCESS 85 h, RECOVERY 150 h.
+- Temps de gamme série : ONE 45 h, SNOW 78 h, COOL 74 h, MOUNTAIN 80 h, ACCESS 85 h, RECOVERY {{V:calc.LAB_H['RECOVERY']}} h (dont 6 h d'intégration de la PAC gainable).
 - Amortissements : outillage 50 u., logiciel (60 k€) 200 u., études (40 k€) 50 u.
 - TCO : nettoyage 6 × 10 min/j à 32 €/h ; électricité 0,20 €/kWh ; exploitation 365 j/an.
 - Courbe d'apprentissage à 85 %.

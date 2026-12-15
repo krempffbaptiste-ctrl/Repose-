@@ -61,7 +61,7 @@ Ces sous-ensembles se déclinent en **deux familles d'enveloppe** :
 | Enveloppe W-OUT 165 + châssis acier galva | | | | ● | ● | ● | ● |
 | Bloc-porte (même conception, 2 largeurs : 820 / 930 mm) | ● 820 | ● 930 | ● 930 ×2 | ● 830 | ● 830 | ● 830 | ● |
 | Ventilation EC simple / double flux à récupération | simple | simple | simple ×1 (180 m³/h) | DF | DF | DF | centralisée (à étudier) |
-| CVC | option froid | option | option | PAC + appoint | clim T3 | PAC + appoint | centralisé (à étudier) |
+| CVC | option froid | option | PAC split gainable | PAC + appoint | clim T3 | PAC + appoint | centralisé (à étudier) |
 | Électronique EDGE + lecteur + capteurs + SOS | ● | ● (+ tirette) | ● (+ 6 commandes) | ● | ● | ● | ● |
 | Mobilier | fauteuil | lit + barre | 6 fauteuils + écrans | couchette + ski | couchette | couchette + ski | casiers |
 | Accessoires climatiques | — | — | — | arrêts de neige, seuil | ombrière, film solaire | arrêts de neige | — |
@@ -80,7 +80,7 @@ Le nombre de références communes et spécifiques par modèle se lit dans les B
 | Porte | Battante / coulissante | Battante, ouvrant vers l'extérieur, affleurante | Façade de 1000 mm, sortie immédiate | Hypothèse |
 | Verrouillage | Gâche / serrure motorisée / ventouse | Serrure à sortie mécanique prioritaire | Sortie sans énergie ni réseau | À valider par un spécialiste |
 | Ventilation | Naturelle / simple flux / double flux | Double flux EC indépendante du CVC | Qualité de l'air prioritaire, régulation CO₂ | Hypothèse |
-| CVC extérieur | PAC monobloc / split / centralisé | Monobloc (unité isolée), centralisé (HUB) | Aucune unité extérieure à protéger de la neige | À valider par un spécialiste |
+| CVC extérieur | PAC monobloc / split / centralisé | Monobloc (unité isolée), split gainable (RECOVERY), centralisé (HUB) | Aucune unité extérieure à protéger de la neige | À valider par un spécialiste |
 | Contrôle | Cloud seul / local + cloud | EDGE local + cloud ; sécurité câblée | Fonctionnement sans Internet | Hypothèse |
 | Capteurs | Caméra / radar / IR | Radar mmWave ou IR passif sans image | Vie privée, minimisation | Définie |
 | Nettoyage | Automatique / manuel professionnel | Manuel professionnel tracé | Pas d'ozone, d'UV-C exposé ni de pulvérisation | Définie |
@@ -206,7 +206,7 @@ Le dossier **ne doit pas être considéré comme prêt pour la fabrication**. Le
 4. Avis préalable sur la sécurité incendie (classement ERP du site, réaction au feu des matériaux, détection) par le bureau de contrôle ou le préventionniste.
 5. Validation du référentiel d'accessibilité applicable (ONE : passage de porte ; ACCESS : chambre adaptée).
 6. Sélection des équipements réels (fauteuil, ventilation, CVC, contrôleur) avec leurs fiches techniques, puis mise à jour du modèle.
-7. Décisions D-01 à D-20 prises et tracées.
+7. Décisions D-01 à D-21 prises et tracées.
 8. Visite de l'atelier BEC et ajustement de la gamme, des tolérances et des temps.
 
 # Hypothèses retenues
@@ -220,7 +220,7 @@ Le dossier **ne doit pas être considéré comme prêt pour la fabrication**. Le
 
 | N° | Point | Responsable | Statut |
 |:--|:--|:--|:--|
-| P14-01 | Décisions D-01 à D-20 | RIPOSE + BEC | Non résolue |
+| P14-01 | Décisions D-01 à D-21 | RIPOSE + BEC | Non résolue |
 | P14-02 | Notes de calcul structure et électricité | Ingénieurs qualifiés | À valider par un spécialiste |
 | P14-03 | Avis réglementaire (ERP, incendie, accessibilité) | Bureau de contrôle | À valider par un spécialiste |
 | P14-04 | Devis industriel BEC (prototype et pilotes) | BEC | À valider par BEC |

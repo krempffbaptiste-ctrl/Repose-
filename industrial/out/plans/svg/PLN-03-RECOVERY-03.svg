@@ -33,6 +33,7 @@
 <rect x="73.10" y="77.35" width="15.00" height="0.50" fill="#5bc0de" fill-opacity="0.85" stroke="#333" stroke-width="0.18"/>
 <rect x="349.90" y="81.75" width="2.00" height="3.00" fill="#e2231a" fill-opacity="0.85" stroke="#333" stroke-width="0.18"/>
 <rect x="352.75" y="105.75" width="2.25" height="30.00" fill="#9fd3e6" fill-opacity="0.85" stroke="#333" stroke-width="0.18"/>
+<rect x="236.90" y="63.60" width="45.00" height="12.50" fill="#d9534f" fill-opacity="0.85" stroke="#333" stroke-width="0.18"/>
 <rect x="352.75" y="86.50" width="2.25" height="104.00" fill="#2f6f8f" fill-opacity="0.85" stroke="#333" stroke-width="0.18"/>
 <rect x="55.00" y="86.50" width="2.25" height="104.00" fill="#2f6f8f" fill-opacity="0.85" stroke="#333" stroke-width="0.18"/>
 <rect x="340.90" y="73.85" width="10.00" height="3.00" fill="#8e6bbf" fill-opacity="0.85" stroke="#333" stroke-width="0.18"/>
@@ -77,8 +78,8 @@
 <line x1="330.00" y1="193.25" x2="330.00" y2="58.25" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
 <text x="329.20" y="125.75" font-size="2.2" text-anchor="middle" transform="rotate(-90 329.20 125.75)">2700</text>
 <text x="366.50" y="193.25" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+0 0 sol</text>
-<text x="366.50" y="192.25" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 pieds</text>
 <text x="366.50" y="192.25" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 châssis</text>
+<text x="366.50" y="192.25" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 pieds</text>
 <text x="366.50" y="190.75" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+50 sol fini</text>
 <text x="366.50" y="62.35" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2618 plafond</text>
 <text x="366.50" y="58.25" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2700 H</text>

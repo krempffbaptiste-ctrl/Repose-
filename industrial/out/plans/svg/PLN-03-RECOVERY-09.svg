@@ -165,6 +165,9 @@
 <polygon points="60.81,156.31 59.97,155.82 59.97,154.84 60.81,155.33" fill="#b01b14" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="60.81,156.31 61.66,155.82 61.66,154.84 60.81,155.33" fill="#cf2017" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="60.81,155.33 61.66,154.84 60.81,154.35 59.97,154.84" fill="#f4251c" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="93.20,131.20 83.30,125.48 83.30,121.40 93.20,127.12" fill="#a9403d" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="93.20,131.20 105.93,123.85 105.93,119.77 93.20,127.12" fill="#c74c48" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="93.20,127.12 105.93,119.77 96.03,114.05 83.30,121.40" fill="#ea5955" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="60.08,156.25 58.66,155.43 58.66,152.82 60.08,153.63" fill="#6e5394" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="60.08,156.25 60.43,156.04 60.43,153.43 60.08,153.63" fill="#8262af" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="60.08,153.63 60.43,153.43 59.02,152.61 58.66,152.82" fill="#9973ce" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
@@ -367,6 +370,9 @@
 <polygon points="260.81,155.81 259.97,155.32 259.97,154.34 260.81,154.83" fill="#b01b14" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="260.81,155.81 261.66,155.32 261.66,154.34 260.81,154.83" fill="#cf2017" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="260.81,154.83 261.66,154.34 260.81,153.85 259.97,154.34" fill="#f4251c" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="293.20,130.69 283.30,124.98 283.30,120.89 293.20,126.61" fill="#a9403d" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="293.20,130.69 305.93,123.34 305.93,119.26 293.20,126.61" fill="#c74c48" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="293.20,126.61 305.93,119.26 296.03,113.55 283.30,120.89" fill="#ea5955" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="260.08,155.74 258.66,154.92 258.66,152.31 260.08,153.13" fill="#6e5394" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="260.08,155.74 260.43,155.54 260.43,152.92 260.08,153.13" fill="#8262af" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="260.08,153.13 260.43,152.92 259.02,152.11 258.66,152.31" fill="#9973ce" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>

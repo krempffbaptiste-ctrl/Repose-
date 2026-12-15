@@ -73,6 +73,7 @@
 <text x="116.48" y="127.00" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">VEN-003</text>
 <text x="309.52" y="127.00" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">VEN-004</text>
 <text x="321.92" y="143.00" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">ELE-001</text>
+<text x="166.48" y="127.00" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">THM-001</text>
 <rect x="50.80" y="107.00" width="39.20" height="40.00" fill="none" fill-opacity="1.0" stroke="#2f6f8f" stroke-width="0.25" stroke-dasharray="3,1.5"/>
 <rect x="330.00" y="107.00" width="39.20" height="40.00" fill="none" fill-opacity="1.0" stroke="#2f6f8f" stroke-width="0.25" stroke-dasharray="3,1.5"/>
 <rect x="100.03" y="153.32" width="70.00" height="28.80" fill="none" fill-opacity="1.0" stroke="#2f6f8f" stroke-width="0.25" stroke-dasharray="3,1.5"/>
@@ -91,6 +92,8 @@
 <text x="94.08" y="109.40" font-size="1.6" text-anchor="start" fill="#c0392b" dominant-baseline="middle">Zone maint.</text>
 <rect x="92.48" y="107.00" width="235.04" height="40.00" fill="none" fill-opacity="1.0" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <text x="94.08" y="109.40" font-size="1.6" text-anchor="start" fill="#c0392b" dominant-baseline="middle">Zone maint.</text>
+<rect x="124.48" y="113.00" width="24.00" height="28.00" fill="none" fill-opacity="1.0" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<text x="126.08" y="115.40" font-size="1.6" text-anchor="start" fill="#c0392b" dominant-baseline="middle">Zone maint.</text>
 <polyline points="90.00,108.40 87.57,108.48 85.14,108.72 82.74,109.11 80.37,109.67 78.04,110.37 75.76,111.23 73.55,112.24 71.40,113.38 69.33,114.67 67.35,116.09 65.47,117.63 63.70,119.30 62.03,121.07 60.49,122.95 59.07,124.93 57.78,127.00 56.64,129.15 55.63,131.36 54.77,133.64 54.07,135.97 53.51,138.34 53.12,140.74 52.88,143.17 52.80,145.60" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
 <line x1="90.00" y1="145.60" x2="52.80" y2="145.60" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
 <polyline points="367.20,145.60 367.12,143.17 366.88,140.74 366.49,138.34 365.93,135.97 365.23,133.64 364.37,131.36 363.36,129.15 362.22,127.00 360.93,124.93 359.51,122.95 357.97,121.07 356.30,119.30 354.53,117.63 352.65,116.09 350.67,114.67 348.60,113.38 346.45,112.24 344.24,111.23 341.96,110.37 339.63,109.67 337.26,109.11 334.86,108.72 332.43,108.48 330.00,108.40" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>

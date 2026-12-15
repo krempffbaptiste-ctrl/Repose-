@@ -58,8 +58,8 @@
 <line x1="313.78" y1="203.67" x2="313.78" y2="43.67" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
 <text x="312.98" y="123.67" font-size="2.2" text-anchor="middle" transform="rotate(-90 312.98 123.67)">2400</text>
 <text x="345.33" y="203.67" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+0 0 sol</text>
-<text x="345.33" y="202.33" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 pieds</text>
 <text x="345.33" y="202.33" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 châssis</text>
+<text x="345.33" y="202.33" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 pieds</text>
 <text x="345.33" y="200.33" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+50 sol fini</text>
 <text x="345.33" y="49.13" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2318 plafond</text>
 <text x="345.33" y="43.67" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2400 H</text>

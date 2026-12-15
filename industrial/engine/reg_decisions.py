@@ -40,6 +40,9 @@ DECISIONS = [
     ("D-19", "Points de levage", "Fourreaux de fourches · anneaux en tête · élingage sous châssis", "Fourreaux + anneaux, dimensionnés et testés", "Sécurité manutention", "M3", "Ingénieur structure", "À valider par un spécialiste"),
     ("D-20", "Isolation acoustique cible", "R composite ≈ 36 dB (estimé) · renfort porte et parois (objectif ≥ 40 dB) · masquage sonore", "Renfort porte (Rw ≥ 35) + mesure prototype avant décision",
      "Niveau intérieur ≤ 35 dB(A) en hall bruyant", "M4", "Acousticien", "À tester"),
+    ("D-21", "Rejet de chaleur de la PAC RECOVERY", "Unité extérieure hors bâtiment (liaisons ≤ 15 m) · condensation sur boucle d'eau du site · raccordement au CVC du bâtiment",
+     "Unité extérieure hors bâtiment ; boucle d'eau si le site en dispose", "Ne jamais rejeter ≈ 3 kW dans le hall ; liaisons, acoustique, autorisation du site", "M3",
+     "BEC + exploitant du site + frigoriste", "À valider par BEC"),
 ]
 
 MISSING = [
@@ -69,7 +72,7 @@ MISSING = [
 # Planning : (id, tâche, début (mois depuis M0 = janvier 2027), durée (mois), responsable, jalon/livrable)
 PLANNING = [
     ("J0", "Remise du dossier de préconception à BEC", 0, 0, "RIPOSE", "Jalon"),
-    ("T01", "Revue BEC du dossier, visite d'atelier, décisions D-01…D-20", 0, 1, "BEC + RIPOSE", "Liste de décisions validée"),
+    ("T01", "Revue BEC du dossier, visite d'atelier, décisions D-01…D-21", 0, 1, "BEC + RIPOSE", "Liste de décisions validée"),
     ("T02", "Études de détail ONE (structure, électricité, CVC, acoustique, incendie)", 1, 3, "Spécialistes + BEC", "Rév. B des plans"),
     ("T03", "Consultation préalable bureau de contrôle / préventionniste", 1, 3, "RIPOSE", "Avis préalable"),
     ("T04", "Devis industriel BEC (prototype + pilotes)", 2, 1, "BEC", "Devis"),

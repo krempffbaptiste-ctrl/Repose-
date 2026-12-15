@@ -42,6 +42,7 @@ h1 { font-size: 17pt; color: #0f2a3d; border-bottom: 2px solid #0f2a3d; padding-
 h1.nobreak, .cover + h1 { page-break-before: avoid; }
 h2 { font-size: 13pt; color: #0f2a3d; margin-top: 16px; }
 h3 { font-size: 11pt; color: #2f6f8f; }
+h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
 h4 { font-size: 10pt; }
 table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 7.6pt; page-break-inside: auto; }
 tr { page-break-inside: avoid; }

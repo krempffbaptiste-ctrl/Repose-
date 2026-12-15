@@ -77,3 +77,4 @@ comp("SEC", [5908.0, 2050.0, 1050.0], [60.0, 60.0, 60.0], [0.89, 0.14, 0.1]); //
 comp("SEC", [2800.0, 1450.0, 2568.0], [100.0, 100.0, 50.0], [0.89, 0.14, 0.1]); // RIP-SEC-002 Détecteur de fumée optique (autonome ou relié au SSI du site
 comp("SEC", [62.0, 1400.0, 2170.0], [40.0, 200.0, 60.0], [0.89, 0.14, 0.1]); // RIP-SEC-003 Bloc d'éclairage de sécurité / balisage sortie (autonomie ≥ 
 comp("SEC", [0.0, 940.0, 2100.0], [10.0, 50.0, 50.0], [0.89, 0.14, 0.1]); // RIP-SEC-004 Signal extérieur d'alerte (flash + buzzer) et voyant d'état,
+comp("THM", [1462.0, 1150.0, 2343.0], [900.0, 700.0, 250.0], [0.85, 0.33, 0.31]); // RIP-THM-001 PAC split réversible gainable extra-plate ≈ 3,5 kW froid (un

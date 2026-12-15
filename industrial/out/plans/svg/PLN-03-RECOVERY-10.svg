@@ -165,6 +165,9 @@
 <polygon points="188.79,128.07 146.36,103.58 146.36,102.56 188.79,127.06" fill="#9ca0a6" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="188.79,128.07 273.64,79.08 273.64,78.07 188.79,127.06" fill="#b8bdc4" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="188.79,127.06 273.64,78.07 231.21,53.58 146.36,102.56" fill="#d9dee7" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="193.20,127.97 183.30,122.26 183.30,118.18 193.20,123.89" fill="#a9403d" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="193.20,127.97 205.93,120.63 205.93,116.54 193.20,123.89" fill="#c74c48" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
+<polygon points="193.20,123.89 205.93,116.54 196.03,110.83 183.30,118.18" fill="#ea5955" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="150.60,184.29 137.88,176.95 137.88,134.68 150.60,142.03" fill="#a9a59b" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="150.60,184.29 151.48,183.79 151.48,141.53 150.60,142.03" fill="#c7c3b7" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
 <polygon points="150.60,142.03 151.48,141.53 138.75,134.18 137.88,134.68" fill="#eae4d6" fill-opacity="1.0" stroke="#333" stroke-width="0.12"/>
@@ -252,6 +255,7 @@
 <circle cx="207.88" cy="109.70" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="207.88" y="110.60" font-size="2.6" text-anchor="middle" fill="#c0392b">38</text>
 <circle cx="150.35" cy="157.50" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="150.35" y="158.40" font-size="2.6" text-anchor="middle" fill="#c0392b">39</text>
 <circle cx="156.83" cy="163.72" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="156.83" y="164.62" font-size="2.6" text-anchor="middle" fill="#c0392b">40</text>
+<circle cx="194.61" cy="119.40" r="2.6" fill="#fff" stroke="#c0392b" stroke-width="0.3"/><text x="194.61" y="120.30" font-size="2.6" text-anchor="middle" fill="#c0392b">41</text>
 <rect x="222" y="255" width="190" height="34" fill="#fff" stroke="#000" stroke-width="0.4"/>
 <rect x="222" y="255" width="38" height="34" fill="#0f2a3d"/>
 <text x="241" y="269" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.6">RIPOSE</text>
@@ -281,5 +285,5 @@
 <text x="12" y="286" font-size="1.9">⬚ bleu : zone de mouvement · ⬚ rouge : zone de maintenance · hachures : coupé</text>
 <text x="110" y="243.6" font-size="2.1">1:STR-001, 2:STR-013, 3:PLN-001, 4:PLN-002, 5:STR-020, 6:PAR-003, 7:PAR-004, 8:PAR-001, 9:TOI-001, 10:TOI-002, 11:POR-002, 12:POR-001, 13:POR-003, 14:POR-004</text>
 <text x="110" y="247.8" font-size="2.1">15:POR-005, 16:VIT-001, 17:PAR-002, 18:POR-010, 19:STR-040, 20:MOB-001, 21:MOB-031, 22:IOT-008, 23:VEN-001, 24:VEN-003, 25:VEN-004, 26:ELE-010, 27:ELE-001, 28:ELE-002</text>
-<text x="110" y="252.0" font-size="2.1">29:ELE-021, 30:ELE-030, 31:ELE-031, 32:IOT-001, 33:IOT-002, 34:IOT-003, 35:IOT-004, 36:IOT-005, 37:SEC-001, 38:SEC-002, 39:SEC-003, 40:SEC-004</text>
+<text x="110" y="252.0" font-size="2.1">29:ELE-021, 30:ELE-030, 31:ELE-031, 32:IOT-001, 33:IOT-002, 34:IOT-003, 35:IOT-004, 36:IOT-005, 37:SEC-001, 38:SEC-002, 39:SEC-003, 40:SEC-004, 41:THM-001</text>
 </svg>

@@ -81,7 +81,23 @@ Limites de la méthode : régime quasi permanent, pas de calcul dynamique de l'i
 
 - **SNOW / MOUNTAIN en hiver (−25 °C, 2000 m)** : la charge permanente est faible (environ 0,5 kW) grâce à l'enveloppe W-OUT et à la récupération de chaleur sur l'air neuf. C'est donc la **relance** qui dimensionne l'équipement : remise en température d'une cabine refroidie, ouvertures de porte en tenue de ski. Avec une puissance disponible hypothétique de 2,2 kW (PAC dégradée environ 1,2 kW + appoint 1,0 kW), le temps de relance estimé est d'environ 1,3 h, contre plusieurs heures avec la seule puissance permanente. Préconisation : **maintien hors gel et préchauffage programmé par la réservation** (la cabine n'est jamais laissée à −25 °C).
 - **COOL (+45 / +50 °C)** : charge de 0,5 à 0,55 kW ; puissance nominale à exiger, après déclassement, de 0,72 à 0,86 kW. Les plus petits monoblocs du marché ont une puissance nominale de l'ordre de 2 kW, donc **surdimensionnée**. Il faut un compresseur **inverter** à large plage de modulation, sinon les cycles courts dégradent la déshumidification et le confort.
-- **ACCESS / RECOVERY** : la charge interne (occupants) domine en hall chaud ; RECOVERY nécessite un rafraîchissement actif (environ 2,2 kW de charge à 30 °C de hall pour 6 occupants).
+- **ACCESS / RECOVERY** : la charge interne (occupants) domine en hall chaud. RECOVERY doit évacuer environ {{V:f1(calc.thermal(M['RECOVERY'],'STD')['P']/1000)}} kW à 30 °C de hall pour 6 occupants, dont {{V:f1(calc.thermal(M['RECOVERY'],'STD')['Qlat']/1000)}} kW de charge latente. Sans production de froid, elle s'équilibrerait vers {{V:f1(calc.thermal(M['RECOVERY'],'STD')['T_free'])}} °C. Elle reçoit donc une **PAC réversible** (voir ci-dessous).
+
+### RECOVERY : production de froid et de chaud retenue
+
+| Élément | Choix de préconception | Statut |
+|:--|:--|:--|
+| Charge à couvrir | {{V:f0(calc.thermal(M['RECOVERY'],'STD')['P'])}} W (STD, 30 °C → 24 °C) ; puissance à installer avec marge {{V:f0(calc.thermal(M['RECOVERY'],'STD')['P_inst'])}} W | Calcul préliminaire |
+| Équipement | PAC split réversible **gainable extra-plate ≈ 3,5 kW froid** (RIP-THM-001), unité intérieure ≈ 900 × 700 × 250 mm dans le plénum technique central (X = 1462, Z = 2343) | Hypothèse |
+| Rejet de chaleur | Unité extérieure **hors du hall** (RIP-THM-003), liaisons ≤ 15 m (RIP-THM-004) ; à défaut, condensation sur boucle d'eau du site. Rejeter la chaleur dans le hall est exclu | À valider par BEC et par le site (D-21) |
+| Diffusion | 3 grilles de soufflage en sous-face du plénum + reprise (RIP-THM-005), indépendantes de la ventilation double flux (qualité d'air) | Hypothèse |
+| Condensats | Pompe de relevage avec alarme de niveau vers le contrôleur (RIP-THM-002) | Hypothèse |
+| Chauffage (STDH) | Même PAC en mode chaud, COP retenu 3,0 ; besoin {{V:f0(calc.thermal(M['RECOVERY'],'STDH')['P_inst'])}} W | Calcul préliminaire |
+| Acoustique | Unité intérieure gainable : niveau à vérifier sur fiche constructeur, objectif ≤ 30 dB(A) aux postes (salle de repos) | À tester |
+| Fluides frigorigènes | Mise en service par une entreprise titulaire de l'attestation de capacité (manipulation des fluides) ; liaisons réalisées sur site | À valider par un spécialiste |
+| Mode dégradé | En panne de PAC, la ventilation reste active et l'alarme de température (> 30 °C) remonte à la supervision. L'usage de la salle est alors suspendu par l'exploitant | Hypothèse |
+
+Coût de l'équipement : environ {{V:f0(calc.THM_PRICE['RECOVERY'])}} € (unités int. + ext.), plus liaisons et grilles, plus {{V:f0(calc.site_costs(M['RECOVERY'])['Pose unité extérieure PAC + mise en service frigorifique (frigoriste)'])}} € de pose de l'unité extérieure et de mise en service sur site (hypothèses, PDF 10).
 
 ## Constat clé : RIPOSE ONE sans rafraîchissement actif
 
@@ -127,9 +143,9 @@ Aucune autonomie énergétique n'est revendiquée. Le photovoltaïque est trait�
 | Maintenance | Unité ext. + int. | Idem | Idem | Accès par la colonne technique extérieure | Centralisée |
 | Altitude / grand froid | Modèles « grand froid » disponibles | Limité | Idem split | **Capacité très réduite < −10 °C** : appoint obligatoire | Dimensionnement global |
 | Transport / modularité | Unité extérieure à poser sur site | Idem | Idem | **Cabine autonome, livrée prête** | Dépend de l'infrastructure |
-| Adéquation | MOUNTAIN fixe de longue durée | — | — | **SNOW, MOUNTAIN, COOL (référence prototype)** | **HUB, RECOVERY, ONE-T** |
+| Adéquation | MOUNTAIN fixe de longue durée, **RECOVERY (gainable)** | — | — | **SNOW, MOUNTAIN, COOL (référence prototype)** | **HUB, ONE-T** |
 
-**Choix de préconception.** Pour SNOW, MOUNTAIN et COOL, le choix retenu est un **monobloc réversible sans unité extérieure**. Il est logé dans la colonne technique arrière-gauche (RIP-THM-001, zone de 430 × 600 × 900 mm à Z = sol fini + 1100). Les deux manchettes traversent la paroi arrière, avec grilles anti-neige et pare-pluie. SNOW et MOUNTAIN reçoivent en plus un **appoint résistif de 1,0 kW** régulé, protégé par un limiteur de température indépendant (RIP-SEC-005). Pour le HUB et RECOVERY, le **centralisé** est préférable. **Statut : Hypothèse, à valider par un spécialiste.**
+**Choix de préconception.** Pour SNOW, MOUNTAIN et COOL, le choix retenu est un **monobloc réversible sans unité extérieure**. Il est logé dans la colonne technique arrière-gauche (RIP-THM-001, zone de 430 × 600 × 900 mm à Z = sol fini + 1100). Les deux manchettes traversent la paroi arrière, avec grilles anti-neige et pare-pluie. SNOW et MOUNTAIN reçoivent en plus un **appoint résistif de 1,0 kW** régulé, protégé par un limiteur de température indépendant (RIP-SEC-005). Pour RECOVERY, le choix retenu est un **split réversible gainable** (unité intérieure dans le plénum, unité extérieure hors du hall). Pour le HUB, le **centralisé** est préférable. **Statut : Hypothèse, à valider par un spécialiste.**
 
 ## COOL : classe climatique T3 et sélection
 

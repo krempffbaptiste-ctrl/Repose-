@@ -223,7 +223,7 @@ def thermal(m: Model, sk):
         Qd = max((H_tr + H_ve + H_inf) * dTm - gains, 0) * 24 / 1000
         cop = 2.0 if Te < -15 else 2.8 if Te < 5 else 3.5
         if not out:
-            cop = 1.0  # appoint résistif éventuel en intérieur
+            cop = 3.0 if m.key in HVAC_EQUIPPED else 1.0  # PAC réversible (RECOVERY) sinon appoint résistif éventuel
         res.update(P_equip=P_run, mode="Chauffage", Qtr=Qtr, Qve=Qve, Qinf=Qinf, Qint=-gains, Qsol=0, Qlat=0, P=P, P_inst=P_inst, t_stab=t_stab,
                    E_th=Qd, cop=cop, E_el=Qd / cop)
     else:
@@ -248,8 +248,9 @@ def thermal(m: Model, sk):
         res.update(mode="Refroidissement", Qtr=Qtr, Qve=Qve_s, Qinf=Qinf, Qint=Qint, Qsol=Qsol, Qlat=Qlat, P=P, P_inst=P_inst,
                    derate=derate, E_th=Qd, cop=eer, E_el=Qd / eer,
                    T_free=Te + Qint / Htot if not out else None)
+        res["cooled"] = m.key in HVAC_EQUIPPED
         if not out:
-            # cabine intérieure : pas de groupe froid → température d'équilibre avec ventilation seule
+            # cabine intérieure : température d'équilibre avec ventilation seule (sans groupe froid ou en panne de groupe froid) → température d'équilibre avec ventilation seule
             res["T_eq"] = {qq: Te + (Qint + 0) / (H_tr + rho * cp * qq / 3600 + H_inf) for qq in (30, 60, 90, 120)}
             res["P"] = P - 0  # charge à évacuer
         C = rho * cp * V + (A["walls"] + A["roof"] + A["floor"]) * 0.008 * 1400 * 1300 * 0.5
@@ -391,7 +392,10 @@ def power_budget(m: Model):
     if k == "COOL":
         rows += [("RIP-THM-001", "Climatiseur monobloc classe T3 (compresseur)", "230 V AC", 700, 1400, 14, "CVC (dédié)", "Modbus", "À sélectionner — ISO 5151 T3"),
                  ("RIP-THM-002", "Évacuation condensats (pompe si nécessaire)", "230 V AC", 5, 20, 6, "CVC", "—", "À sélectionner")]
-    if k in ("ONE", "ONE-XL", "ONE-C", "ONE-T", "ACCESS", "RECOVERY"):
+    if k == "RECOVERY":
+        rows += [("RIP-THM-001/003", "PAC split réversible gainable ≈ 3,5 kW froid (unités int. + ext.)", "230 V AC", 900, 1400, 10, "CVC (dédié)", "Modbus / contact sec", "À sélectionner — EER ≥ 2,8 (hyp.)"),
+                 ("RIP-THM-002", "Pompe de relevage condensats", "230 V AC", 5, 20, 6, "CVC", "Alarme niveau → contrôleur", "À sélectionner")]
+    if k in ("ONE", "ONE-XL", "ONE-C", "ONE-T", "ACCESS"):
         rows += [("RIP-THM-010", "Option rafraîchissement compact / appoint rayonnant", "230 V AC", 0, 350 if occ == 1 else 1200, 0, "Option", "Relais", "Non résolue")]
     P_nom = sum(r[3] for r in rows)
     P_max = sum(r[4] for r in rows if not (r[6] == "Option"))
@@ -415,16 +419,17 @@ PRICE = {  # € HT unitaires indicatifs, petite série (10–50 u.), fourniture
     "RIP-ELE-001": (450, 650), "RIP-ELE-002": 350, "RIP-ELE-020": 120, "RIP-ELE-021": 60, "RIP-ELE-022": 40, "RIP-ELE-030": 15, "RIP-ELE-031": 70,
     "RIP-ELE-032": 60, "RIP-IOT-001": 450, "RIP-IOT-002": (350, 450), "RIP-IOT-003": 250, "RIP-IOT-004": 150, "RIP-IOT-005": 80, "RIP-IOT-006": 250,
     "RIP-IOT-007": 90, "RIP-IOT-008": 60, "RIP-SEC-001": 45, "RIP-SEC-002": 60, "RIP-SEC-003": 90, "RIP-SEC-004": 60, "RIP-SEC-005": 60, "RIP-SEC-010": 80,
-    "RIP-THM-001": 0, "RIP-THM-002": (80, 140), "RIP-THM-010": 0, "RIP-MOB-001": 900, "RIP-MOB-002": 650, "RIP-MOB-010": 80, "RIP-MOB-011": 25,
+    "RIP-THM-001": 0, "RIP-THM-002": (80, 140), "RIP-THM-010": 0, "RIP-THM-003": 0, "RIP-THM-004": 650, "RIP-THM-005": 180, "RIP-MOB-001": 900, "RIP-MOB-002": 650, "RIP-MOB-010": 80, "RIP-MOB-011": 25,
     "RIP-MOB-012": 90, "RIP-MOB-013": 40, "RIP-MOB-014": 0, "RIP-MOB-015": 60, "RIP-MOB-020": 180, "RIP-MOB-021": 250, "RIP-MOB-022": 60,
     "RIP-MOB-023": 900, "RIP-MOB-030": 180, "RIP-MOB-031": 280, "RIP-TOI-010": 250, "RIP-TOI-011": 600, "RIP-PLN-010": 250, "RIP-PLN-011": 450,
     "RIP-PLN-012": 350, "RIP-PAR-010": 200, "RIP-FIX-001": (150, 300), "RIP-FIX-002": (120, 250), "RIP-LOG-001": 0, "RIP-CLN-001": 40, "RIP-CLN-002": 0,
 }
-THM_PRICE = {"SNOW": 2800, "MOUNTAIN": 2800, "COOL": 3200}
+THM_PRICE = {"SNOW": 2800, "MOUNTAIN": 2800, "COOL": 3200, "RECOVERY": 2600}  # RECOVERY : unités int. + ext. (hyp.)
+HVAC_EQUIPPED = {"SNOW", "MOUNTAIN", "COOL", "RECOVERY"}  # modèles avec production de froid/chaud thermodynamique
 AREA_PRICE = {"W-IN": 110, "W-OUT": 165, "R-IN": 110, "R-OUT": 145, "F-IN": 60, "F-OUT": 120, "F-LOW": 90}
 KG_PRICE = {"alu": 9.0, "acier": 4.3}
 OPTIONS = {"RIP-MOB-023", "RIP-PLN-010", "RIP-THM-010", "RIP-VIT-010"}
-LAB_H = {"ONE": 45, "ONE-C": 45, "ONE-XL": 48, "ONE-T": 40, "SNOW": 78, "COOL": 74, "MOUNTAIN": 80, "ACCESS": 85, "RECOVERY": 150}
+LAB_H = {"ONE": 45, "ONE-C": 45, "ONE-XL": 48, "ONE-T": 40, "SNOW": 78, "COOL": 74, "MOUNTAIN": 80, "ACCESS": 85, "RECOVERY": 156}  # RECOVERY : +6 h intégration gainable en plénum
 RATE = 55.0  # €/h atelier chargé (hypothèse, à remplacer par le taux BEC)
 
 
@@ -529,6 +534,7 @@ def site_costs(m: Model):
     out = m.env == "extérieur"
     return {"Transport (France, < 500 km, hyp.)": 600 if m.L <= 2200 else 1400 if m.L <= 2600 else 2800,
             "Installation / raccordement / mise en service": 600 if not out else 2200,
+            "Pose unité extérieure PAC + mise en service frigorifique (frigoriste)": 900 if m.key == "RECOVERY" else 0,
             "Fondations / ancrages (site extérieur)": 0 if not out else 1800}
 
 
@@ -561,7 +567,7 @@ def production(m: Model, b=0.85):
 def tco(m: Model, years, price_kwh=0.20, clean_per_day=6, clean_min=10, clean_rate=32, util=1.0):
     pb = power_budget(m)
     th = [thermal(m, s) for s in SCEN_FOR.get(m.key, [])]
-    e_hvac = max((t["E_el"] for t in th if m.env == "extérieur"), default=0) * 0.5  # moyenne annuelle ~ 50 % du jour de pointe (hyp.)
+    e_hvac = max((t["E_el"] for t in th if m.key in HVAC_EQUIPPED), default=0) * 0.5  # moyenne annuelle ~ 50 % du jour de pointe (hyp.)
     # E_day_hors_cvc : la CVC est comptée une seule fois, via e_hvac (correction du double comptage)
     kwh_y = (pb["E_day_hors_cvc"] + e_hvac) * 365 * util
     cs = cost_summary(m)
@@ -576,7 +582,7 @@ def tco(m: Model, years, price_kwh=0.20, clean_per_day=6, clean_min=10, clean_ra
         "Connectivité (4G/Ethernet + supervision)": 15 * 12 * years,
         "Assurance (1 %/an de la valeur, hyp.)": 0.01 * capex * years,
         "Remplacements (garnitures 3 ans, fauteuil/literie 5 ans, électronique 7 ans, CVC 10 ans)":
-            (years // 3) * 300 * m.occupants + (years // 5) * 900 * m.occupants + (1 if years >= 7 else 0) * 1200 + (1 if years >= 10 and m.env == "extérieur" else 0) * THM_PRICE.get(m.key, 0),
+            (years // 3) * 300 * m.occupants + (years // 5) * 900 * m.occupants + (1 if years >= 7 else 0) * 1200 + (1 if years >= 10 and m.key in HVAC_EQUIPPED else 0) * THM_PRICE.get(m.key, 0),
         "Fin de vie (démontage, tri, net de la valeur matière)": 300 if years >= 10 else 0,
     }
     return dict(lines=lines, total=sum(lines.values()), kwh_y=kwh_y)

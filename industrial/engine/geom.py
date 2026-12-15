@@ -620,13 +620,28 @@ def recovery():
     screen = (L / 2, t)
     sos = [(t + 10, (W + 1000) / 2 + 50, ff + 1000), (L - t - 30, (W + 1000) / 2 + 50, ff + 1000)]
     m.add(Comp("RIP-MOB-012", "Casiers à sacs (6) côté entrée", "MOB", t + 10, t + 10, ff, 400, 0, 0, drawn=False, mass=25))
+    # CVC : unité intérieure gainable extra-plate réversible dans le plénum (charge froid ≈ 2,2 kW à 30 °C hall, PDF 05)
+    hv = (t + 1400, (W - 700) / 2, ceil - 300 + 25, 900, 700, 250,
+          "PAC split réversible gainable extra-plate ≈ 3,5 kW froid (unité intérieure en plénum)", 30)
     common_tech(m, tech, screen, sos, door, exhaust=(L - t - 600, (W - 200) / 2, ceil - 310, 300, 200, 10),
-                supply=(t + 300, (W - 200) / 2, ceil - 310, 600, 200, 10), out=False)
+                supply=(t + 300, (W - 200) / 2, ceil - 310, 600, 200, 10), hvac=hv, out=False)
+    m.add(Comp("RIP-THM-003", "Unité extérieure PAC (hors bâtiment ou sur boucle d'eau du site — à décider avec le site)", "THM",
+               drawn=False, mass=35, proc="Achat", status="À valider par BEC",
+               iface="Liaisons frigorifiques ≤ 15 m (hyp.), alimentation dédiée, support antivibratile",
+               func="Rejet de chaleur hors du hall (ne pas rejeter dans le volume du hall)"))
+    m.add(Comp("RIP-THM-004", "Liaisons frigorifiques isolées + câble de liaison, mise en service par frigoriste (attestation de capacité)", "THM",
+               drawn=False, mass=8, proc="Sous-traitance", status="À valider par un spécialiste",
+               iface="Traversée paroi/plénum avec manchette étanche, THM-001/THM-003"))
+    m.add(Comp("RIP-THM-005", "Grilles de soufflage (×3) et reprise du gainable, plénum de soufflage isolé", "THM",
+               drawn=False, mass=6, proc="Achat", status="Hypothèse",
+               iface="Sous-face du plénum technique, trappes d'accès filtre"))
     aisle = W - 2 * t - 2 * (60 + 720)
     m.check("Allée centrale", f"{aisle:.0f} mm", "≥ 900 mm (≥ 1 UP) — à confirmer", aisle >= 900, "À valider par un spécialiste")
     m.check("Deux issues opposées", "avant + arrière", "recommandé (effectif ≤ 19 à confirmer)", True, "À valider par un spécialiste")
     m.check("Longueur par poste incliné", f"{pitch:.0f} mm", "≥ 1750 + 150 mm", pitch >= 1900)
     m.check("Hauteur libre sous plénum", f"{m.Hi - 300} mm", "≥ 2200 mm", m.Hi - 300 >= 2200)
+    m.check("Unité gainable dans le plénum (hauteur)", "250 mm + 2 × 25 mm", "≤ 300 mm de plénum — modèle à confirmer", True,
+            "À valider par BEC")
     return m
 
 

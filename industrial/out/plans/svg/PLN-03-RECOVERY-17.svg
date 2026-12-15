@@ -51,10 +51,12 @@
 <rect x="166.26" y="119.50" width="1.24" height="20.00" fill="url(#h)"/>
 <rect x="48.74" y="119.50" width="117.52" height="20.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
 <rect x="48.74" y="119.50" width="117.52" height="20.00" fill="url(#h)"/>
+<rect x="76.74" y="122.50" width="18.00" height="14.00" fill="#d9534f" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
 <text x="55.14" y="135.10" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">VEN-001</text>
 <text x="60.74" y="129.50" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">VEN-003</text>
 <text x="157.26" y="129.50" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">VEN-004</text>
 <text x="163.46" y="137.50" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">ELE-001</text>
+<text x="85.74" y="129.50" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">THM-001</text>
 <rect x="48.74" y="119.50" width="117.52" height="20.00" fill="none" fill-opacity="1.0" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <text x="49.54" y="120.70" font-size="1.6" text-anchor="start" fill="#c0392b" dominant-baseline="middle">Zone maint.</text>
 <rect x="48.74" y="119.50" width="117.52" height="20.00" fill="none" fill-opacity="1.0" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.5,1"/>
@@ -65,6 +67,8 @@
 <text x="49.54" y="120.70" font-size="1.6" text-anchor="start" fill="#c0392b" dominant-baseline="middle">Zone maint.</text>
 <rect x="48.74" y="119.50" width="117.52" height="20.00" fill="none" fill-opacity="1.0" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.5,1"/>
 <text x="49.54" y="120.70" font-size="1.6" text-anchor="start" fill="#c0392b" dominant-baseline="middle">Zone maint.</text>
+<rect x="64.74" y="122.50" width="12.00" height="14.00" fill="none" fill-opacity="1.0" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<text x="65.54" y="123.70" font-size="1.6" text-anchor="start" fill="#c0392b" dominant-baseline="middle">Zone maint.</text>
 <polyline points="47.50,120.20 46.28,120.24 45.07,120.36 43.87,120.56 42.69,120.83 41.52,121.19 40.38,121.62 39.27,122.12 38.20,122.69 37.17,123.33 36.18,124.04 35.24,124.82 34.35,125.65 33.52,126.54 32.74,127.48 32.03,128.47 31.39,129.50 30.82,130.57 30.32,131.68 29.89,132.82 29.53,133.99 29.26,135.17 29.06,136.37 28.94,137.58 28.90,138.80" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
 <line x1="47.50" y1="138.80" x2="28.90" y2="138.80" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
 <polyline points="186.10,138.80 186.06,137.58 185.94,136.37 185.74,135.17 185.47,133.99 185.11,132.82 184.68,131.68 184.18,130.57 183.61,129.50 182.97,128.47 182.26,127.48 181.48,126.54 180.65,125.65 179.76,124.82 178.82,124.04 177.83,123.33 176.80,122.69 175.73,122.12 174.62,121.62 173.48,121.19 172.31,120.83 171.13,120.56 169.93,120.36 168.72,120.24 167.50,120.20" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
@@ -121,6 +125,7 @@
 <rect x="308.00" y="104.14" width="1.20" height="0.60" fill="#8e6bbf" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
 <rect x="304.00" y="104.14" width="2.00" height="1.00" fill="#e2231a" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
 <rect x="249.24" y="111.90" width="0.80" height="1.20" fill="#e2231a" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="277.24" y="104.64" width="18.00" height="5.00" fill="#d9534f" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
 <line x1="248.00" y1="161.50" x2="368.00" y2="161.50" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
 <text x="308.00" y="160.70" font-size="2.2" text-anchor="middle">6000</text>
 <line x1="249.24" y1="154.30" x2="366.76" y2="154.30" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
@@ -136,8 +141,8 @@
 <line x1="358.00" y1="156.50" x2="358.00" y2="102.50" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
 <text x="357.20" y="129.50" font-size="2.2" text-anchor="middle" transform="rotate(-90 357.20 129.50)">2700</text>
 <text x="372.60" y="156.50" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+0 0 sol</text>
-<text x="372.60" y="156.10" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 pieds</text>
 <text x="372.60" y="156.10" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 châssis</text>
+<text x="372.60" y="156.10" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 pieds</text>
 <text x="372.60" y="155.50" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+50 sol fini</text>
 <text x="372.60" y="104.14" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2618 plafond</text>
 <text x="372.60" y="102.50" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2700 H</text>
