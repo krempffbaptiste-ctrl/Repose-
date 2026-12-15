@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="DejaVu Sans, Arial"><rect width="1600" height="1000" fill="#fff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<rect x="0" y="0" width="1600" height="86" fill="#0f2a3d"/><text x="40" y="52" font-size="34" font-weight="bold" fill="#fff" letter-spacing="3">RIPOSE</text><text x="230" y="40" font-size="24" fill="#fff">Coupe acoustique — RIPOSE ONE (chemins de transmission)</text><text x="230" y="68" font-size="16" fill="#cfe3ef">Ordres de grandeur à confirmer par mesures (protocole PDF 05 §Acoustique)</text>
+<rect x="420" y="160" width="600.0" height="690.0" fill="#f3f0ea" stroke="#333" stroke-width="18.599999999999998"/>
+<rect x="731.4" y="178.6" width="270.0" height="54.0" fill="#7a8794"/>
+<text x="885.0" y="213.6" font-size="13" fill="#fff" text-anchor="middle">Ventilateurs EC sur plots</text>
+<rect x="689.4" y="493.0" width="288.0" height="315.0" fill="#5c9e5c" opacity="0.6"/>
+<line x1="290" y1="400" x2="415" y2="420" stroke="#c0392b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="40" y="388" font-size="15" fill="#c0392b">Bruit aérien hall (65–70 dB(A))</text><text x="40" y="422" font-size="13">Paroi Rw ≈ 38 dB (estim.)</text>
+<line x1="290" y1="300" x2="415" y2="330" stroke="#c0392b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="40" y="288" font-size="15" fill="#c0392b">Annonces (≈ 80 dB(A) crête)</text><text x="40" y="322" font-size="13">Porte Rw ≈ 30 dB (joints + seuil auto)</text>
+<line x1="290" y1="760" x2="480" y2="855.0" stroke="#c0392b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="40" y="748" font-size="15" fill="#c0392b">Vibrations sol (roulage, escalators)</text><text x="40" y="782" font-size="13">Plots élastomère sous pieds (à dimensionner)</text>
+<line x1="1220.0" y1="170" x2="980.0" y2="180" stroke="#c0392b" stroke-width="3" marker-end="url(#ar)"/>
+<text x="1220.0" y="158" font-size="15" fill="#c0392b">Bouches d&#x27;air</text><text x="1220.0" y="192" font-size="13">Silencieux Dn,e ≈ 38 dB (hyp.)</text>
+<g font-size="16"><text x="420" y="930.0">Isolement global estimé (composite parois + porte + oculus + bouches) : R ≈ 36 dB</text><text x="420" y="956.0">Niveau intérieur estimé pour 68 dB(A) en hall : ≈ 39 dB(A) — objectif sommeil ≤ 35 dB(A) NON ATTEINT sans renfort</text><text x="420" y="982.0">Réverbération estimée (Sabine) : T ≈ 0.19 s · faux-plafond absorbant αw ≈ 0,8 (hyp.)</text><text x="420" y="1008.0">Leviers : porte Rw ≥ 35 dB, double joint, paroi à double ossature découplée, masquage sonore (option), sélection des sites.</text></g>
+<text x="40" y="984" font-size="13" fill="#c0392b">DOCUMENT CONFIDENTIEL — RIPOSE — DOSSIER DE PRÉCONCEPTION DESTINÉ À BEC — NON LIBÉRÉ POUR FABRICATION</text></svg>

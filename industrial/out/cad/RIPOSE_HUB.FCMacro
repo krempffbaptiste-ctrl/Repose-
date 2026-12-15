@@ -1,0 +1,27 @@
+# RIPOSE x BEC — maquette d'encombrement — RIPOSE MOUNTAIN HUB (6 MOUNTAIN + module circulation) — Rév. A — 2026-12-15
+# DOCUMENT CONFIDENTIEL — RIPOSE — DOSSIER DE PRÉCONCEPTION DESTINÉ À BEC — NON LIBÉRÉ POUR FABRICATION
+# Unités : mm. Référentiel : O = coin ext. avant-droit au sol ; +X avant→arrière ; +Y droite→gauche ; +Z haut.
+# Exécuter dans FreeCAD : Macro > Macros… > Exécuter. Crée un document avec un solide par composant.
+import FreeCAD as App, Part
+doc = App.newDocument('RIPOSE_HUB')
+def comp(name, p, s, col):
+    o = doc.addObject('Part::Box', name)
+    o.Length, o.Width, o.Height = s
+    o.Placement.Base = App.Vector(*p)
+    try:
+        o.ViewObject.ShapeColor = col
+    except Exception:
+        pass
+
+comp('C000_RIP_HUB_000', (300.0, 0.0, 0.0), (1800.0, 2600.0, 2500.0), (0.48, 0.53, 0.58))
+comp('C001_RIP_HUB_010', (300.0, 5000.0, 0.0), (1800.0, 2600.0, 2500.0), (0.48, 0.53, 0.58))
+comp('C002_RIP_HUB_001', (2100.0, 0.0, 0.0), (1800.0, 2600.0, 2500.0), (0.48, 0.53, 0.58))
+comp('C003_RIP_HUB_011', (2100.0, 5000.0, 0.0), (1800.0, 2600.0, 2500.0), (0.48, 0.53, 0.58))
+comp('C004_RIP_HUB_002', (3900.0, 0.0, 0.0), (1800.0, 2600.0, 2500.0), (0.48, 0.53, 0.58))
+comp('C005_RIP_HUB_012', (3900.0, 5000.0, 0.0), (1800.0, 2600.0, 2500.0), (0.48, 0.53, 0.58))
+comp('C006_RIP_HUB_100', (0.0, 2600.0, 0.0), (6000.0, 2400.0, 2800.0), (0.48, 0.53, 0.58))
+comp('C007_RIP_HUB_110', (-1200.0, 3000.0, 0.0), (1200.0, 1600.0, 2700.0), (0.18, 0.44, 0.56))
+comp('C008_RIP_HUB_111', (6000.0, 3300.0, 0.0), (300.0, 1000.0, 2200.0), (0.18, 0.44, 0.56))
+comp('C009_RIP_HUB_120', (0.0, 2600.0, 0.0), (300.0, 2400.0, 2800.0), (0.85, 0.33, 0.31))
+doc.recompute()
+doc.saveAs(App.getUserAppDataDir() + 'RIPOSE_HUB.FCStd')

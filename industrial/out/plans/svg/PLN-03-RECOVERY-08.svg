@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><pattern id="h" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width="0.15"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="af" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker></defs>
+<rect x="0" y="0" width="420" height="297" fill="#fff"/>
+<rect x="8" y="8" width="404" height="281" fill="none" stroke="#000" stroke-width="0.5"/>
+<text x="12" y="20" font-size="3" font-weight="bold">Coupe transversale B-B — éch. 1:15</text>
+<rect x="172.33" y="71.33" width="62.00" height="138.67" fill="#2f6f8f" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="103.33" y="210.33" width="200.00" height="2.00" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="236.67" y="37.80" width="60.00" height="175.87" fill="#d9d4c7" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="110.00" y="37.80" width="60.00" height="175.87" fill="#d9d4c7" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="170.00" y="37.80" width="66.67" height="32.53" fill="#d9d4c7" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="162.67" y="139.67" width="4.00" height="4.00" fill="#e2231a" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="296.67" y="37.80" width="6.67" height="172.53" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="103.33" y="37.80" width="6.67" height="172.53" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="295.33" y="212.33" width="8.00" height="1.33" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="103.33" y="212.33" width="8.00" height="1.33" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="224.67" y="48.47" width="10.67" height="10.00" fill="#f0ad4e" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="171.33" y="50.47" width="10.00" height="8.00" fill="#f0ad4e" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="196.67" y="59.13" width="13.33" height="0.67" fill="#5bc0de" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="203.33" y="60.47" width="5.33" height="2.00" fill="#8e6bbf" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="297.20" y="158.33" width="2.00" height="5.33" fill="#8e6bbf" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="107.47" y="158.33" width="2.00" height="5.33" fill="#8e6bbf" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="247.20" y="140.33" width="48.00" height="70.00" fill="#5c9e5c" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="111.47" y="140.33" width="48.00" height="70.00" fill="#5c9e5c" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="295.33" y="212.33" width="8.00" height="1.33" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="103.33" y="212.33" width="8.00" height="1.33" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="244.53" y="117.00" width="53.33" height="93.33" fill="#5c9e5c" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="106.13" y="117.00" width="53.33" height="93.33" fill="#5c9e5c" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="297.20" y="158.33" width="2.00" height="5.33" fill="#8e6bbf" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="107.47" y="158.33" width="2.00" height="5.33" fill="#8e6bbf" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="296.53" y="158.33" width="2.67" height="5.33" fill="#f0ad4e" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="296.53" y="158.33" width="2.67" height="5.33" fill="#f0ad4e" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="299.20" y="210.33" width="4.13" height="2.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="299.20" y="210.33" width="4.13" height="2.00" fill="url(#h)"/>
+<rect x="103.33" y="210.33" width="4.13" height="2.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="103.33" y="210.33" width="4.13" height="2.00" fill="url(#h)"/>
+<rect x="107.47" y="210.53" width="191.73" height="1.80" fill="#b9a98f" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="107.47" y="210.53" width="191.73" height="1.80" fill="url(#h)"/>
+<rect x="107.47" y="210.33" width="191.73" height="0.20" fill="#b9a98f" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="107.47" y="210.33" width="191.73" height="0.20" fill="url(#h)"/>
+<rect x="299.20" y="37.80" width="4.13" height="172.53" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="299.20" y="37.80" width="4.13" height="172.53" fill="url(#h)"/>
+<rect x="103.33" y="37.80" width="4.13" height="172.53" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="103.33" y="37.80" width="4.13" height="172.53" fill="url(#h)"/>
+<rect x="103.33" y="33.67" width="200.00" height="4.13" fill="#c9ced6" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="103.33" y="33.67" width="200.00" height="4.13" fill="url(#h)"/>
+<rect x="107.47" y="37.80" width="191.73" height="1.33" fill="#c9ced6" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="107.47" y="37.80" width="191.73" height="1.33" fill="url(#h)"/>
+<rect x="170.00" y="39.13" width="66.67" height="20.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="170.00" y="39.13" width="66.67" height="20.00" fill="url(#h)"/>
+<rect x="247.20" y="140.33" width="48.00" height="70.00" fill="#5c9e5c" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="111.47" y="140.33" width="48.00" height="70.00" fill="#5c9e5c" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="107.47" y="39.13" width="9.33" height="6.00" fill="#f0ad4e" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="295.20" y="119.67" width="4.00" height="4.00" fill="#f0ad4e" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="297.20" y="142.33" width="2.00" height="8.00" fill="#8e6bbf" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="199.33" y="39.13" width="4.00" height="2.00" fill="#8e6bbf" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<line x1="103.33" y1="230.33" x2="303.33" y2="230.33" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="203.33" y="229.53" font-size="2.2" text-anchor="middle">3000</text>
+<line x1="107.47" y1="206.33" x2="299.20" y2="206.33" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="203.33" y="205.53" font-size="2.2" text-anchor="middle">2876 int.</text>
+<line x1="316.67" y1="213.67" x2="316.67" y2="212.33" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="315.87" y="213.00" font-size="2.2" text-anchor="middle" transform="rotate(-90 315.87 213.00)">20</text>
+<line x1="316.67" y1="212.33" x2="316.67" y2="210.33" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="315.87" y="211.33" font-size="2.2" text-anchor="middle" transform="rotate(-90 315.87 211.33)">30</text>
+<line x1="316.67" y1="210.33" x2="316.67" y2="39.13" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="315.87" y="124.73" font-size="2.2" text-anchor="middle" transform="rotate(-90 315.87 124.73)">2568</text>
+<line x1="316.67" y1="39.13" x2="316.67" y2="33.67" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="315.87" y="36.40" font-size="2.2" text-anchor="middle" transform="rotate(-90 315.87 36.40)">82</text>
+<line x1="270.00" y1="213.67" x2="270.00" y2="33.67" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="269.20" y="123.67" font-size="2.2" text-anchor="middle" transform="rotate(-90 269.20 123.67)">2700</text>
+<text x="318.67" y="213.67" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+0 0 sol</text>
+<text x="318.67" y="212.33" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 pieds</text>
+<text x="318.67" y="212.33" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+20 châssis</text>
+<text x="318.67" y="210.33" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+50 sol fini</text>
+<text x="318.67" y="39.13" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2618 plafond</text>
+<text x="318.67" y="33.67" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2700 H</text>
+<text x="203.33" y="23.67" font-size="2" text-anchor="middle" fill="#111" dominant-baseline="middle">Plan de coupe X = 3000</text>
+<rect x="222" y="255" width="190" height="34" fill="#fff" stroke="#000" stroke-width="0.4"/>
+<rect x="222" y="255" width="38" height="34" fill="#0f2a3d"/>
+<text x="241" y="269" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.6">RIPOSE</text>
+<text x="241" y="275" font-size="1.9" fill="#cfe3ef" text-anchor="middle">EXPERIENCE YOUR BEST SLEEP</text>
+<text x="241" y="283" font-size="2" fill="#cfe3ef" text-anchor="middle">Industrial Engineering</text>
+<text x="263" y="261" font-size="3.6" font-weight="bold">RIPOSE RECOVERY (salle collective — 6 fauteuils)</text>
+<text x="263" y="267" font-size="3.2">Coupe transversale</text>
+<text x="263" y="273" font-size="2.3">Plan n° PLN-03-RECOVERY-08 · Rév. A · 2026-12-15 · Format A3 · cotes en mm</text>
+<text x="263" y="277.5" font-size="2.1">Référentiel : O = coin ext. avant-droit au sol ; +X avant→arrière ; +Y droite→gauche ; +Z haut</text>
+<text x="263" y="282" font-size="2.1">Ext. 6000 × 3000 × 2700 · Int. 5876 × 2876 × 2568 · sol fini +50</text>
+<text x="263" y="286.5" font-size="2.2" font-weight="bold" fill="#c0392b">STATUT : PRÉCONCEPTION — NON LIBÉRÉ POUR FABRICATION</text>
+<text x="10" y="294" font-size="2.2" fill="#c0392b">DOCUMENT CONFIDENTIEL — RIPOSE — DOSSIER DE PRÉCONCEPTION DESTINÉ À BEC — NON LIBÉRÉ POUR FABRICATION</text>
+<text x="10" y="13" font-size="2" fill="#555">Encombrements issus du modèle paramétrique industrial/engine/geom.py. Tolérances : voir PDF 03 §Tolérances. Sections, assemblages et ancrages : à dimensionner par ingénieur qualifié.</text>
+<rect x="10" y="255" width="96" height="34" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<rect x="12" y="258.0" width="4" height="3" fill="#7a8794" stroke="#333" stroke-width="0.1"/><text x="17" y="260.4" font-size="2.1">STR Structure</text>
+<rect x="44" y="258.0" width="4" height="3" fill="#d9d4c7" stroke="#333" stroke-width="0.1"/><text x="49" y="260.4" font-size="2.1">PAR Parois</text>
+<rect x="76" y="258.0" width="4" height="3" fill="#b9a98f" stroke="#333" stroke-width="0.1"/><text x="81" y="260.4" font-size="2.1">PLN Plancher</text>
+<rect x="12" y="263.5" width="4" height="3" fill="#c9ced6" stroke="#333" stroke-width="0.1"/><text x="17" y="265.9" font-size="2.1">TOI Toiture</text>
+<rect x="44" y="263.5" width="4" height="3" fill="#2f6f8f" stroke="#333" stroke-width="0.1"/><text x="49" y="265.9" font-size="2.1">POR Porte</text>
+<rect x="76" y="263.5" width="4" height="3" fill="#9fd3e6" stroke="#333" stroke-width="0.1"/><text x="81" y="265.9" font-size="2.1">VIT Vitrage</text>
+<rect x="12" y="269.0" width="4" height="3" fill="#d9534f" stroke="#333" stroke-width="0.1"/><text x="17" y="271.4" font-size="2.1">THM Thermique</text>
+<rect x="44" y="269.0" width="4" height="3" fill="#5bc0de" stroke="#333" stroke-width="0.1"/><text x="49" y="271.4" font-size="2.1">VEN Ventilation</text>
+<rect x="76" y="269.0" width="4" height="3" fill="#f0ad4e" stroke="#333" stroke-width="0.1"/><text x="81" y="271.4" font-size="2.1">ELE Électricité</text>
+<rect x="12" y="274.5" width="4" height="3" fill="#8e6bbf" stroke="#333" stroke-width="0.1"/><text x="17" y="276.9" font-size="2.1">IOT Électronique/IoT</text>
+<rect x="44" y="274.5" width="4" height="3" fill="#e2231a" stroke="#333" stroke-width="0.1"/><text x="49" y="276.9" font-size="2.1">SEC Sécurité</text>
+<rect x="76" y="274.5" width="4" height="3" fill="#5c9e5c" stroke="#333" stroke-width="0.1"/><text x="81" y="276.9" font-size="2.1">MOB Mobilier</text>
+<text x="12" y="286" font-size="1.9">⬚ bleu : zone de mouvement · ⬚ rouge : zone de maintenance · hachures : coupé</text>
+</svg>
