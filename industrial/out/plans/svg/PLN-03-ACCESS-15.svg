@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><pattern id="h" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width="0.15"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="af" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker></defs>
+<rect x="0" y="0" width="420" height="297" fill="#fff"/>
+<rect x="8" y="8" width="404" height="281" fill="none" stroke="#000" stroke-width="0.5"/>
+<text x="12" y="20" font-size="3" font-weight="bold">Mobilier — Z = sol fini + 600 (zones de mouvement en tireté bleu) — éch. 1:20</text>
+<rect x="245.65" y="104.15" width="3.00" height="3.00" fill="#e2231a" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="195.65" y="107.65" width="100.00" height="45.00" fill="#5c9e5c" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="108.75" y="197.65" width="3.10" height="3.10" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="108.75" y="197.65" width="3.10" height="3.10" fill="url(#h)"/>
+<rect x="295.65" y="197.65" width="3.10" height="3.10" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="295.65" y="197.65" width="3.10" height="3.10" fill="url(#h)"/>
+<rect x="108.75" y="50.75" width="3.10" height="3.10" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="108.75" y="50.75" width="3.10" height="3.10" fill="url(#h)"/>
+<rect x="295.65" y="50.75" width="3.10" height="3.10" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="295.65" y="50.75" width="3.10" height="3.10" fill="url(#h)"/>
+<rect x="295.65" y="53.85" width="3.10" height="143.80" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="295.65" y="53.85" width="3.10" height="143.80" fill="url(#h)"/>
+<rect x="111.85" y="197.65" width="183.80" height="3.10" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="111.85" y="197.65" width="183.80" height="3.10" fill="url(#h)"/>
+<rect x="111.85" y="50.75" width="183.80" height="3.10" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="111.85" y="50.75" width="183.80" height="3.10" fill="url(#h)"/>
+<rect x="108.75" y="187.65" width="3.10" height="10.00" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="108.75" y="187.65" width="3.10" height="10.00" fill="url(#h)"/>
+<rect x="108.75" y="53.85" width="3.10" height="83.80" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="108.75" y="53.85" width="3.10" height="83.80" fill="url(#h)"/>
+<rect x="171.85" y="54.85" width="25.00" height="19.00" fill="#5c9e5c" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<text x="245.65" y="130.15" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">MOB-002</text>
+<text x="184.35" y="64.35" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">MOB-012</text>
+<text x="288.65" y="98.85" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">ELE-001</text>
+<rect x="141.85" y="55.35" width="30.00" height="15.00" fill="none" fill-opacity="1.0" stroke="#2f6f8f" stroke-width="0.25" stroke-dasharray="3,1.5"/>
+<polyline points="108.75,139.40 105.71,139.50 102.68,139.80 99.68,140.29 96.71,140.98 93.80,141.87 90.96,142.94 88.18,144.20 85.50,145.63 82.92,147.24 80.44,149.01 78.09,150.94 75.87,153.02 73.79,155.24 71.86,157.59 70.09,160.07 68.48,162.65 67.05,165.33 65.79,168.11 64.72,170.95 63.83,173.86 63.14,176.83 62.65,179.83 62.35,182.86 62.25,185.90" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
+<line x1="108.75" y1="185.90" x2="62.25" y2="185.90" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
+<line x1="108.75" y1="213.25" x2="298.75" y2="213.25" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="203.75" y="212.45" font-size="2.2" text-anchor="middle">3800</text>
+<line x1="111.85" y1="206.75" x2="295.65" y2="206.75" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="203.75" y="205.95" font-size="2.2" text-anchor="middle">3676</text>
+<line x1="311.25" y1="200.75" x2="311.25" y2="50.75" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="310.45" y="125.75" font-size="2.2" text-anchor="middle" transform="rotate(-90 310.45 125.75)">3000</text>
+<line x1="304.75" y1="197.65" x2="304.75" y2="53.85" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="303.95" y="125.75" font-size="2.2" text-anchor="middle" transform="rotate(-90 303.95 125.75)">2876</text>
+<rect x="222" y="255" width="190" height="34" fill="#fff" stroke="#000" stroke-width="0.4"/>
+<rect x="222" y="255" width="38" height="34" fill="#0f2a3d"/>
+<text x="241" y="269" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.6">RIPOSE</text>
+<text x="241" y="275" font-size="1.9" fill="#cfe3ef" text-anchor="middle">EXPERIENCE YOUR BEST SLEEP</text>
+<text x="241" y="283" font-size="2" fill="#cfe3ef" text-anchor="middle">Industrial Engineering</text>
+<text x="263" y="261" font-size="3.6" font-weight="bold">RIPOSE ACCESS (accessible UFR)</text>
+<text x="263" y="267" font-size="3.2">Plan d&#x27;implantation du mobilier</text>
+<text x="263" y="273" font-size="2.3">Plan n° PLN-03-ACCESS-15 · Rév. A · 2026-12-15 · Format A3 · cotes en mm</text>
+<text x="263" y="277.5" font-size="2.1">Référentiel : O = coin ext. avant-droit au sol ; +X avant→arrière ; +Y droite→gauche ; +Z haut</text>
+<text x="263" y="282" font-size="2.1">Ext. 3800 × 3000 × 2400 · Int. 3676 × 2876 × 2268 · sol fini +50</text>
+<text x="263" y="286.5" font-size="2.2" font-weight="bold" fill="#c0392b">STATUT : PRÉCONCEPTION — NON LIBÉRÉ POUR FABRICATION</text>
+<text x="10" y="294" font-size="2.2" fill="#c0392b">DOCUMENT CONFIDENTIEL — RIPOSE — DOSSIER DE PRÉCONCEPTION DESTINÉ À BEC — NON LIBÉRÉ POUR FABRICATION</text>
+<text x="10" y="13" font-size="2" fill="#555">Encombrements issus du modèle paramétrique industrial/engine/geom.py. Tolérances : voir PDF 03 §Tolérances. Sections, assemblages et ancrages : à dimensionner par ingénieur qualifié.</text>
+<rect x="10" y="255" width="96" height="34" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<rect x="12" y="258.0" width="4" height="3" fill="#7a8794" stroke="#333" stroke-width="0.1"/><text x="17" y="260.4" font-size="2.1">STR Structure</text>
+<rect x="44" y="258.0" width="4" height="3" fill="#d9d4c7" stroke="#333" stroke-width="0.1"/><text x="49" y="260.4" font-size="2.1">PAR Parois</text>
+<rect x="76" y="258.0" width="4" height="3" fill="#b9a98f" stroke="#333" stroke-width="0.1"/><text x="81" y="260.4" font-size="2.1">PLN Plancher</text>
+<rect x="12" y="263.5" width="4" height="3" fill="#c9ced6" stroke="#333" stroke-width="0.1"/><text x="17" y="265.9" font-size="2.1">TOI Toiture</text>
+<rect x="44" y="263.5" width="4" height="3" fill="#2f6f8f" stroke="#333" stroke-width="0.1"/><text x="49" y="265.9" font-size="2.1">POR Porte</text>
+<rect x="76" y="263.5" width="4" height="3" fill="#9fd3e6" stroke="#333" stroke-width="0.1"/><text x="81" y="265.9" font-size="2.1">VIT Vitrage</text>
+<rect x="12" y="269.0" width="4" height="3" fill="#d9534f" stroke="#333" stroke-width="0.1"/><text x="17" y="271.4" font-size="2.1">THM Thermique</text>
+<rect x="44" y="269.0" width="4" height="3" fill="#5bc0de" stroke="#333" stroke-width="0.1"/><text x="49" y="271.4" font-size="2.1">VEN Ventilation</text>
+<rect x="76" y="269.0" width="4" height="3" fill="#f0ad4e" stroke="#333" stroke-width="0.1"/><text x="81" y="271.4" font-size="2.1">ELE Électricité</text>
+<rect x="12" y="274.5" width="4" height="3" fill="#8e6bbf" stroke="#333" stroke-width="0.1"/><text x="17" y="276.9" font-size="2.1">IOT Électronique/IoT</text>
+<rect x="44" y="274.5" width="4" height="3" fill="#e2231a" stroke="#333" stroke-width="0.1"/><text x="49" y="276.9" font-size="2.1">SEC Sécurité</text>
+<rect x="76" y="274.5" width="4" height="3" fill="#5c9e5c" stroke="#333" stroke-width="0.1"/><text x="81" y="276.9" font-size="2.1">MOB Mobilier</text>
+<text x="12" y="286" font-size="1.9">⬚ bleu : zone de mouvement · ⬚ rouge : zone de maintenance · hachures : coupé</text>
+</svg>

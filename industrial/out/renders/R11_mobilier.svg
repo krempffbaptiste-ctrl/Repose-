@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="DejaVu Sans, Arial">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9f3"/><stop offset="1" stop-color="#f7fafc"/></linearGradient><marker id="af" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<polygon points="864.2,697.0 734.8,622.3 734.8,541.9 864.2,616.6" fill="#477b47" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="864.2,697.0 988.6,625.2 988.6,544.7 864.2,616.6" fill="#549154" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="864.2,616.6 988.6,544.7 859.2,470.1 734.8,541.9" fill="#63aa63" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="675.6,880.0 457.6,754.2 457.6,749.3 675.6,875.1" fill="#90836f" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="675.6,880.0 1142.4,610.5 1142.4,605.7 675.6,875.1" fill="#aa9b83" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="675.6,875.1 1142.4,605.7 924.4,479.8 457.6,749.3" fill="#c7b69a" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="675.6,875.1 457.6,749.3 457.6,748.4 675.6,874.3" fill="#90836f" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="675.6,875.1 1142.4,605.7 1142.4,604.8 675.6,874.3" fill="#aa9b83" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="675.6,874.3 1142.4,604.8 924.4,479.0 457.6,748.4" fill="#c7b69a" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="864.2,743.0 685.1,639.6 685.1,337.9 864.2,441.3" fill="#477b47" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="864.2,743.0 1103.0,605.1 1103.0,303.4 864.2,441.3" fill="#549154" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="864.2,441.3 1103.0,303.4 923.9,200.0 685.1,337.9" fill="#63aa63" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="539.7,494.2 532.3,489.9 532.3,409.4 539.7,413.7" fill="#477b47" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="539.7,494.2 626.8,443.9 626.8,363.5 539.7,413.7" fill="#549154" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="539.7,413.7 626.8,363.5 619.4,359.1 532.3,409.4" fill="#63aa63" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="680.6,397.3 665.6,388.7 665.6,360.0 680.6,368.6" fill="#477b47" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="680.6,397.3 705.5,383.0 705.5,354.2 680.6,368.6" fill="#549154" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="680.6,368.6 705.5,354.2 690.5,345.6 665.6,360.0" fill="#63aa63" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<rect x="0" y="0" width="1600" height="86" fill="#0f2a3d"/><text x="40" y="52" font-size="34" font-weight="bold" fill="#fff" letter-spacing="3">RIPOSE</text><text x="230" y="40" font-size="24" fill="#fff">Mobilier — RIPOSE ONE</text><text x="230" y="68" font-size="16" fill="#cfe3ef">Fauteuil, tablette rabattable, patère, rangement sac, SOS à portée de main assise</text>
+<text x="40" y="960" font-size="15" fill="#333">Rendu conceptuel SCHÉMATIQUE généré depuis le modèle paramétrique (proportions = plans PDF 03). Non photoréaliste ; ne remplace pas les plans cotés.</text>
+<text x="40" y="984" font-size="13" fill="#c0392b">DOCUMENT CONFIDENTIEL — RIPOSE — DOSSIER DE PRÉCONCEPTION DESTINÉ À BEC — NON LIBÉRÉ POUR FABRICATION</text></svg>

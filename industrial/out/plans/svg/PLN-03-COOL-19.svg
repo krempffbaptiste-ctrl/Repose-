@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><pattern id="h" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width="0.15"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="af" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker></defs>
+<rect x="0" y="0" width="420" height="297" fill="#fff"/>
+<rect x="8" y="8" width="404" height="281" fill="none" stroke="#000" stroke-width="0.5"/>
+<text x="12" y="20" font-size="3" font-weight="bold">Ventilation — coupe longitudinale (flux d&#x27;air) — éch. 1:20</text>
+<rect x="55.00" y="179.25" width="130.00" height="8.00" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="55.00" y="187.25" width="6.00" height="2.50" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="179.00" y="187.25" width="6.00" height="2.50" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="117.00" y="187.25" width="6.00" height="2.50" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="55.00" y="74.75" width="8.25" height="104.50" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="176.75" y="74.75" width="8.25" height="104.50" fill="#7a8794" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="63.25" y="74.75" width="113.50" height="104.50" fill="#d9d4c7" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="65.75" y="79.25" width="20.00" height="1.00" fill="#5bc0de" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="55.00" y="179.25" width="5.00" height="8.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="55.00" y="179.25" width="5.00" height="8.00" fill="url(#h)"/>
+<rect x="86.25" y="179.25" width="5.00" height="8.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="86.25" y="179.25" width="5.00" height="8.00" fill="url(#h)"/>
+<rect x="117.50" y="179.25" width="5.00" height="8.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="117.50" y="179.25" width="5.00" height="8.00" fill="url(#h)"/>
+<rect x="148.75" y="179.25" width="5.00" height="8.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="148.75" y="179.25" width="5.00" height="8.00" fill="url(#h)"/>
+<rect x="180.00" y="179.25" width="5.00" height="8.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="180.00" y="179.25" width="5.00" height="8.00" fill="url(#h)"/>
+<rect x="63.25" y="178.15" width="113.50" height="8.10" fill="#b9a98f" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="63.25" y="178.15" width="113.50" height="8.10" fill="url(#h)"/>
+<rect x="63.25" y="178.00" width="113.50" height="0.15" fill="#b9a98f" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="63.25" y="178.00" width="113.50" height="0.15" fill="url(#h)"/>
+<rect x="176.75" y="74.75" width="8.25" height="104.50" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="176.75" y="74.75" width="8.25" height="104.50" fill="url(#h)"/>
+<rect x="55.00" y="74.75" width="8.25" height="3.25" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="55.00" y="74.75" width="8.25" height="3.25" fill="url(#h)"/>
+<rect x="55.00" y="64.75" width="130.00" height="10.00" fill="#c9ced6" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="55.00" y="64.75" width="130.00" height="10.00" fill="url(#h)"/>
+<rect x="63.25" y="74.75" width="113.50" height="1.00" fill="#c9ced6" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="63.25" y="74.75" width="113.50" height="1.00" fill="url(#h)"/>
+<rect x="154.25" y="75.75" width="22.50" height="102.25" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="154.25" y="75.75" width="22.50" height="102.25" fill="url(#h)"/>
+<rect x="47.50" y="61.75" width="145.00" height="3.00" fill="#c9ced6" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="47.50" y="61.75" width="145.00" height="3.00" fill="url(#h)"/>
+<rect x="25.00" y="179.00" width="30.00" height="10.75" fill="#b9a98f" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="25.00" y="179.00" width="30.00" height="10.75" fill="url(#h)"/>
+<rect x="155.25" y="162.50" width="20.50" height="15.00" fill="#5bc0de" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="143.25" y="75.75" width="10.00" height="0.50" fill="#5bc0de" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="154.75" y="78.00" width="21.50" height="45.00" fill="#d9534f" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<line x1="55.00" y1="202.25" x2="185.00" y2="202.25" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="120.00" y="201.45" font-size="2.2" text-anchor="middle">2600</text>
+<line x1="63.25" y1="175.00" x2="176.75" y2="175.00" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="120.00" y="174.20" font-size="2.2" text-anchor="middle">2270 int.</text>
+<line x1="195.00" y1="189.75" x2="195.00" y2="187.25" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="194.20" y="188.50" font-size="2.2" text-anchor="middle" transform="rotate(-90 194.20 188.50)">50</text>
+<line x1="195.00" y1="187.25" x2="195.00" y2="179.25" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="194.20" y="183.25" font-size="2.2" text-anchor="middle" transform="rotate(-90 194.20 183.25)">160</text>
+<line x1="195.00" y1="179.25" x2="195.00" y2="178.00" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="194.20" y="178.62" font-size="2.2" text-anchor="middle" transform="rotate(-90 194.20 178.62)">25</text>
+<line x1="195.00" y1="178.00" x2="195.00" y2="75.75" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="194.20" y="126.88" font-size="2.2" text-anchor="middle" transform="rotate(-90 194.20 126.88)">2045</text>
+<line x1="195.00" y1="75.75" x2="195.00" y2="64.75" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="194.20" y="70.25" font-size="2.2" text-anchor="middle" transform="rotate(-90 194.20 70.25)">220</text>
+<line x1="177.50" y1="189.75" x2="177.50" y2="64.75" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="176.70" y="127.25" font-size="2.2" text-anchor="middle" transform="rotate(-90 176.70 127.25)">2500</text>
+<text x="196.50" y="189.75" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+0 0 sol</text>
+<text x="196.50" y="187.25" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+50 pieds</text>
+<text x="196.50" y="179.25" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+210 châssis</text>
+<text x="196.50" y="178.00" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+235 sol fini</text>
+<text x="196.50" y="75.75" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2280 plafond</text>
+<text x="196.50" y="64.75" font-size="1.7" text-anchor="start" fill="#111" dominant-baseline="middle">+2500 H</text>
+<line x1="75.75" y1="80.25" x2="83.25" y2="111.88" stroke="#1f77b4" stroke-width="0.4" stroke-dasharray="3,1.5" marker-end="url(#af)"/>
+<line x1="83.25" y1="111.88" x2="112.00" y2="143.00" stroke="#1f77b4" stroke-width="0.4" stroke-dasharray="3,1.5" marker-end="url(#af)"/>
+<line x1="112.00" y1="143.00" x2="140.75" y2="126.88" stroke="#1f77b4" stroke-width="0.4" stroke-dasharray="3,1.5" marker-end="url(#af)"/>
+<line x1="140.75" y1="126.88" x2="148.25" y2="76.25" stroke="#1f77b4" stroke-width="0.4" stroke-dasharray="3,1.5" marker-end="url(#af)"/>
+<text x="75.75" y="74.25" font-size="1.8" text-anchor="start" fill="#1f77b4" dominant-baseline="middle">Air neuf filtré (insufflation basse vitesse)</text>
+<text x="148.25" y="70.25" font-size="1.8" text-anchor="end" fill="#1f77b4" dominant-baseline="middle">Extraction → rejet</text>
+<text x="120.00" y="57.25" font-size="2" text-anchor="middle" fill="#111" dominant-baseline="middle">Plan de coupe Y = 1335</text>
+<text x="212" y="20" font-size="3" font-weight="bold">Ventilation — plan au plafond — éch. 1:20</text>
+<rect x="339.00" y="99.00" width="20.50" height="20.00" fill="#5bc0de" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="249.50" y="89.00" width="20.00" height="7.00" fill="#5bc0de" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="338.50" y="89.50" width="21.50" height="30.00" fill="#d9534f" fill-opacity="0.35" stroke="#9aa" stroke-width="0.1"/>
+<rect x="238.75" y="162.50" width="8.25" height="8.25" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="238.75" y="162.50" width="8.25" height="8.25" fill="url(#h)"/>
+<rect x="360.50" y="162.50" width="8.25" height="8.25" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="360.50" y="162.50" width="8.25" height="8.25" fill="url(#h)"/>
+<rect x="238.75" y="80.75" width="8.25" height="8.25" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="238.75" y="80.75" width="8.25" height="8.25" fill="url(#h)"/>
+<rect x="360.50" y="80.75" width="8.25" height="8.25" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="360.50" y="80.75" width="8.25" height="8.25" fill="url(#h)"/>
+<rect x="360.50" y="89.00" width="8.25" height="73.50" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="360.50" y="89.00" width="8.25" height="73.50" fill="url(#h)"/>
+<rect x="247.00" y="162.50" width="113.50" height="8.25" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="247.00" y="162.50" width="113.50" height="8.25" fill="url(#h)"/>
+<rect x="247.00" y="80.75" width="113.50" height="8.25" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="247.00" y="80.75" width="113.50" height="8.25" fill="url(#h)"/>
+<rect x="238.75" y="133.00" width="8.25" height="29.50" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="238.75" y="133.00" width="8.25" height="29.50" fill="url(#h)"/>
+<rect x="238.75" y="89.00" width="8.25" height="44.00" fill="#d9d4c7" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="238.75" y="89.00" width="8.25" height="44.00" fill="url(#h)"/>
+<rect x="338.00" y="89.00" width="22.50" height="31.00" fill="#7a8794" fill-opacity="0.95" stroke="#000" stroke-width="0.35"/>
+<rect x="338.00" y="89.00" width="22.50" height="31.00" fill="url(#h)"/>
+<text x="349.25" y="109.00" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">VEN-001</text>
+<text x="332.00" y="104.00" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">VEN-004</text>
+<text x="349.25" y="104.50" font-size="1.6" text-anchor="middle" fill="#111" dominant-baseline="middle">THM-001</text>
+<line x1="238.75" y1="183.25" x2="368.75" y2="183.25" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="303.75" y="182.45" font-size="2.2" text-anchor="middle">2600</text>
+<line x1="247.00" y1="176.75" x2="360.50" y2="176.75" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="303.75" y="175.95" font-size="2.2" text-anchor="middle">2270</text>
+<line x1="381.25" y1="170.75" x2="381.25" y2="80.75" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="380.45" y="125.75" font-size="2.2" text-anchor="middle" transform="rotate(-90 380.45 125.75)">1800</text>
+<line x1="374.75" y1="162.50" x2="374.75" y2="89.00" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="373.95" y="125.75" font-size="2.2" text-anchor="middle" transform="rotate(-90 373.95 125.75)">1470</text>
+<rect x="222" y="255" width="190" height="34" fill="#fff" stroke="#000" stroke-width="0.4"/>
+<rect x="222" y="255" width="38" height="34" fill="#0f2a3d"/>
+<text x="241" y="269" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.6">RIPOSE</text>
+<text x="241" y="275" font-size="1.9" fill="#cfe3ef" text-anchor="middle">EXPERIENCE YOUR BEST SLEEP</text>
+<text x="241" y="283" font-size="2" fill="#cfe3ef" text-anchor="middle">Industrial Engineering</text>
+<text x="263" y="261" font-size="3.6" font-weight="bold">RIPOSE COOL (chaleur extrême +45/+50 °C)</text>
+<text x="263" y="267" font-size="3.2">Plan de ventilation</text>
+<text x="263" y="273" font-size="2.3">Plan n° PLN-03-COOL-19 · Rév. A · 2026-12-15 · Format A3 · cotes en mm</text>
+<text x="263" y="277.5" font-size="2.1">Référentiel : O = coin ext. avant-droit au sol ; +X avant→arrière ; +Y droite→gauche ; +Z haut</text>
+<text x="263" y="282" font-size="2.1">Ext. 2600 × 1800 × 2500 · Int. 2270 × 1470 × 2045 · sol fini +235</text>
+<text x="263" y="286.5" font-size="2.2" font-weight="bold" fill="#c0392b">STATUT : PRÉCONCEPTION — NON LIBÉRÉ POUR FABRICATION</text>
+<text x="10" y="294" font-size="2.2" fill="#c0392b">DOCUMENT CONFIDENTIEL — RIPOSE — DOSSIER DE PRÉCONCEPTION DESTINÉ À BEC — NON LIBÉRÉ POUR FABRICATION</text>
+<text x="10" y="13" font-size="2" fill="#555">Encombrements issus du modèle paramétrique industrial/engine/geom.py. Tolérances : voir PDF 03 §Tolérances. Sections, assemblages et ancrages : à dimensionner par ingénieur qualifié.</text>
+<rect x="10" y="255" width="96" height="34" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<rect x="12" y="258.0" width="4" height="3" fill="#7a8794" stroke="#333" stroke-width="0.1"/><text x="17" y="260.4" font-size="2.1">STR Structure</text>
+<rect x="44" y="258.0" width="4" height="3" fill="#d9d4c7" stroke="#333" stroke-width="0.1"/><text x="49" y="260.4" font-size="2.1">PAR Parois</text>
+<rect x="76" y="258.0" width="4" height="3" fill="#b9a98f" stroke="#333" stroke-width="0.1"/><text x="81" y="260.4" font-size="2.1">PLN Plancher</text>
+<rect x="12" y="263.5" width="4" height="3" fill="#c9ced6" stroke="#333" stroke-width="0.1"/><text x="17" y="265.9" font-size="2.1">TOI Toiture</text>
+<rect x="44" y="263.5" width="4" height="3" fill="#2f6f8f" stroke="#333" stroke-width="0.1"/><text x="49" y="265.9" font-size="2.1">POR Porte</text>
+<rect x="76" y="263.5" width="4" height="3" fill="#9fd3e6" stroke="#333" stroke-width="0.1"/><text x="81" y="265.9" font-size="2.1">VIT Vitrage</text>
+<rect x="12" y="269.0" width="4" height="3" fill="#d9534f" stroke="#333" stroke-width="0.1"/><text x="17" y="271.4" font-size="2.1">THM Thermique</text>
+<rect x="44" y="269.0" width="4" height="3" fill="#5bc0de" stroke="#333" stroke-width="0.1"/><text x="49" y="271.4" font-size="2.1">VEN Ventilation</text>
+<rect x="76" y="269.0" width="4" height="3" fill="#f0ad4e" stroke="#333" stroke-width="0.1"/><text x="81" y="271.4" font-size="2.1">ELE Électricité</text>
+<rect x="12" y="274.5" width="4" height="3" fill="#8e6bbf" stroke="#333" stroke-width="0.1"/><text x="17" y="276.9" font-size="2.1">IOT Électronique/IoT</text>
+<rect x="44" y="274.5" width="4" height="3" fill="#e2231a" stroke="#333" stroke-width="0.1"/><text x="49" y="276.9" font-size="2.1">SEC Sécurité</text>
+<rect x="76" y="274.5" width="4" height="3" fill="#5c9e5c" stroke="#333" stroke-width="0.1"/><text x="81" y="276.9" font-size="2.1">MOB Mobilier</text>
+<text x="12" y="286" font-size="1.9">⬚ bleu : zone de mouvement · ⬚ rouge : zone de maintenance · hachures : coupé</text>
+</svg>

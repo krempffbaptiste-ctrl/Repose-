@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="DejaVu Sans, Arial">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9f3"/><stop offset="1" stop-color="#f7fafc"/></linearGradient><marker id="af" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+<rect width="1600" height="1000" fill="url(#sky)"/>
+<polygon points="874.8,880.0 673.8,764.0 673.8,234.2 874.8,350.2" fill="#24566f" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="874.8,880.0 889.0,871.8 889.0,342.0 874.8,350.2" fill="#2b6683" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="874.8,350.2 889.0,342.0 688.0,226.0 673.8,234.2" fill="#32779a" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="868.4,875.0 680.2,766.4 680.2,241.9 868.4,350.5" fill="#24566f" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="868.4,875.0 878.7,869.0 878.7,344.5 868.4,350.5" fill="#2b6683" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="868.4,350.5 878.7,344.5 690.6,235.9 680.2,241.9" fill="#32779a" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="875.2,598.9 840.8,579.1 840.8,563.2 875.2,583.0" fill="#24566f" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="875.2,598.9 889.0,591.0 889.0,575.1 875.2,583.0" fill="#2b6683" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="875.2,583.0 889.0,575.1 854.6,555.2 840.8,563.2" fill="#32779a" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="803.0,547.1 745.6,514.0 745.6,355.1 803.0,388.2" fill="#7ca4b3" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="803.0,547.1 813.3,541.2 813.3,382.2 803.0,388.2" fill="#92c2d3" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="803.0,388.2 813.3,382.2 756.0,349.1 745.6,355.1" fill="#abe3f8" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="890.2,604.9 883.3,600.9 883.3,585.0 890.2,589.0" fill="#b01b14" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="890.2,604.9 903.9,596.9 903.9,581.1 890.2,589.0" fill="#cf2017" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="890.2,589.0 903.9,581.1 897.0,577.1 883.3,585.0" fill="#f4251c" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="671.5,246.1 660.1,239.5 660.1,226.2 671.5,232.8" fill="#b01b14" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="671.5,246.1 673.8,244.8 673.8,231.5 671.5,232.8" fill="#cf2017" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="671.5,232.8 673.8,231.5 662.4,224.9 660.1,226.2" fill="#f4251c" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="917.0,593.9 911.3,590.6 911.3,548.2 917.0,551.5" fill="#6e5394" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="917.0,593.9 939.9,580.7 939.9,538.3 917.0,551.5" fill="#8262af" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="917.0,551.5 939.9,538.3 934.2,535.0 911.3,548.2" fill="#9973ce" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="880.5,644.9 874.8,641.6 874.8,575.4 880.5,578.7" fill="#24566f" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="880.5,644.9 894.7,636.7 894.7,570.5 880.5,578.7" fill="#2b6683" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="880.5,578.7 894.7,570.5 889.0,567.1 874.8,575.4" fill="#32779a" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="811.5,291.9 765.6,265.4 765.6,249.5 811.5,276.0" fill="#b01b14" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="811.5,291.9 820.6,286.6 820.6,270.7 811.5,276.0" fill="#cf2017" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="811.5,276.0 820.6,270.7 774.8,244.2 765.6,249.5" fill="#f4251c" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="874.8,350.2 673.8,234.2 673.8,208.2 874.8,324.2" fill="#a9a59b" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="874.8,350.2 889.0,342.0 889.0,316.0 874.8,324.2" fill="#c7c3b7" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="874.8,324.2 889.0,316.0 688.0,200.0 673.8,208.2" fill="#eae4d6" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="889.0,363.2 820.2,323.4 820.2,307.5 889.0,347.3" fill="#24566f" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="889.0,363.2 898.2,357.9 898.2,342.0 889.0,347.3" fill="#2b6683" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<polygon points="889.0,347.3 898.2,342.0 829.4,302.2 820.2,307.5" fill="#32779a" fill-opacity="1.0" stroke="#333" stroke-width="0.6"/>
+<rect x="0" y="0" width="1600" height="86" fill="#0f2a3d"/><text x="40" y="52" font-size="34" font-weight="bold" fill="#fff" letter-spacing="3">RIPOSE</text><text x="230" y="40" font-size="24" fill="#fff">Système de porte — RIPOSE ONE</text><text x="230" y="68" font-size="16" fill="#cfe3ef">Ouverture vers l&#x27;extérieur · béquille mécanique de sortie libre · lecteur QR/NFC · oculus feuilleté</text>
+<text x="40" y="960" font-size="15" fill="#333">Rendu conceptuel SCHÉMATIQUE généré depuis le modèle paramétrique (proportions = plans PDF 03). Non photoréaliste ; ne remplace pas les plans cotés.</text>
+<text x="40" y="984" font-size="13" fill="#c0392b">DOCUMENT CONFIDENTIEL — RIPOSE — DOSSIER DE PRÉCONCEPTION DESTINÉ À BEC — NON LIBÉRÉ POUR FABRICATION</text></svg>

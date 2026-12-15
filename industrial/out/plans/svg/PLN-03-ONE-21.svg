@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297" font-family="DejaVu Sans, Arial, sans-serif">
+<defs><pattern id="h" width="2" height="2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="2" stroke="#000" stroke-width="0.15"/></pattern><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker><marker id="af" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f77b4"/></marker></defs>
+<rect x="0" y="0" width="420" height="297" fill="#fff"/>
+<rect x="8" y="8" width="404" height="281" fill="none" stroke="#000" stroke-width="0.5"/>
+<text x="12" y="20" font-size="3" font-weight="bold">Implantation de 5 cabines ONE (hall intérieur) — gabarit — éch. 1:50</text>
+<rect x="197.00" y="163.00" width="40.00" height="20.00" fill="#d9d4c7" fill-opacity="1.0" stroke="#333" stroke-width="0.3"/>
+<rect x="198.24" y="164.24" width="37.52" height="17.52" fill="#fff" fill-opacity="1.0" stroke="#999" stroke-width="0.15"/>
+<rect x="214.20" y="165.80" width="19.96" height="14.40" fill="#5c9e5c" fill-opacity="0.6" stroke="#333" stroke-width="0.15"/>
+<polyline points="197.00,165.36 195.93,165.40 194.86,165.50 193.80,165.68 192.76,165.92 191.73,166.23 190.72,166.61 189.75,167.05 188.80,167.56 187.89,168.12 187.02,168.75 186.19,169.43 185.40,170.16 184.67,170.95 183.99,171.78 183.36,172.65 182.80,173.56 182.29,174.51 181.85,175.48 181.47,176.49 181.16,177.52 180.92,178.56 180.74,179.62 180.64,180.69 180.60,181.76" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
+<text x="217.00" y="173.00" font-size="2.2" text-anchor="middle" fill="#111" dominant-baseline="middle">ONE n°1</text>
+<rect x="197.00" y="141.00" width="40.00" height="20.00" fill="#d9d4c7" fill-opacity="1.0" stroke="#333" stroke-width="0.3"/>
+<rect x="198.24" y="142.24" width="37.52" height="17.52" fill="#fff" fill-opacity="1.0" stroke="#999" stroke-width="0.15"/>
+<rect x="214.20" y="143.80" width="19.96" height="14.40" fill="#5c9e5c" fill-opacity="0.6" stroke="#333" stroke-width="0.15"/>
+<polyline points="197.00,143.36 195.93,143.40 194.86,143.50 193.80,143.68 192.76,143.92 191.73,144.23 190.72,144.61 189.75,145.05 188.80,145.56 187.89,146.12 187.02,146.75 186.19,147.43 185.40,148.16 184.67,148.95 183.99,149.78 183.36,150.65 182.80,151.56 182.29,152.51 181.85,153.48 181.47,154.49 181.16,155.52 180.92,156.56 180.74,157.62 180.64,158.69 180.60,159.76" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
+<text x="217.00" y="151.00" font-size="2.2" text-anchor="middle" fill="#111" dominant-baseline="middle">ONE n°2</text>
+<rect x="197.00" y="119.00" width="40.00" height="20.00" fill="#d9d4c7" fill-opacity="1.0" stroke="#333" stroke-width="0.3"/>
+<rect x="198.24" y="120.24" width="37.52" height="17.52" fill="#fff" fill-opacity="1.0" stroke="#999" stroke-width="0.15"/>
+<rect x="214.20" y="121.80" width="19.96" height="14.40" fill="#5c9e5c" fill-opacity="0.6" stroke="#333" stroke-width="0.15"/>
+<polyline points="197.00,121.36 195.93,121.40 194.86,121.50 193.80,121.68 192.76,121.92 191.73,122.23 190.72,122.61 189.75,123.05 188.80,123.56 187.89,124.12 187.02,124.75 186.19,125.43 185.40,126.16 184.67,126.95 183.99,127.78 183.36,128.65 182.80,129.56 182.29,130.51 181.85,131.48 181.47,132.49 181.16,133.52 180.92,134.56 180.74,135.62 180.64,136.69 180.60,137.76" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
+<text x="217.00" y="129.00" font-size="2.2" text-anchor="middle" fill="#111" dominant-baseline="middle">ONE n°3</text>
+<rect x="197.00" y="97.00" width="40.00" height="20.00" fill="#d9d4c7" fill-opacity="1.0" stroke="#333" stroke-width="0.3"/>
+<rect x="198.24" y="98.24" width="37.52" height="17.52" fill="#fff" fill-opacity="1.0" stroke="#999" stroke-width="0.15"/>
+<rect x="214.20" y="99.80" width="19.96" height="14.40" fill="#5c9e5c" fill-opacity="0.6" stroke="#333" stroke-width="0.15"/>
+<polyline points="197.00,99.36 195.93,99.40 194.86,99.50 193.80,99.68 192.76,99.92 191.73,100.23 190.72,100.61 189.75,101.05 188.80,101.56 187.89,102.12 187.02,102.75 186.19,103.43 185.40,104.16 184.67,104.95 183.99,105.78 183.36,106.65 182.80,107.56 182.29,108.51 181.85,109.48 181.47,110.49 181.16,111.52 180.92,112.56 180.74,113.62 180.64,114.69 180.60,115.76" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
+<text x="217.00" y="107.00" font-size="2.2" text-anchor="middle" fill="#111" dominant-baseline="middle">ONE n°4</text>
+<rect x="197.00" y="75.00" width="40.00" height="20.00" fill="#d9d4c7" fill-opacity="1.0" stroke="#333" stroke-width="0.3"/>
+<rect x="198.24" y="76.24" width="37.52" height="17.52" fill="#fff" fill-opacity="1.0" stroke="#999" stroke-width="0.15"/>
+<rect x="214.20" y="77.80" width="19.96" height="14.40" fill="#5c9e5c" fill-opacity="0.6" stroke="#333" stroke-width="0.15"/>
+<polyline points="197.00,77.36 195.93,77.40 194.86,77.50 193.80,77.68 192.76,77.92 191.73,78.23 190.72,78.61 189.75,79.05 188.80,79.56 187.89,80.12 187.02,80.75 186.19,81.43 185.40,82.16 184.67,82.95 183.99,83.78 183.36,84.65 182.80,85.56 182.29,86.51 181.85,87.48 181.47,88.49 181.16,89.52 180.92,90.56 180.74,91.62 180.64,92.69 180.60,93.76" fill="none" stroke="#2f6f8f" stroke-width="0.18" stroke-dasharray="2,1"/>
+<text x="217.00" y="85.00" font-size="2.2" text-anchor="middle" fill="#111" dominant-baseline="middle">ONE n°5</text>
+<rect x="161.00" y="69.00" width="36.00" height="120.00" fill="none" fill-opacity="1.0" stroke="#2f6f8f" stroke-width="0.3" stroke-dasharray="3,2"/>
+<text x="179.00" y="129.00" font-size="1.8" text-anchor="middle" fill="#111" dominant-baseline="middle">Circulation ≥ 1800 (débattement portes 820 + passage ≥ 900)</text>
+<rect x="237.00" y="69.00" width="16.00" height="120.00" fill="none" fill-opacity="1.0" stroke="#c0392b" stroke-width="0.3" stroke-dasharray="1.5,1"/>
+<text x="245.00" y="129.00" font-size="1.8" text-anchor="middle" fill="#111" dominant-baseline="middle">Zone maintenance arrière 800</text>
+<line x1="259.00" y1="183.00" x2="259.00" y2="75.00" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="258.20" y="129.00" font-size="2.2" text-anchor="middle" transform="rotate(-90 258.20 129.00)">5400</text>
+<line x1="161.00" y1="195.00" x2="253.00" y2="195.00" stroke="#111" stroke-width="0.15" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="207.00" y="194.20" font-size="2.2" text-anchor="middle">4600 emprise totale</text>
+<rect x="222" y="255" width="190" height="34" fill="#fff" stroke="#000" stroke-width="0.4"/>
+<rect x="222" y="255" width="38" height="34" fill="#0f2a3d"/>
+<text x="241" y="269" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle" letter-spacing="0.6">RIPOSE</text>
+<text x="241" y="275" font-size="1.9" fill="#cfe3ef" text-anchor="middle">EXPERIENCE YOUR BEST SLEEP</text>
+<text x="241" y="283" font-size="2" fill="#cfe3ef" text-anchor="middle">Industrial Engineering</text>
+<text x="263" y="261" font-size="3.6" font-weight="bold">RIPOSE ONE (référence — fauteuil inclinable)</text>
+<text x="263" y="267" font-size="3.2">Implantation de cinq cabines</text>
+<text x="263" y="273" font-size="2.3">Plan n° PLN-03-ONE-21 · Rév. A · 2026-12-15 · Format A3 · cotes en mm</text>
+<text x="263" y="277.5" font-size="2.1">Référentiel : O = coin ext. avant-droit au sol ; +X avant→arrière ; +Y droite→gauche ; +Z haut</text>
+<text x="263" y="282" font-size="2.1">Ext. 2000 × 1000 × 2300 · Int. 1876 × 876 × 2078 · sol fini +140</text>
+<text x="263" y="286.5" font-size="2.2" font-weight="bold" fill="#c0392b">STATUT : PRÉCONCEPTION — NON LIBÉRÉ POUR FABRICATION</text>
+<text x="10" y="294" font-size="2.2" fill="#c0392b">DOCUMENT CONFIDENTIEL — RIPOSE — DOSSIER DE PRÉCONCEPTION DESTINÉ À BEC — NON LIBÉRÉ POUR FABRICATION</text>
+<text x="10" y="13" font-size="2" fill="#555">Encombrements issus du modèle paramétrique industrial/engine/geom.py. Tolérances : voir PDF 03 §Tolérances. Sections, assemblages et ancrages : à dimensionner par ingénieur qualifié.</text>
+<rect x="10" y="255" width="96" height="34" fill="#fff" stroke="#000" stroke-width="0.3"/>
+<rect x="12" y="258.0" width="4" height="3" fill="#7a8794" stroke="#333" stroke-width="0.1"/><text x="17" y="260.4" font-size="2.1">STR Structure</text>
+<rect x="44" y="258.0" width="4" height="3" fill="#d9d4c7" stroke="#333" stroke-width="0.1"/><text x="49" y="260.4" font-size="2.1">PAR Parois</text>
+<rect x="76" y="258.0" width="4" height="3" fill="#b9a98f" stroke="#333" stroke-width="0.1"/><text x="81" y="260.4" font-size="2.1">PLN Plancher</text>
+<rect x="12" y="263.5" width="4" height="3" fill="#c9ced6" stroke="#333" stroke-width="0.1"/><text x="17" y="265.9" font-size="2.1">TOI Toiture</text>
+<rect x="44" y="263.5" width="4" height="3" fill="#2f6f8f" stroke="#333" stroke-width="0.1"/><text x="49" y="265.9" font-size="2.1">POR Porte</text>
+<rect x="76" y="263.5" width="4" height="3" fill="#9fd3e6" stroke="#333" stroke-width="0.1"/><text x="81" y="265.9" font-size="2.1">VIT Vitrage</text>
+<rect x="12" y="269.0" width="4" height="3" fill="#d9534f" stroke="#333" stroke-width="0.1"/><text x="17" y="271.4" font-size="2.1">THM Thermique</text>
+<rect x="44" y="269.0" width="4" height="3" fill="#5bc0de" stroke="#333" stroke-width="0.1"/><text x="49" y="271.4" font-size="2.1">VEN Ventilation</text>
+<rect x="76" y="269.0" width="4" height="3" fill="#f0ad4e" stroke="#333" stroke-width="0.1"/><text x="81" y="271.4" font-size="2.1">ELE Électricité</text>
+<rect x="12" y="274.5" width="4" height="3" fill="#8e6bbf" stroke="#333" stroke-width="0.1"/><text x="17" y="276.9" font-size="2.1">IOT Électronique/IoT</text>
+<rect x="44" y="274.5" width="4" height="3" fill="#e2231a" stroke="#333" stroke-width="0.1"/><text x="49" y="276.9" font-size="2.1">SEC Sécurité</text>
+<rect x="76" y="274.5" width="4" height="3" fill="#5c9e5c" stroke="#333" stroke-width="0.1"/><text x="81" y="276.9" font-size="2.1">MOB Mobilier</text>
+<text x="12" y="286" font-size="1.9">⬚ bleu : zone de mouvement · ⬚ rouge : zone de maintenance · hachures : coupé</text>
+<text x="110" y="247.8" font-size="2.1">Joint de dilatation / acoustique 100 mm entre cabines.</text>
+<text x="110" y="252.0" font-size="2.1">Emprise : 5 × 1000 + 4 × 100 = 5400 mm × 4600 mm (avec circulation et maintenance).</text>
+</svg>
