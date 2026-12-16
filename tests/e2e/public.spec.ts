@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { acceptNecessaryCookies, trackErrors } from "./helpers";
 
-const PAGES = ["/", "/explore", "/sleep", "/work", "/wellness", "/sport", "/access-spaces", "/bag", "/food", "/health", "/pass", "/ai", "/business", "/franchise", "/investors", "/partners", "/support", "/faq", "/status", "/legal/privacy", "/legal/terms", "/legal/cookies", "/legal/mentions", "/book", "/auth/login", "/auth/register"];
+const PAGES = ["/", "/explore", "/sleep", "/work", "/wellness", "/sport", "/access-spaces", "/bag", "/food", "/health", "/essentiel", "/pass", "/ai", "/business", "/franchise", "/investors", "/partners", "/support", "/faq", "/status", "/legal/privacy", "/legal/terms", "/legal/cookies", "/legal/mentions", "/book", "/auth/login", "/auth/register"];
 
 test.describe("public pages", () => {
   for (const path of PAGES) {
@@ -24,6 +24,15 @@ test.describe("public pages", () => {
   test("demo locations are labelled as fictitious", async ({ page }) => {
     await acceptNecessaryCookies(page);
     await page.goto("/explore");
+    await expect(page.locator("main").getByText(/démo fictive|fictional demo/i).locator("visible=true").first()).toBeVisible();
+  });
+
+  test("Essentiel sites can be filtered and are labelled as fictitious", async ({ page }) => {
+    await acceptNecessaryCookies(page);
+    await page.goto("/explore?tier=essentiel");
+    const cards = page.locator("main a[href^='/locations/demo-essentiel-']");
+    await expect(cards.first()).toBeVisible();
+    await expect(page.locator("main a[href^='/locations/']:not([href^='/locations/demo-essentiel-'])")).toHaveCount(0);
     await expect(page.locator("main").getByText(/démo fictive|fictional demo/i).locator("visible=true").first()).toBeVisible();
   });
 

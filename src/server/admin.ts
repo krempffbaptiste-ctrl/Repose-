@@ -195,7 +195,7 @@ export async function adminRefund(actorId: string, paymentId: string, amountCent
 
 /* ---------------------------------------------------------------- catalog (RLS-enforced writes) */
 export type LocationInput = {
-  slug: string; name: string; kind: string; status: "open" | "preparing" | "partner" | "demo"; isDemo: boolean; organizationId: string;
+  slug: string; name: string; kind: string; tier: "signature" | "essentiel"; status: "open" | "preparing" | "partner" | "demo"; isDemo: boolean; organizationId: string;
   countryCode: string; city: string; address: string; postalCode: string | null; lat: number; lng: number; timezone: string; currency: string; vatRate: number;
   descriptionFr: string; descriptionEn: string; supportPhone: string | null; confirmOpen: boolean;
 };
@@ -211,10 +211,10 @@ export async function createLocation(actorId: string, i: LocationInput) {
   checkStatus(i);
   try {
     const [row] = await withUser(actorId, (tx) => tx<{ id: string }[]>`
-      insert into locations (organization_id, slug, name, kind, status, is_demo, country_code, city, address, postal_code, lat, lng, timezone, currency, vat_rate, opening_hours, description, support_phone)
-      values (${i.organizationId}, ${i.slug}, ${i.name}, ${i.kind}, ${i.status}, ${i.isDemo}, ${i.countryCode}, ${i.city}, ${i.address}, ${i.postalCode}, ${i.lat}, ${i.lng}, ${i.timezone}, ${i.currency}, ${i.vatRate},
+      insert into locations (organization_id, slug, name, kind, tier, status, is_demo, country_code, city, address, postal_code, lat, lng, timezone, currency, vat_rate, opening_hours, description, support_phone)
+      values (${i.organizationId}, ${i.slug}, ${i.name}, ${i.kind}, ${i.tier}, ${i.status}, ${i.isDemo}, ${i.countryCode}, ${i.city}, ${i.address}, ${i.postalCode}, ${i.lat}, ${i.lng}, ${i.timezone}, ${i.currency}, ${i.vatRate},
         ${tx.json(DEFAULT_HOURS)}, ${tx.json({ fr: i.descriptionFr, en: i.descriptionEn })}, ${i.supportPhone}) returning id`);
-    await audit({ actorId, action: "location.create", entity: "location", entityId: row!.id, locationId: row!.id, metadata: { status: i.status, isDemo: i.isDemo } });
+    await audit({ actorId, action: "location.create", entity: "location", entityId: row!.id, locationId: row!.id, metadata: { status: i.status, isDemo: i.isDemo, tier: i.tier } });
     return row!.id;
   } catch (e) { throw mapPg(e); }
 }

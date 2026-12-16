@@ -37,9 +37,14 @@ export async function Header() {
                   <span className="block text-xs text-muted">{t(`common.universeTagline.${u.key}`)}</span>
                 </Link>
               ))}
+              <Link href="/essentiel" className="col-span-2 rounded-xl border-t border-border p-3 hover:bg-surface-2">
+                <span className="block text-sm font-semibold">RIPOSE {t("common.nav.essentiel")}</span>
+                <span className="block text-xs text-muted">{t("home.essentiel.title")}</span>
+              </Link>
             </div>
           </details>
           <Link href="/explore" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.explore")}</Link>
+          <Link href="/essentiel" className="hidden rounded-full px-3 py-2 hover:bg-surface-2 xl:block">{t("common.nav.essentiel")}</Link>
           <Link href="/pass" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.pass")}</Link>
           <Link href="/ai" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.ai")}</Link>
           <Link href="/business" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.business")}</Link>

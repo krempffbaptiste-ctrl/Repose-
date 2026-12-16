@@ -10,13 +10,14 @@ export function statusTone(status: string) {
 }
 
 export function LocationCard({ l, t, locale }: { l: LocationSummary; t: TFn; locale: string }) {
-  const amb = l.universes.includes("sleep") ? "ambience-sleep" : l.universes.includes("work") ? "ambience-work" : "ambience-wellness";
+  const amb = l.tier === "essentiel" ? "ambience-essentiel" : l.universes.includes("sleep") ? "ambience-sleep" : l.universes.includes("work") ? "ambience-work" : "ambience-wellness";
   return (
     <Link href={`/locations/${l.slug}`} className="group flex flex-col overflow-hidden rounded-[1.25rem] border border-border bg-surface transition hover:-translate-y-0.5 hover:shadow-lg">
       <div className={`relative h-32 ${amb}`}>
         <div className="absolute left-3 top-3 flex gap-1.5">
           <Badge tone={statusTone(l.status) as never}>{t(`common.locationStatus.${l.status}`)}</Badge>
           {l.is_demo && l.status !== "demo" && <Badge tone="sand">{t("common.locationStatus.demo")}</Badge>}
+          {l.tier === "essentiel" && <Badge tone="night">{t("common.tier.essentiel")}</Badge>}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">

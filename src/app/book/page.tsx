@@ -4,7 +4,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Check, Zap, Users } from "lucide-react";
 import { getI18n } from "@/i18n/server";
-import { getLocation, listLocations, resourcesFor, servicesAt, sessionsAt, slotsFor, todayIn, priceGrid } from "@/server/catalog";
+import { getLocation, listLocations, resourcesFor, servicesAt, sessionsAt, slotsFor, todayIn, priceGrid, isLocationTier } from "@/server/catalog";
 import { getCurrentUser } from "@/server/auth";
 import { Alert, Badge, Card, Container, EmptyState, Input, Label, Select } from "@/components/ui/primitives";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -48,7 +48,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
 
   // ------------------------------------------------ step 1: location
   if (!sp.location) {
-    const locs = (await listLocations({ q: sp.q, universe: sp.universe })).filter((l) => l.status !== "preparing" && (!sp.service || l.services.includes(sp.service)));
+    const locs = (await listLocations({ q: sp.q, universe: sp.universe, tier: isLocationTier(sp.tier) ? sp.tier : undefined })).filter((l) => l.status !== "preparing" && (!sp.service || l.services.includes(sp.service)));
     if (locs.length === 1 && sp.q) redirect(qs(sp, { location: locs[0]!.slug }));
     return (
       <Container className="py-10">
@@ -56,6 +56,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
         <h1 className="font-display text-3xl md:text-4xl">{t("booking.chooseLocation")}</h1>
         <form method="get" className="mt-6 flex max-w-xl gap-2">
           {sp.universe && <input type="hidden" name="universe" value={sp.universe} />}
+          {isLocationTier(sp.tier) && <input type="hidden" name="tier" value={sp.tier} />}
           {sp.date && <input type="hidden" name="date" value={sp.date} />}
           {sp.service && <input type="hidden" name="service" value={sp.service} />}
           <Input name="q" defaultValue={sp.q ?? ""} placeholder={t("home.hero.wherePlaceholder")} aria-label={t("home.hero.where")} />

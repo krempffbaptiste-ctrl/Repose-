@@ -100,3 +100,5 @@ body {
 .ambience-access { background: radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, #E7E7E7 60%, #CFCFCF 100%); }
 .ambience-food { background: radial-gradient(120% 90% at 80% 80%, #EAD9BF 0%, #D8B98E 55%, #A9845A 100%); }
 .ambience-bag { background: radial-gradient(120% 90% at 20% 20%, #4A5568 0%, #2D3748 55%, #1A202C 100%); }
+/* RIPOSE Essentiel: flat, plain, warm concrete — deliberately simpler than the Signature gradients */
+.ambience-essentiel { background: #E8E4DA; }

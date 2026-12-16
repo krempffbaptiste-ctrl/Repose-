@@ -19,8 +19,9 @@ import network from "./network";
 import legal from "./legal";
 import support from "./support";
 import pro from "./pro";
+import essentiel from "./essentiel";
 
-const namespaces = { common, home, auth, explore, booking, access, account, universes, health, food, pass, ai, business, admin, ops, network, legal, support, pro } as const;
+const namespaces = { common, home, auth, explore, booking, access, account, universes, health, food, pass, ai, business, admin, ops, network, legal, support, pro, essentiel } as const;
 
 function build(locale: Locale): Dict {
   const out: Dict = {};

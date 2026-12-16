@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getI18n } from "@/i18n/server";
-import { listLocations } from "@/server/catalog";
+import { isLocationTier, listLocations, LOCATION_TIERS } from "@/server/catalog";
 import { Container, PageHeader, EmptyState, Select, Input, Label } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/button";
 import { MapLoader } from "@/components/map/map-loader";
@@ -16,20 +16,22 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ExplorePage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const { t, locale } = await getI18n();
   const sp = await searchParams;
-  const filters = { q: sp.q, country: sp.country || undefined, kind: sp.kind || undefined, universe: sp.universe || undefined, status: sp.status || undefined, accessible: sp.accessible === "1" };
+  const filters = { q: sp.q, country: sp.country || undefined, kind: sp.kind || undefined, tier: isLocationTier(sp.tier) ? sp.tier : undefined, universe: sp.universe || undefined, status: sp.status || undefined, accessible: sp.accessible === "1" };
   const [locations, countries] = await Promise.all([listLocations(filters), sql<{ country_code: string }[]>`select distinct country_code from locations order by 1`]);
   const points = locations.map((l) => ({ slug: l.slug, name: l.name, lat: l.lat, lng: l.lng, status: l.status, statusLabel: t(`common.locationStatus.${l.status}`), city: l.city, isDemo: l.is_demo }));
   const regionNames = new Intl.DisplayNames([locale], { type: "region" });
-  const kinds = ["airport", "train_station", "campus", "mall", "hotel", "highway_rest_area", "city_center", "corporate_site"];
+  const kinds = ["airport", "train_station", "campus", "mall", "hotel", "highway_rest_area", "city_center", "corporate_site", "parking"];
   return (
     <Container className="py-10">
       <PageHeader title={t("explore.title")} description={t("explore.description")} />
-      <form method="get" className="mb-6 grid gap-3 rounded-[1.25rem] border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_auto_auto]">
+      <form method="get" className="mb-6 grid gap-3 rounded-[1.25rem] border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr_auto_auto]">
         <div><Label htmlFor="q">{t("explore.filters.q")}</Label><Input id="q" name="q" defaultValue={sp.q ?? ""} /></div>
         <div><Label htmlFor="country">{t("explore.filters.country")}</Label>
           <Select id="country" name="country" defaultValue={sp.country ?? ""}><option value="">{t("explore.filters.all")}</option>{countries.map((c) => <option key={c.country_code} value={c.country_code}>{regionNames.of(c.country_code)}</option>)}</Select></div>
         <div><Label htmlFor="kind">{t("explore.filters.kind")}</Label>
           <Select id="kind" name="kind" defaultValue={sp.kind ?? ""}><option value="">{t("explore.filters.all")}</option>{kinds.map((k) => <option key={k} value={k}>{t(`common.locationKind.${k}`)}</option>)}</Select></div>
+        <div><Label htmlFor="tier">{t("explore.filters.tier")}</Label>
+          <Select id="tier" name="tier" defaultValue={isLocationTier(sp.tier) ? sp.tier : ""}><option value="">{t("explore.filters.all")}</option>{LOCATION_TIERS.map((k) => <option key={k} value={k}>{t(`common.tier.${k}`)}</option>)}</Select></div>
         <div><Label htmlFor="universe">{t("explore.filters.universe")}</Label>
           <Select id="universe" name="universe" defaultValue={sp.universe ?? ""}><option value="">{t("explore.filters.all")}</option>{UNIVERSES.map((u) => <option key={u.key} value={u.key}>{t(`common.universes.${u.key}`)}</option>)}</Select></div>
         <div><Label htmlFor="status">{t("explore.filters.status")}</Label>

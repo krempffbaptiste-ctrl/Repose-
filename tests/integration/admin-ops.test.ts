@@ -64,7 +64,7 @@ describe("command center & operations permissions", () => {
   it("a location cannot be marked open without explicit confirmation, nor while flagged as demo", async () => {
     const founder = await userByEmail("founder@demo.ripose.ai");
     const cdg = await loc("demo-paris-airport");
-    const base = { slug: `test-${Date.now()}`, name: "Test", kind: "city_center", organizationId: cdg.organization_id, countryCode: "FR", city: "Paris", address: "1 rue Test", postalCode: null, lat: 48.85, lng: 2.35, timezone: "Europe/Paris", currency: "EUR", vatRate: 0.2, descriptionFr: "", descriptionEn: "", supportPhone: null };
+    const base = { slug: `test-${Date.now()}`, name: "Test", kind: "city_center", tier: "signature" as const, organizationId: cdg.organization_id, countryCode: "FR", city: "Paris", address: "1 rue Test", postalCode: null, lat: 48.85, lng: 2.35, timezone: "Europe/Paris", currency: "EUR", vatRate: 0.2, descriptionFr: "", descriptionEn: "", supportPhone: null };
     expect(await code(createLocation(founder, { ...base, status: "open", isDemo: false, confirmOpen: false }))).toBe("confirm_open_required");
     expect(await code(createLocation(founder, { ...base, status: "open", isDemo: true, confirmOpen: true }))).toBe("confirm_open_required");
     const id = await createLocation(founder, { ...base, status: "preparing", isDemo: true, confirmOpen: false });

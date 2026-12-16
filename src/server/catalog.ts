@@ -7,17 +7,21 @@ import { resolvePrice } from "@/lib/pricing";
 import { addMinutes, localDateStr, zonedToUtc } from "@/lib/time";
 
 export type LocationSummary = {
-  id: string; slug: string; name: string; kind: string; status: string; is_demo: boolean; country_code: string; city: string;
+  id: string; slug: string; name: string; kind: string; tier: LocationTier; status: string; is_demo: boolean; country_code: string; city: string;
   address: string; lat: number; lng: number; timezone: string; currency: string; description: Record<string, string>;
   services: string[]; universes: string[]; accessibility: Record<string, unknown>; opening_hours: OpeningHours; min_sleep_price: number | null;
 };
 
-export type LocationFilters = { q?: string; country?: string; kind?: string; universe?: string; accessible?: boolean; status?: string; openNow?: boolean };
+export const LOCATION_TIERS = ["signature", "essentiel"] as const;
+export type LocationTier = (typeof LOCATION_TIERS)[number];
+export const isLocationTier = (v: unknown): v is LocationTier => LOCATION_TIERS.includes(v as LocationTier);
+
+export type LocationFilters = { q?: string; country?: string; kind?: string; tier?: LocationTier; universe?: string; accessible?: boolean; status?: string; openNow?: boolean };
 
 export async function listLocations(f: LocationFilters = {}): Promise<LocationSummary[]> {
   const q = f.q?.trim() ? `%${f.q.trim()}%` : null;
   const rows = await sql<LocationSummary[]>`
-    select l.id, l.slug, l.name, l.kind, l.status, l.is_demo, l.country_code, l.city, l.address, l.lat, l.lng, l.timezone, l.currency,
+    select l.id, l.slug, l.name, l.kind, l.tier, l.status, l.is_demo, l.country_code, l.city, l.address, l.lat, l.lng, l.timezone, l.currency,
       l.description, l.accessibility, l.opening_hours,
       coalesce(array_agg(distinct s.key) filter (where s.key is not null), '{}') as services,
       coalesce(array_agg(distinct s.universe) filter (where s.universe is not null), '{}') as universes,
@@ -28,6 +32,7 @@ export async function listLocations(f: LocationFilters = {}): Promise<LocationSu
     where (${q}::text is null or l.name ilike ${q} or l.city ilike ${q} or l.address ilike ${q} or l.kind ilike ${q} or l.country_code ilike ${q})
       and (${f.country ?? null}::text is null or l.country_code = ${f.country ?? null})
       and (${f.kind ?? null}::text is null or l.kind = ${f.kind ?? null})
+      and (${f.tier ?? null}::text is null or l.tier = ${f.tier ?? null})
       and (${f.status ?? null}::text is null or l.status = ${f.status ?? null})
       and (${f.accessible ? true : null}::boolean is null or (l.accessibility->>'step_free')::boolean)
     group by l.id
@@ -44,9 +49,30 @@ export const getLocation = cache(async (slug: string) => {
   return loc ?? null;
 });
 
+/**
+ * "From" prices of a tier, per service key, read from price_rules (hypotheses) and from the food
+ * products stocked in that tier's sites. Only bookable (non-'preparing') sites in `currency` count.
+ */
+export async function tierStartingPrices(tier: LocationTier, currency = "EUR") {
+  const rows = await sql<{ key: string; cents: number; unit: string }[]>`
+    select distinct on (s.key) s.key, pr.amount_cents as cents, pr.unit
+    from price_rules pr join services s on s.id = pr.service_id join locations l on l.id = pr.location_id
+    where l.tier = ${tier} and l.status <> 'preparing' and pr.active and pr.currency = ${currency}
+      and (pr.valid_to is null or pr.valid_to > now()) and (pr.valid_from is null or pr.valid_from <= now())
+    order by s.key, pr.amount_cents`;
+  const [food] = await sql<{ cents: number | null }[]>`
+    select min(p.price_cents)::int as cents from products p join inventory i on i.product_id = p.id join locations l on l.id = i.location_id
+    where l.tier = ${tier} and l.status <> 'preparing' and p.active and p.currency = ${currency}`;
+  const out: Record<string, { cents: number; unit: string }> = {};
+  for (const r of rows) out[r.key] = { cents: r.cents, unit: r.unit };
+  if (food?.cents != null) out["food.order"] = { cents: food.cents, unit: "per_unit" };
+  return out;
+}
+
 export type ServiceRow = { id: string; key: string; universe: string; name: Record<string, string>; description: Record<string, string>; precautions: Record<string, string>; booking_mode: string; durations_min: number[]; cleaning_buffer_min: number };
 export async function servicesAt(locationId: string): Promise<ServiceRow[]> {
-  return sql<ServiceRow[]>`select s.id, s.key, s.universe, s.name, s.description, s.precautions, s.booking_mode, s.durations_min, s.cleaning_buffer_min
+  // a site may override the network-wide description (e.g. Essentiel sites: no premium bedding, no towels)
+  return sql<ServiceRow[]>`select s.id, s.key, s.universe, s.name, coalesce(ls.settings->'description', s.description) as description, s.precautions, s.booking_mode, s.durations_min, s.cleaning_buffer_min
     from services s join location_services ls on ls.service_id = s.id and ls.location_id = ${locationId} and ls.active where s.active order by s.sort_order`;
 }
 export async function serviceByKey(key: string) {

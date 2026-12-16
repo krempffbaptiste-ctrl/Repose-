@@ -48,25 +48,27 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   const acc = loc.accessibility as Record<string, unknown>;
   const allDay = DAYS.every((d) => JSON.stringify(loc.opening_hours[d]) === JSON.stringify([["00:00", "24:00"]]));
   const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : null;
+  const simple = loc.tier === "essentiel"; // plain, flat hero for the low-cost tier
   const jsonLd = !loc.is_demo ? { "@context": "https://schema.org", "@type": "LocalBusiness", name: loc.name, address: { "@type": "PostalAddress", streetAddress: loc.address, addressLocality: loc.city, addressCountry: loc.country_code }, geo: { "@type": "GeoCoordinates", latitude: loc.lat, longitude: loc.lng }, url: `${env.APP_URL}/locations/${loc.slug}` } : null;
 
   return (
     <>
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
-      <section className="ambience-sleep text-ivory">
+      <section className={simple ? "ambience-essentiel text-ink" : "ambience-sleep text-ivory"}>
         <Container className="py-14">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-sand">{t(`common.locationKind.${loc.kind}`)} · {loc.city}</span>
+            <span className={`text-xs font-semibold uppercase tracking-[0.18em] ${simple ? "text-[#3F4F3F]" : "text-sand"}`}>{t(`common.locationKind.${loc.kind}`)} · {loc.city}</span>
             <Badge tone={statusTone(loc.status) as never}>{t(`common.locationStatus.${loc.status}`)}</Badge>
+            {simple && <Badge tone="night">{t("common.tier.essentiel")}</Badge>}
           </div>
-          <h1 className="mt-3 font-display text-4xl md:text-6xl">{loc.name}</h1>
-          <p className="mt-3 flex items-center gap-1.5 text-ivory/80"><MapPin className="h-4 w-4" aria-hidden /> {loc.address}, {loc.city}</p>
+          <h1 className={simple ? "mt-3 text-4xl font-bold tracking-tight md:text-6xl" : "mt-3 font-display text-4xl md:text-6xl"}>{loc.name}</h1>
+          <p className={`mt-3 flex items-center gap-1.5 ${simple ? "text-ink/75" : "text-ivory/80"}`}><MapPin className="h-4 w-4" aria-hidden /> {loc.address}, {loc.city}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            {loc.status !== "preparing" && <Link href={`/book?location=${loc.slug}`} className={buttonVariants({ size: "lg", className: "bg-ivory text-ink" })}>{t("explore.location.book")}</Link>}
+            {loc.status !== "preparing" && <Link href={`/book?location=${loc.slug}`} className={buttonVariants({ size: "lg", className: simple ? "bg-night text-ivory" : "bg-ivory text-ink" })}>{t("explore.location.book")}</Link>}
             {user && (
               <form action={toggleFavoriteAction}>
                 <input type="hidden" name="locationId" value={loc.id} /><input type="hidden" name="slug" value={loc.slug} />
-                <Button type="submit" variant="secondary" size="lg" className="border-ivory/30 bg-transparent text-ivory hover:bg-ivory/10">
+                <Button type="submit" variant="secondary" size="lg" className={simple ? "border-ink/20 bg-transparent text-ink hover:bg-ink/5" : "border-ivory/30 bg-transparent text-ivory hover:bg-ivory/10"}>
                   <Heart className={`h-4 w-4 ${fav.length ? "fill-current" : ""}`} aria-hidden /> {fav.length ? t("explore.location.unfavorite") : t("explore.location.favorite")}
                 </Button>
               </form>
@@ -78,6 +80,7 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
       <Container className="grid gap-8 py-10 lg:grid-cols-[1.6fr_1fr]">
         <div className="space-y-8">
           {loc.is_demo && <Alert tone="warning" title={t("common.simulation.demo")}>{t("explore.location.demoNotice")}</Alert>}
+          {simple && <Alert tone="info" title={t("essentiel.location.title")}>{t("essentiel.location.text")} <Link href="/essentiel" className="font-medium underline">{t("essentiel.location.more")}</Link></Alert>}
           {loc.status === "preparing" && <Alert tone="warning">{t("explore.location.preparingNotice")}</Alert>}
           <p className="text-lg">{tr(loc.description, locale)}</p>
 

@@ -5,7 +5,7 @@ import { Container, Badge } from "@/components/ui/primitives";
 import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/motion";
 import { MapLoader } from "@/components/map/map-loader";
-import { listLocations, membershipPlans, networkStats } from "@/server/catalog";
+import { listLocations, membershipPlans, networkStats, tierStartingPrices } from "@/server/catalog";
 import { UNIVERSES } from "@/lib/universes";
 import { formatMoney, tr } from "@/lib/utils";
 import { SimulationBadge } from "@/components/simulation-badge";
@@ -15,7 +15,8 @@ const ICONS = { sleep: BedDouble, work: Briefcase, wellness: Flower2, health: St
 
 export default async function HomePage() {
   const { t, locale } = await getI18n();
-  const [locations, stats, plans] = await Promise.all([listLocations(), networkStats(), membershipPlans()]);
+  const [locations, stats, plans, essentielPrices] = await Promise.all([listLocations(), networkStats(), membershipPlans(), tierStartingPrices("essentiel")]);
+  const essCabin = essentielPrices["sleep.cabin"], essShower = essentielPrices["access.shower"];
   const points = locations.map((l) => ({ slug: l.slug, name: l.name, lat: l.lat, lng: l.lng, status: l.status, statusLabel: t(`common.locationStatus.${l.status}`), city: l.city, isDemo: l.is_demo }));
   const today = new Date().toISOString().slice(0, 10);
 
@@ -112,6 +113,29 @@ export default async function HomePage() {
         </Container>
       </section>
 
+      {/* ESSENTIEL — the simple, low-cost range */}
+      <section className="py-4">
+        <Container>
+          <Reveal>
+            <div className="grid items-center gap-8 rounded-[2rem] ambience-essentiel p-8 text-ink md:grid-cols-[1.3fr_1fr] md:p-14">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#3F4F3F]">{t("home.essentiel.eyebrow")}</p>
+                <h2 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">{t("home.essentiel.title")}</h2>
+                <p className="mt-4 max-w-lg text-ink/80">{t("home.essentiel.text")}</p>
+                <Link href="/essentiel" className={buttonVariants({ className: "mt-8 bg-night text-ivory" })}>{t("home.essentiel.cta")} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+              </div>
+              {(essCabin || essShower) && (
+                <ul className="space-y-3">
+                  {essCabin && <li className="rounded-2xl bg-ivory/85 p-5 text-2xl font-bold">{t("home.essentiel.from", { price: formatMoney(essCabin.cents, "EUR", locale) })}</li>}
+                  {essShower && <li className="rounded-2xl bg-ivory/85 p-5 text-2xl font-bold">{t("home.essentiel.shower", { price: formatMoney(essShower.cents, "EUR", locale) })}</li>}
+                  <li className="px-1 text-xs text-ink/70">{t("common.labels.hypothesis")}</li>
+                </ul>
+              )}
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
       {/* PASS */}
       <section className="py-20 md:py-28">
         <Container>
@@ -123,7 +147,7 @@ export default async function HomePage() {
             </Reveal>
             <Link href="/pass" className={buttonVariants({ variant: "secondary" })}>{t("home.pass.cta")} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
           </div>
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {plans.filter((p) => p.audience === "general" || p.key === "business").map((p) => (
               <li key={p.key} className={`rounded-[1.25rem] border p-5 ${p.key === "premium" ? "border-night bg-night text-ivory" : "border-border bg-surface"}`}>
                 <p className="text-xs font-semibold tracking-[0.18em]">{tr(p.name, locale)}</p>

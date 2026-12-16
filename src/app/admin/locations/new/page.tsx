@@ -6,7 +6,7 @@ import { guard } from "../../guard";
 import { createLocationAction } from "../../actions";
 import { StatusFields } from "../location-fields";
 
-const KINDS = ["airport", "train_station", "campus", "mall", "hotel", "highway_rest_area", "city_center", "corporate_site"];
+const KINDS = ["airport", "train_station", "campus", "mall", "hotel", "highway_rest_area", "city_center", "corporate_site", "parking"];
 
 export default async function NewLocation() {
   await guard(["locations.create"], "/admin/locations/new");
@@ -21,6 +21,7 @@ export default async function NewLocation() {
           <F k="name" name="name" required maxLength={120} />
           <F k="slug" name="slug" required pattern="[a-z0-9-]{3,60}" placeholder="paris-gare-de-lyon" />
           <Field label={t("admin.locations.kind")} htmlFor="kind"><Select id="kind" name="kind">{KINDS.map((k) => <option key={k} value={k}>{t(`admin.locations.kinds.${k}`)}</option>)}</Select></Field>
+          <Field label={t("admin.locations.tier")} htmlFor="tier"><Select id="tier" name="tier" defaultValue="signature">{(["signature", "essentiel"] as const).map((k) => <option key={k} value={k}>{t(`admin.locations.tiers.${k}`)}</option>)}</Select></Field>
           <Field label={t("admin.locations.organization")} htmlFor="organizationId"><Select id="organizationId" name="organizationId">{orgs.map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</Select></Field>
           <StatusFields t={t} />
           <F k="country" name="countryCode" required maxLength={2} defaultValue="FR" />

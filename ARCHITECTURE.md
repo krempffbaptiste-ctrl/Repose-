@@ -153,3 +153,4 @@ Schedule it every minute to every five minutes.
 - Times are `timestamptz`, displayed in the location's timezone.
 - Schema changes go only through new numbered files in `db/migrations/`.
 - Demo data carries `is_demo = true`, and demo locations have `status = 'demo'`.
+- Every location has a `tier`: `signature` (full experience) or `essentiel` (simple, low-cost range, see `docs/ESSENTIEL.md`). The tier only changes the offer (services, resources, prices in `price_rules`); booking, payment, access, cleaning and safety rules are identical.

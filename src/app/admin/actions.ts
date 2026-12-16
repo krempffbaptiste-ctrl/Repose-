@@ -29,7 +29,7 @@ const toCents = (v: string) => { const n = Math.round(Number(v.replace(",", ".")
 
 /* locations */
 const locSchema = z.object({
-  slug: z.string().regex(/^[a-z0-9-]{3,60}$/), name: z.string().min(2).max(120), kind: z.enum(["airport", "train_station", "campus", "mall", "hotel", "highway_rest_area", "city_center", "corporate_site"]),
+  slug: z.string().regex(/^[a-z0-9-]{3,60}$/), name: z.string().min(2).max(120), kind: z.enum(["airport", "train_station", "campus", "mall", "hotel", "highway_rest_area", "city_center", "corporate_site", "parking"]), tier: z.enum(["signature", "essentiel"]),
   status: z.enum(["open", "preparing", "partner", "demo"]), organizationId: uuid, countryCode: z.string().regex(/^[A-Z]{2}$/), city: z.string().min(1).max(80), address: z.string().min(3).max(200),
   lat: z.coerce.number().min(-90).max(90), lng: z.coerce.number().min(-180).max(180), timezone: z.string().max(64), currency: z.string().regex(/^[A-Z]{3}$/), vatRate: z.coerce.number().min(0).max(0.5),
 });
@@ -37,7 +37,7 @@ export async function createLocationAction(_: FormState, f: FormData): Promise<F
   const u = await requireUser();
   let id = "";
   const r = await run(async () => {
-    const p = locSchema.parse({ slug: str(f, "slug"), name: str(f, "name"), kind: str(f, "kind"), status: str(f, "status"), organizationId: str(f, "organizationId"), countryCode: str(f, "countryCode").toUpperCase(), city: str(f, "city"), address: str(f, "address"), lat: str(f, "lat"), lng: str(f, "lng"), timezone: str(f, "timezone"), currency: str(f, "currency").toUpperCase(), vatRate: str(f, "vatRate") });
+    const p = locSchema.parse({ slug: str(f, "slug"), name: str(f, "name"), kind: str(f, "kind"), tier: str(f, "tier") || "signature", status: str(f, "status"), organizationId: str(f, "organizationId"), countryCode: str(f, "countryCode").toUpperCase(), city: str(f, "city"), address: str(f, "address"), lat: str(f, "lat"), lng: str(f, "lng"), timezone: str(f, "timezone"), currency: str(f, "currency").toUpperCase(), vatRate: str(f, "vatRate") });
     try { new Intl.DateTimeFormat("en", { timeZone: p.timezone }); } catch { throw new A.AdminError("invalid"); }
     id = await A.createLocation(u.id, { ...p, isDemo: f.get("isDemo") === "on" || p.status === "demo", postalCode: opt(f, "postalCode"), descriptionFr: str(f, "descFr").slice(0, 2000), descriptionEn: str(f, "descEn").slice(0, 2000), supportPhone: opt(f, "phone"), confirmOpen: f.get("confirmOpen") === "on" });
   }, "admin.locations.created", "/admin/locations");

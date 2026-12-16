@@ -22,7 +22,7 @@ export async function Footer() {
             <p className="mt-1 text-xs text-muted">{t("common.brand.founder")}</p>
           </div>
           {col(t("common.footer.platform"), UNIVERSES.map((u) => [u.href, t(`common.universes.${u.key}`)] as [string, string]))}
-          {col(t("common.footer.company"), [["/pass", t("common.nav.pass")], ["/ai", t("common.nav.ai")], ["/business", t("common.nav.business")], ["/investors", t("common.footer.investors")], ["/franchise", t("common.footer.franchise")], ["/partners", t("common.footer.partners")]])}
+          {col(t("common.footer.company"), [["/essentiel", t("common.nav.essentiel")], ["/pass", t("common.nav.pass")], ["/ai", t("common.nav.ai")], ["/business", t("common.nav.business")], ["/investors", t("common.footer.investors")], ["/franchise", t("common.footer.franchise")], ["/partners", t("common.footer.partners")]])}
           {col(t("common.footer.help"), [["/faq", t("common.footer.faq")], ["/support", t("common.footer.support")], ["/status", t("common.footer.status")]])}
           {col(t("common.footer.legal"), [["/legal/mentions", t("common.footer.mentions")], ["/legal/privacy", t("common.footer.privacy")], ["/legal/cookies", t("common.footer.cookies")], ["/legal/terms", t("common.footer.terms")]])}
         </div>

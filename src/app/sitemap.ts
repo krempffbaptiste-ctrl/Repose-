@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { env } from "@/server/env";
 import { listLocations } from "@/server/catalog";
 
-const STATIC = ["", "/explore", "/book", "/pass", "/ai", "/business", "/sleep", "/work", "/wellness", "/health", "/sport", "/access-spaces", "/food", "/bag",
+const STATIC = ["", "/explore", "/book", "/essentiel", "/pass", "/ai", "/business", "/sleep", "/work", "/wellness", "/health", "/sport", "/access-spaces", "/food", "/bag",
   "/offers/travelers", "/offers/athletes", "/offers/students", "/franchise", "/investors", "/partners", "/faq", "/support", "/status",
   "/legal/mentions", "/legal/privacy", "/legal/cookies", "/legal/terms"];
 
