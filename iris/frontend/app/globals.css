@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #03050b;
+  --color-ink: #070b16;
+  --color-panel: #0c1222;
+  --color-panel-2: #111a30;
+  --color-line: #1c2744;
+  --color-electric: #2f7bff;
+  --color-electric-strong: #1f5fe0;
+  --color-cyan: #22d3ee;
+  --color-text: #e8eef9;
+  --color-muted: #8d99b5;
+  --color-danger: #f43f5e;
+  --color-warn: #f59e0b;
+  --color-ok: #34d399;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  background: var(--color-void);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+.glow {
+  box-shadow: 0 0 0 1px rgba(47, 123, 255, 0.35), 0 8px 40px -12px rgba(47, 123, 255, 0.45);
+}
+
+.grid-bg {
+  background-image: linear-gradient(rgba(47, 123, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 123, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.checker {
+  background-color: #0a0f1d;
+  background-image: linear-gradient(45deg, #0e1528 25%, transparent 25%), linear-gradient(-45deg, #0e1528 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #0e1528 75%), linear-gradient(-45deg, transparent 75%, #0e1528 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+@keyframes iris-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.ann-enter {
+  animation: iris-in 0.35s ease-out both;
+}
+
+@keyframes iris-scan {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+.scanline {
+  animation: iris-scan 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ann-enter,
+  .scanline {
+    animation: none;
+  }
+}
