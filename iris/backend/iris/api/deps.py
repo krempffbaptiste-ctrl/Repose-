@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import ipaddress
 from datetime import UTC, datetime
+from functools import lru_cache
 
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy import select
@@ -15,8 +17,32 @@ from ..security import hash_token, rate_limiter
 COOKIE = "iris_session"
 
 
+@lru_cache(maxsize=8)
+def _trusted_nets(spec: tuple[str, ...]) -> tuple[ipaddress.IPv4Network | ipaddress.IPv6Network, ...]:
+    return tuple(ipaddress.ip_network(s.strip(), strict=False) for s in spec if s.strip())
+
+
+def _is_trusted(ip: str, nets) -> bool:
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return False
+    return any(addr in n for n in nets)
+
+
 def client_ip(request: Request) -> str:
-    return request.client.host if request.client else "unknown"
+    """Real client address. X-Forwarded-For is honoured only when the direct peer is a
+    configured trusted proxy (e.g. the Next.js server); the right-most untrusted hop wins,
+    so a client cannot spoof its address by sending the header itself."""
+    peer = request.client.host if request.client else "unknown"
+    nets = _trusted_nets(tuple(get_settings().trusted_proxies))
+    if not _is_trusted(peer, nets):
+        return peer
+    hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+    for hop in reversed(hops):
+        if not _is_trusted(hop, nets):
+            return hop
+    return peer
 
 
 def _token(request: Request) -> str | None:

@@ -6,7 +6,6 @@ development only; production must set IRIS_SECRET_KEY and IRIS_COOKIE_SECURE=tru
 
 from __future__ import annotations
 
-import secrets
 from functools import lru_cache
 from pathlib import Path
 
@@ -26,9 +25,15 @@ class Settings(BaseSettings):
     models_dir: Path = BACKEND_ROOT / "models"
 
     # Signing key for session tokens / asset URLs. Generated per process if absent (dev only).
-    secret_key: str = Field(default_factory=lambda: secrets.token_urlsafe(48))
+    # HMAC pepper for session-token hashes. Required in production; in development a random
+    # key is created once in data_dir/.dev_secret_key (0600) so sessions survive restarts.
+    secret_key: str = ""
     cookie_secure: bool = False
     session_ttl_hours: int = 24 * 7
+    # Proxies whose X-Forwarded-For is trusted (IPs or CIDRs). Empty = use the TCP peer.
+    # Only set this when an edge proxy (e.g. Caddy in docker-compose) OVERWRITES the header:
+    # the Next.js rewrite only passes through what the client sent.
+    trusted_proxies: list[str] = []
     allowed_origins: list[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
 
     # Upload validation

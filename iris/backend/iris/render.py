@@ -119,7 +119,8 @@ def render(
         col = color_of(a)
         c = hex_rgba(col)
         pts = [P(p) for p in a.points]
-        conf = f" {a.confidence:.0%}" if a.confidence is not None and a.confidence_kind == "model_score" else ""
+        # raw detector score, deliberately not shown as a percentage: it is not a calibrated probability
+        conf = f" {a.confidence:.2f}" if a.confidence is not None and a.confidence_kind == "model_score" else ""
         if a.type == "box":
             d.rectangle([pts[0], pts[1]], outline=c, width=lw)
             label(pts[0][0], pts[0][1] - fsize - 8, a.title + conf, col)

@@ -340,3 +340,44 @@ def test_metrics():
     assert wer("a b c", "a x c") == pytest.approx(1 / 3)
     e = expected_calibration_error([0.9, 0.9, 0.1, 0.1], [True, True, False, False])
     assert e["ece"] == pytest.approx(0.1)
+
+
+# ------------------------------------------------- regressions found by eval/run_benchmarks.py
+
+
+def test_ev_offset_sign_follows_brightness():
+    from eval import synthetic as syn
+
+    y_dark = cv2.cvtColor(syn.gain(scene(seed=1), 0.4), cv2.COLOR_BGR2GRAY)
+    y_bright = cv2.cvtColor(syn.gain(scene(seed=1), 2.0), cv2.COLOR_BGR2GRAY)
+    assert ph.exposure_metrics(y_dark)["ev_offset_estimate"] < 0 < ph.exposure_metrics(y_bright)["ev_offset_estimate"]
+
+
+def test_noise_estimate_is_not_biased_low_on_strong_noise():
+    from eval import synthetic as syn
+
+    luma_true = 20 * float(np.sqrt(0.299**2 + 0.587**2 + 0.114**2))
+    est = ph.noise_sigma(syn.add_noise(scene(seed=2), 20, seed=2))["sigma_8bit"]
+    assert abs(est - luma_true) / luma_true < 0.15, est
+
+
+def test_small_horizon_tilt_is_found():
+    from eval import synthetic as syn
+
+    for a in (-1.0, 1.0):
+        est = ph.line_metrics(syn.horizon(a))["horizon_tilt_deg"]
+        assert est is not None and abs(est + a) < 0.6, (a, est)
+
+
+def test_session_token_hash_is_peppered(tmp_path, monkeypatch):
+    from iris import config, security
+
+    a = security.hash_token("tok")
+    monkeypatch.setenv("IRIS_SECRET_KEY", "another-secret-key-another-secret-key-0123")
+    config.get_settings.cache_clear()
+    assert security.hash_token("tok") != a  # depends on the server secret, not only on the token
+    monkeypatch.setenv("IRIS_SECRET_KEY", "")
+    monkeypatch.setenv("IRIS_ENV", "production")
+    config.get_settings.cache_clear()
+    with pytest.raises(RuntimeError):
+        security.hash_token("tok")

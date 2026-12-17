@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from ..config import get_settings
 from ..db import AuthSession, Image, User, UserSettings, get_db
-from ..security import hash_password, hash_token, new_session_token, verify_password
+from ..security import hash_password, hash_token, new_session_token, rate_limiter, verify_password
 from ..storage import get_storage
 from .deps import COOKIE, _token, audit, current_user, limit_ip
 from .images import delete_image_files
@@ -73,7 +73,11 @@ def register(body: Credentials, response: Response, db: Session = Depends(get_db
 
 @router.post("/login", dependencies=[Depends(limit_ip("auth", "rate_auth_per_min"))])
 def login(body: LoginIn, response: Response, db: Session = Depends(get_db)):
-    u = db.scalar(select(User).where(User.email == body.email.strip().lower()))
+    email = body.email.strip().lower()
+    # Per-account limit too: brute force on one account is capped whatever the source IP.
+    if not rate_limiter.hit("login_account", email, get_settings().rate_auth_per_min):
+        raise HTTPException(429, detail={"code": "rate_limited"})
+    u = db.scalar(select(User).where(User.email == email))
     if u is None:
         verify_password(body.password, _DUMMY)
         raise HTTPException(401, detail={"code": "invalid_credentials"})

@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import os
 import secrets
 import threading
 import time
@@ -33,13 +34,38 @@ def verify_password(password: str, stored: str) -> bool:
 
 
 def new_session_token() -> tuple[str, str]:
-    """Returns (token for the client, sha256 hash stored server-side)."""
+    """Returns (token for the client, HMAC hash stored server-side)."""
     token = secrets.token_urlsafe(32)
     return token, hash_token(token)
 
 
+_pepper_cache: dict[str, bytes] = {}
+
+
+def _pepper() -> bytes:
+    from .config import get_settings
+
+    s = get_settings()
+    if s.secret_key:
+        return s.secret_key.encode()
+    if s.is_production:
+        raise RuntimeError("IRIS_SECRET_KEY is required in production")
+    path = s.data_dir / ".dev_secret_key"
+    key = str(path)
+    if key not in _pepper_cache:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if not path.exists():
+            fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            with os.fdopen(fd, "w") as f:
+                f.write(secrets.token_urlsafe(48))
+        _pepper_cache[key] = path.read_text().strip().encode()
+    return _pepper_cache[key]
+
+
 def hash_token(token: str) -> str:
-    return hashlib.sha256(token.encode()).hexdigest()
+    """Session tokens are stored as HMAC-SHA256(pepper, token): a leaked database alone
+    does not allow forging or recognising tokens."""
+    return hmac.new(_pepper(), token.encode(), hashlib.sha256).hexdigest()
 
 
 class RateLimiter:

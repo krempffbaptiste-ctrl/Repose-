@@ -16,6 +16,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from eval.synthetic import scene  # noqa: E402,F401  (re-exported for tests)
+
 
 @pytest.fixture(autouse=True)
 def _env(tmp_path, monkeypatch):
@@ -45,25 +47,6 @@ def models_present() -> bool:
 
 
 needs_models = pytest.mark.skipif(not models_present(), reason="ONNX models not downloaded")
-
-
-def scene(w: int = 960, h: int = 640, seed: int = 0) -> np.ndarray:
-    """Textured synthetic scene (gradient sky, ground, shapes) in BGR."""
-    rng = np.random.default_rng(seed)
-    img = np.zeros((h, w, 3), np.uint8)
-    for y in range(h):
-        t = y / h
-        img[y] = (int(200 - 80 * t), int(170 - 60 * t), int(120 - 40 * t)) if y < h * 0.55 else (60, int(110 + 30 * t), 70)
-    for _ in range(25):
-        x, y = rng.integers(0, w), rng.integers(0, h)
-        r = int(rng.integers(8, 40))
-        col = tuple(int(c) for c in rng.integers(0, 255, 3))
-        cv2.circle(img, (int(x), int(y)), r, col, -1)
-    for i in range(0, w, 24):
-        cv2.line(img, (i, int(h * 0.55)), (w // 2, h), (40, 40, 40), 1)
-    cv2.rectangle(img, (int(w * 0.6), int(h * 0.2)), (int(w * 0.8), int(h * 0.5)), (30, 30, 200), -1)
-    cv2.putText(img, "IRIS", (40, 80), cv2.FONT_HERSHEY_SIMPLEX, 2.0, (255, 255, 255), 4)
-    return img
 
 
 def to_bytes(bgr: np.ndarray, fmt: str = "JPEG", exif: bytes | None = None, **kw) -> bytes:

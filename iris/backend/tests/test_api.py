@@ -242,3 +242,24 @@ def test_health_and_openapi(client):
     spec = client.get("/openapi.json").json()
     assert "/api/analyses" in spec["paths"]
     assert json.dumps(spec)
+
+
+def test_client_ip_honours_forwarded_for_only_from_trusted_proxy(monkeypatch):
+    from starlette.requests import Request
+
+    from iris import config
+    from iris.api.deps import client_ip
+
+    peer_only = Request({"type": "http", "client": ("127.0.0.1", 1), "headers": [(b"x-forwarded-for", b"6.6.6.6")]})
+    assert client_ip(peer_only) == "127.0.0.1"  # default: no proxy trusted, header ignored
+    monkeypatch.setenv("IRIS_TRUSTED_PROXIES", '["127.0.0.1/32"]')
+    config.get_settings.cache_clear()
+
+    def req(peer: str, xff: str | None) -> Request:
+        headers = [(b"x-forwarded-for", xff.encode())] if xff else []
+        return Request({"type": "http", "client": (peer, 1234), "headers": headers})
+
+    assert client_ip(req("127.0.0.1", "203.0.113.7")) == "203.0.113.7"  # via the local web proxy
+    assert client_ip(req("127.0.0.1", "198.51.100.1, 203.0.113.7")) == "203.0.113.7"  # right-most untrusted hop
+    assert client_ip(req("203.0.113.9", "1.2.3.4")) == "203.0.113.9"  # direct client cannot spoof
+    assert client_ip(req("127.0.0.1", None)) == "127.0.0.1"

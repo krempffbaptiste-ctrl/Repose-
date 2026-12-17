@@ -36,14 +36,20 @@ def L(lang: str, fr: str, en: str) -> str:
 # ----------------------------------------------------------------------------- metrics
 
 
+def _srgb_to_linear(v: float) -> float:
+    c = v / 255.0
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
 def exposure_metrics(y: np.ndarray) -> dict:
     flat = y.ravel()
     p = np.percentile(flat, [1, 5, 50, 95, 99])
     hi = float(np.mean(flat >= THRESHOLDS["highlight_level"]))
     lo = float(np.mean(flat <= THRESHOLDS["shadow_level"]))
     mean = float(flat.mean())
-    # Heuristic EV offset relative to mid-grey (sRGB 118 ≈ 18 % reflectance).
-    ev = math.log2(118.0 / max(1.0, float(p[2])))
+    # Heuristic EV offset of the median relative to mid-grey (sRGB 118 ≈ 18 % reflectance),
+    # computed on linearised values. Negative = darker than mid-grey (needs more exposure).
+    ev = math.log2(max(1e-4, _srgb_to_linear(float(p[2]))) / _srgb_to_linear(118.0))
     median = float(p[2])
     if hi > THRESHOLDS["clip_warn_fraction"] and median > 150:
         verdict = "overexposed"
@@ -199,8 +205,11 @@ def noise_sigma(bgr: np.ndarray) -> dict:
         g = g[y0 : y0 + c, x0 : x0 + c]
     k = np.array([[1, -2, 1], [-2, 4, -2], [1, -2, 1]], np.float64)
     conv = np.abs(cv2.filter2D(g, cv2.CV_64F, k))[1:-1, 1:-1]
-    gx = cv2.Sobel(g, cv2.CV_64F, 1, 0)[1:-1, 1:-1]
-    gy = cv2.Sobel(g, cv2.CV_64F, 0, 1)[1:-1, 1:-1]
+    # Homogeneity is judged on a smoothed copy: selecting "flat" pixels on the noisy image
+    # itself would favour pixels where the noise happened to be small (downward bias).
+    gs = cv2.GaussianBlur(g, (0, 0), 2.0)
+    gx = cv2.Sobel(gs, cv2.CV_64F, 1, 0)[1:-1, 1:-1]
+    gy = cv2.Sobel(gs, cv2.CV_64F, 0, 1)[1:-1, 1:-1]
     mag = np.hypot(gx, gy)
     flat = mag < np.percentile(mag, 50)
     unclipped = (g[1:-1, 1:-1] > 8) & (g[1:-1, 1:-1] < 247)
@@ -383,6 +392,12 @@ def line_metrics(bgr: np.ndarray) -> dict:
     lines.sort(key=lambda d: -d["length"])
     lines = lines[:60]
     horiz = [ln for ln in lines if ln["kind"] == "horizontal" and ln["length"] > 0.2]
+    if not horiz:
+        # Nearly level edges are aliased into short collinear pieces by Hough: accept them
+        # when, together, they span enough of the frame with a consistent angle.
+        short = [ln for ln in lines if ln["kind"] == "horizontal" and ln["length"] > 0.04]
+        if short and sum(ln["length"] for ln in short) > 0.3 and float(np.std([ln["angle"] for ln in short])) < 1.5:
+            horiz = short
     tilt = None
     if len(horiz) >= 1:
         ws = np.array([ln["length"] for ln in horiz])
