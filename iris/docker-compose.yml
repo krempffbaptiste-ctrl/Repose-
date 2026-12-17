@@ -1,0 +1,68 @@
+# IRIS VISION AI — full stack: Caddy (HTTPS) -> Next.js studio -> FastAPI -> PostgreSQL.
+# Usage: cp .env.example .env  (fill the secrets)  &&  docker compose up --build
+# Then open https://localhost (Caddy's local CA; accept the certificate or trust it).
+name: iris
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: iris
+      POSTGRES_DB: iris
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U iris -d iris"]
+      interval: 5s
+      retries: 20
+    networks: [internal]
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    environment:
+      IRIS_ENV: production
+      IRIS_DATABASE_URL: postgresql+psycopg://iris:${POSTGRES_PASSWORD}@db:5432/iris
+      IRIS_SECRET_KEY: ${IRIS_SECRET_KEY:?set IRIS_SECRET_KEY (>=32 chars) in .env}
+      IRIS_COOKIE_SECURE: "true"
+      IRIS_ALLOWED_ORIGINS: '["https://${IRIS_SITE_ADDRESS:-localhost}"]'
+      # Only the internal network may vouch for client IPs (Caddy -> Next.js -> API).
+      IRIS_TRUSTED_PROXIES: '["172.28.0.0/16"]'
+      IRIS_ANTHROPIC_API_KEY: ${IRIS_ANTHROPIC_API_KEY:-}
+      IRIS_ANTHROPIC_MODEL: ${IRIS_ANTHROPIC_MODEL:-claude-opus-5-5}
+      IRIS_MAX_UPLOAD_MB: ${IRIS_MAX_UPLOAD_MB:-25}
+    volumes: [irisdata:/data]
+    depends_on:
+      db: { condition: service_healthy }
+    networks: [internal]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args: { IRIS_API_URL: "http://backend:8000" }
+    depends_on: [backend]
+    networks: [internal]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      IRIS_SITE_ADDRESS: ${IRIS_SITE_ADDRESS:-localhost}
+    ports: ["443:443", "80:80"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddydata:/data
+    depends_on: [frontend]
+    networks: [internal]
+    restart: unless-stopped
+
+networks:
+  internal:
+    ipam:
+      config: [{ subnet: 172.28.0.0/16 }]
+
+volumes:
+  dbdata:
+  irisdata:
+  caddydata:

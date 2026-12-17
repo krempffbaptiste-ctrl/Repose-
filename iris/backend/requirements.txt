@@ -1,0 +1,13 @@
+# IRIS VISION AI — backend runtime dependencies (pinned majors; see docs/MODELS.md for model licences)
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+pydantic>=2.8,<3
+pydantic-settings>=2.4,<3
+python-multipart>=0.0.9
+sqlalchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+numpy>=2.0,<3
+opencv-python-headless>=4.10
+pillow>=11
+anthropic>=2.20,<3
+httpx>=0.27

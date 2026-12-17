@@ -1,0 +1,8 @@
+.venv
+data
+models/*.onnx
+**/__pycache__
+.pytest_cache
+.ruff_cache
+eval/results/*.json
+tests

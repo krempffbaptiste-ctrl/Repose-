@@ -121,3 +121,9 @@ The demo partner API key is `demo-partner-key`. It only works against seeded dat
   - [COST_ESTIMATE](docs/COST_ESTIMATE.md)
   - [PRE_PRODUCTION_CHECKLIST](docs/PRE_PRODUCTION_CHECKLIST.md)
   - [SECURITY](docs/SECURITY.md)
+
+## IRIS VISION AI (sub-project)
+
+[`iris/`](iris/README.md) hosts IRIS VISION AI, a self-contained photo-analysis platform (FastAPI +
+Next.js, local computer-vision engines, optional Claude integration). It shares no code or database
+with RIPOSE; see [`iris/README.md`](iris/README.md) to run it.

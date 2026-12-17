@@ -1,0 +1,10 @@
+# Edge proxy: TLS termination and the ONLY public entry point.
+# Caddy sets X-Forwarded-For to the real client address (it ignores client-supplied values
+# unless trusted_proxies is configured), which the API trusts from the internal network only.
+{$IRIS_SITE_ADDRESS:localhost} {
+	encode zstd gzip
+	request_body {
+		max_size 520MB
+	}
+	reverse_proxy frontend:3000
+}
