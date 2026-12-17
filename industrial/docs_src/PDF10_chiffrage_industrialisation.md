@@ -44,6 +44,8 @@ Ce document chiffre de façon préliminaire les cabines RIPOSE (§39), l'organis
 ## RIPOSE ACCESS
 {{T:cost_ACCESS}}
 
+ACCESS dépasse elle aussi 2,55 m de large : elle est **livrée en 2 demi-modules et assemblée sur site** (PDF 09). Les frais de site sont détaillés de la même façon que pour RECOVERY, pour un total de {{V:f0(sum(calc.site_costs(M['ACCESS']).values()))}} € HT. Pas de frigoriste : ACCESS n'a pas de production de froid. Les essais sur site incluent la vérification des cotes d'accessibilité (ressaut, rampe, aire de rotation). Durées à mesurer lors du premier montage.
+
 ## RIPOSE RECOVERY
 {{T:cost_RECOVERY}}
 

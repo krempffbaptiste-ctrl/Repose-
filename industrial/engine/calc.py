@@ -535,6 +535,8 @@ SITE_RATE = 65.0  # €/h technicien monteur en déplacement (hypothèse, à rem
 SITE_ASSEMBLY = {
     "RECOVERY": dict(crew=2, days=2.5, nights=2, lodging=160, lift_days=1, lift_rate=450, sat_days=1, dismantle_h=8,
                      transport="1 semi-remorque plateau : 2 demi-châssis + racks de panneaux (hyp.)"),
+    "ACCESS": dict(crew=2, days=1.5, nights=1, lodging=160, lift_days=1, lift_rate=450, sat_days=0.5, dismantle_h=6,
+                   transport="1 porteur plateau : 2 demi-modules ≤ 3800 × 1500 + racks (hyp.)"),
 }
 
 
@@ -545,16 +547,19 @@ def site_costs(m: Model):
     if sa:
         h_site = sa["crew"] * sa["days"] * 8
         days = f"{sa['days']:g}".replace(".", ",")
-        return {
+        sat = f"{sa['sat_days']:g}".replace(".", ",")
+        lines = {
             f"Transport (France, < 500 km) — {sa['transport']}": transport,
             f"Démontage en modules après FAT et conditionnement ({sa['dismantle_h']} h atelier)": sa["dismantle_h"] * RATE,
             f"Assemblage des modules sur site ({sa['crew']} monteurs × {days} j = {h_site:.0f} h)": h_site * SITE_RATE,
             f"Déplacement et hébergement de l'équipe ({sa['crew']} pers. × {sa['nights']} nuits)": sa["crew"] * sa["nights"] * sa["lodging"],
             f"Moyen de levage / manutention sur site ({sa['lift_days']} j de location)": sa["lift_days"] * sa["lift_rate"],
             "Raccordement électrique et réseau, vérification initiale (électricien)": 600,
-            f"Mise en service et essais SAT ({sa['sat_days']} j, 1 technicien)": sa["sat_days"] * 8 * SITE_RATE,
-            "Pose unité extérieure PAC + mise en service frigorifique (frigoriste)": 900 if m.key == "RECOVERY" else 0,
+            f"Mise en service et essais SAT ({sat} j, 1 technicien)": sa["sat_days"] * 8 * SITE_RATE,
         }
+        if m.key in HVAC_EQUIPPED:
+            lines["Pose unité extérieure PAC + mise en service frigorifique (frigoriste)"] = 900
+        return lines
     return {"Transport (France, < 500 km, hyp.)": transport,
             "Installation / raccordement / mise en service": 600 if not out else 2200,
             "Fondations / ancrages (site extérieur)": 0 if not out else 1800}
