@@ -2,10 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>RIPOSE — Capsules de repos en aéroport | Réservez en 1 minute</title>
-<meta name="claude:search" content="Application mobile RIPOSE de réservation de capsules de repos en aéroport, en démonstration. On choisit un aéroport, une durée et une capsule, on voit le prix total puis on obtient un QR code d'accès simulé. Interface bleu nuit et bleu ciel, façon app iPhone avec barre d'onglets. Aussi : pod de sieste, capsule hôtel, réservation de repos.">
+<title>RIPOSE — Cabines de repos en aéroport | Sieste dès 30 min</title>
+<meta name="claude:search" content="Application mobile RIPOSE de réservation de cabines de repos en aéroport, en démonstration : la cabine ONE de 2 m² à fauteuil inclinable ou la Capsule de 3 m² avec matelas. On choisit un aéroport, une cabine, une durée et une place, on voit le prix total puis on obtient un QR code d'accès simulé. Interface bleu nuit et bleu ciel, façon app iPhone avec barre d'onglets. Aussi : pod de sieste, capsule hôtel, réservation de repos.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="RIPOSE : capsules de repos individuelles en aéroport. Dormez, rechargez, travaillez au calme avant votre vol. Prix total affiché, accès par QR code. Version de démonstration.">
+<meta name="description" content="RIPOSE : cabines de repos individuelles en aéroport. ONE, 2 m² avec fauteuil zéro gravité, dès 30 min ; Capsule, 3 m² avec matelas à plat, jusqu'à la nuit. Prix total affiché, accès par QR code. Version de démonstration.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://ripose.ai/">
 <link rel="alternate" hreflang="fr" href="https://ripose.ai/">
@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://ripose.ai/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RIPOSE">
-<meta property="og:title" content="RIPOSE — Une capsule de repos, juste avant votre vol">
-<meta property="og:description" content="Dormez, rechargez, travaillez au calme. Réservation en 1 minute, accès par QR code.">
+<meta property="og:title" content="RIPOSE — Une cabine de repos, juste avant votre vol">
+<meta property="og:description" content="Sieste de 30 minutes dans une cabine de 2 m² ou nuit en capsule. Réservation en 1 minute, accès par QR code.">
 <meta property="og:url" content="https://ripose.ai/">
 <meta property="og:image" content="https://ripose.ai/icons/og-image.png">
 <meta property="og:locale" content="fr_FR">
@@ -40,8 +40,9 @@
 {"@type":"WebSite","@id":"https://ripose.ai/#site","name":"RIPOSE","url":"https://ripose.ai/","inLanguage":["fr","en"],"publisher":{"@id":"https://ripose.ai/#org"}},
 {"@type":"WebApplication","name":"RIPOSE","url":"https://ripose.ai/","applicationCategory":"TravelApplication","operatingSystem":"iOS, Android, Web","inLanguage":["fr","en"],"publisher":{"@id":"https://ripose.ai/#org"}},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Comment ouvrir ma capsule ?","acceptedAnswer":{"@type":"Answer","text":"Votre réservation contient un QR code à présenter au lecteur de la capsule. Il n'est valable que pendant votre créneau."}},
-{"@type":"Question","name":"Puis-je toujours sortir de la capsule ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La sortie se fait de l'intérieur par une poignée mécanique, sans application, sans réseau et sans paiement."}},
+{"@type":"Question","name":"Quelle différence entre la ONE et la Capsule ?","acceptedAnswer":{"@type":"Answer","text":"La ONE fait 2 m² avec un fauteuil inclinable zéro gravité, pour une sieste de 30 min à 3 h. La Capsule fait 3 m² avec un matelas à plat, pour dormir allongé jusqu'à une nuit."}},
+{"@type":"Question","name":"Comment ouvrir ma cabine ?","acceptedAnswer":{"@type":"Answer","text":"Votre réservation contient un QR code à présenter au lecteur de la cabine. Il n'est valable que pendant votre créneau."}},
+{"@type":"Question","name":"Puis-je toujours sortir de la cabine ?","acceptedAnswer":{"@type":"Answer","text":"Oui. La sortie se fait de l'intérieur par une poignée mécanique, sans application, sans réseau et sans paiement."}},
 {"@type":"Question","name":"Le prix affiché est-il le prix final ?","acceptedAnswer":{"@type":"Answer","text":"Oui, le prix affiché avant validation est le prix total TTC de la réservation."}}]}
 ]}
 </script>
@@ -120,11 +121,18 @@ section.v.on{display:block}
 .next-bk{display:flex;align-items:center;gap:14px;text-decoration:none;margin-top:-26px;position:relative;z-index:2;box-shadow:0 10px 30px rgba(3,8,47,.12);border:1.5px solid var(--sky)}
 .next-bk .ic{width:52px;height:52px;border-radius:16px;background:var(--navy);color:#fff;display:grid;place-items:center;flex:none}
 .next-bk b{display:block;font-size:17px}
-.cap-feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:center}
-@media(max-width:560px){.cap-feat{grid-template-columns:1fr}}
+.cabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.cabs{grid-template-columns:1fr}}
+.cab{display:grid;gap:14px;padding:0;overflow:hidden}
+.cab-plan{background:var(--chip);padding:18px 18px 8px;color:var(--soft);display:grid;place-items:end center;height:236px}
+.cab-plan svg{max-width:300px}
+.cab-body{padding:4px 18px 18px;display:grid;gap:6px}
+.cab-pos{font-weight:700}
+.cab-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px}
+.cab-price{font-size:20px;font-weight:800}
 .feat{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 .feat li{display:flex;gap:10px;align-items:center;font-size:15px}
-.feat li svg{color:var(--deep)}
+.feat li svg{color:var(--deep);width:18px;height:18px}
 :root .feat li svg{color:light-dark(#163A5F,#8EC9F0)}
 .ap{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:16px;min-height:44px}
 .ap .code{width:58px;height:58px;border-radius:16px;background:var(--navy);color:#fff;font-weight:800;display:grid;place-items:center;flex:none;letter-spacing:.05em}
@@ -137,7 +145,8 @@ section.v.on{display:block}
 .prow{display:flex;align-items:center;gap:12px}
 .prow .lbl{width:92px;font-weight:700;font-size:15px}
 .prow .bar{flex:1;height:34px;border-radius:10px;background:var(--chip);position:relative;overflow:hidden}
-.prow .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--sky),#5BAEE6);border-radius:10px}
+.prow .bar i{position:absolute;inset:0 auto 0 0;background:var(--sky);border-radius:10px}
+.prow .bar i.capsule{background:#5BAEE6}
 .prow .amt{width:70px;text-align:right;font-weight:800}
 details.faq{border-bottom:1px solid var(--line);padding:14px 0}
 details.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:28px}
@@ -157,7 +166,23 @@ footer a{color:var(--soft)}
 .opt[aria-pressed=true]{border-color:var(--focus);box-shadow:0 0 0 3px rgba(46,139,216,.18)}
 .opt .grow{flex:1}
 .opt small{display:block;color:var(--soft);font-size:14px}
-.opt .price{font-weight:800}
+.opt .price{font-weight:800;white-space:nowrap}
+.apc{width:48px;height:48px;border-radius:14px;background:#03082F;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.opt-cab{align-items:center}.opt-cab .mini{width:96px;flex:none;color:var(--soft)}
+.opt small+small{margin-top:2px}
+.durs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.durs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dur{min-height:64px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;gap:0;padding:8px 4px}
+.dur span{font-size:14px;color:var(--soft);font-weight:700}
+.dur[aria-pressed=true]{border-color:var(--focus);box-shadow:0 0 0 3px rgba(46,139,216,.18)}
+.adv{border-radius:14px;padding:10px 14px;font-size:15px;font-weight:600;margin-top:10px}
+.adv.ok{background:#E3F4EC;color:#0D5A3A}.adv.bad{background:#FDE8E8;color:#8A1C12}
+.field small.note{font-size:13px}
+.cd-row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.wk{display:flex;align-items:center;gap:6px}.wk svg{width:18px;height:18px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.act{display:grid;justify-items:center;gap:4px;min-height:62px;border:0;border-radius:14px;background:var(--chip);font-size:13px;font-weight:700;padding:8px 2px}
+.act.bad{color:var(--bad)}
 .days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
 .day{flex:none;scroll-snap-align:start;width:66px;min-height:72px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;padding:8px 0;font-weight:700}
 .day small{font-weight:600;color:var(--soft);font-size:12px}
@@ -167,6 +192,7 @@ footer a{color:var(--soft)}
 .time{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
 .time[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
 :root .day[aria-pressed=true],:root .time[aria-pressed=true]{background:light-dark(#03082F,#8EC9F0);color:light-dark(#fff,#03082F)}
+.plan.one .pod{min-height:120px}
 .plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:var(--chip);border-radius:22px;padding:14px}
 .pod{min-height:86px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;gap:2px;padding:8px;font-weight:800}
 .pod small{font-weight:600;font-size:12px;color:var(--soft)}
@@ -273,6 +299,11 @@ textarea.copy{width:100%;min-height:120px;border-radius:12px;border:1px solid va
  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 2-2.5 2-2.5 4M12 17h.01"/></symbol>
 </svg>
 
@@ -301,30 +332,34 @@ textarea.copy{width:100%;min-height:120px;border-radius:12px;border:1px solid va
   <div class="wrap">
    <div class="hero-txt">
    <p class="note" style="color:#8EC9F0;font-weight:700" id="hello" data-i18n="home.hello">Bonjour ! Prenez votre temps.</p>
-   <h1 id="h-home" data-i18n="home.title">Une capsule de repos, juste avant votre vol.</h1>
-   <p class="lead" data-i18n="home.lead">Dormez, rechargez, travaillez au calme. Réservation en 1 minute, prix total affiché, accès par QR code.</p>
+   <h1 id="h-home" data-i18n="home.title">Une cabine de repos, juste avant votre vol.</h1>
+   <p class="lead" data-i18n="home.lead">Sieste de 30 minutes ou nuit complète. Réservation en 1 minute, prix total affiché, accès par QR code.</p>
    <form class="search" id="quickForm" role="search">
     <label><svg class="i"><use href="#i-search"/></svg><span class="sr" style="position:absolute;left:-9999px" data-i18n="home.where">Aéroport</span>
      <select id="quickAp" aria-label="Aéroport"></select></label>
     <button class="btn pri" type="submit" aria-label="Rechercher"><svg class="i"><use href="#i-arrow"/></svg></button>
    </form>
    <div class="hero-stats">
-    <div><b data-i18n="home.s1v">1 min</b><span data-i18n="home.s1">pour réserver</span></div>
-    <div><b data-i18n="home.s2v">24 h/24</b><span data-i18n="home.s2">accès prévu</span></div>
+    <div><b data-i18n="home.s1v">dès 30 min</b><span data-i18n="home.s1">de sieste</span></div>
+    <div><b data-i18n="home.s2v">2 cabines</b><span data-i18n="home.s2">2 m² ou 3 m²</span></div>
     <div><b data-i18n="home.s3v">0 €</b><span data-i18n="home.s3">frais cachés</span></div>
    </div>
    </div>
   <svg class="hero-art" viewBox="0 0 440 300" aria-hidden="true">
-   <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#163A5F"/><stop offset="1" stop-color="#0B1A4A"/></linearGradient></defs>
-   <circle cx="360" cy="60" r="34" fill="#8EC9F0" opacity=".9"/><circle cx="376" cy="50" r="30" fill="#03082F"/>
-   <g fill="#fff" opacity=".7"><circle cx="300" cy="30" r="1.6"/><circle cx="250" cy="70" r="1.2"/><circle cx="410" cy="120" r="1.4"/><circle cx="210" cy="24" r="1"/></g>
-   <rect x="70" y="110" width="330" height="160" rx="80" fill="url(#g1)" stroke="#8EC9F0" stroke-width="3"/>
-   <rect x="96" y="132" width="278" height="116" rx="58" fill="#0A1442"/>
-   <rect x="120" y="196" width="230" height="30" rx="12" fill="#EAF4FB"/>
-   <rect x="128" y="182" width="64" height="20" rx="10" fill="#fff"/>
-   <path d="M200 196c20-14 70-16 110-6" stroke="#8EC9F0" stroke-width="10" stroke-linecap="round" fill="none"/>
-   <rect x="320" y="148" width="34" height="6" rx="3" fill="#F5B301" opacity=".9"/>
-   <circle cx="110" cy="190" r="6" fill="#8EC9F0"/>
+   <circle cx="380" cy="46" r="28" fill="#8EC9F0" opacity=".9"/><circle cx="393" cy="38" r="25" fill="#03082F"/>
+   <g fill="#fff" opacity=".7"><circle cx="300" cy="24" r="1.6"/><circle cx="40" cy="40" r="1.2"/><circle cx="420" cy="110" r="1.4"/><circle cx="140" cy="18" r="1"/></g>
+   <path d="M10 286h420" stroke="#163A5F" stroke-width="3"/>
+   <rect x="20" y="56" width="140" height="230" rx="10" fill="#0B1A4A" stroke="#8EC9F0" stroke-width="3"/>
+   <rect x="30" y="66" width="120" height="14" rx="4" fill="#163A5F"/><rect x="36" y="70" width="60" height="6" rx="3" fill="#F5B301" opacity=".85"/>
+   <path d="M44 238c10-24 28-40 56-48l28-8c8-2 14 4 12 12l-4 10c-2 6-8 10-14 10h-24c-18 2-30 12-38 26" fill="#8EC9F0"/>
+   <path d="M60 246h70" stroke="#8EC9F0" stroke-width="8" stroke-linecap="round"/><path d="M95 246v36" stroke="#5BAEE6" stroke-width="8"/>
+   <circle cx="128" cy="170" r="11" fill="#EAF4FB"/>
+   <text x="90" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#8EC9F0">ONE · 2 m²</text>
+   <rect x="184" y="150" width="244" height="136" rx="68" fill="#0B1A4A" stroke="#8EC9F0" stroke-width="3"/>
+   <rect x="204" y="168" width="204" height="100" rx="50" fill="#0A1442"/>
+   <rect x="222" y="222" width="170" height="26" rx="10" fill="#EAF4FB"/><rect x="228" y="210" width="50" height="16" rx="8" fill="#fff"/>
+   <path d="M284 222c16-12 52-14 84-5" stroke="#8EC9F0" stroke-width="9" stroke-linecap="round" fill="none"/>
+   <text x="306" y="196" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#8EC9F0">Capsule · 3 m²</text>
   </svg>
   </div>
  </div>
@@ -333,36 +368,20 @@ textarea.copy{width:100%;min-height:120px;border-radius:12px;border:1px solid va
  <div class="blk"><div class="wrap">
   <h2 data-i18n="how.title">Comment ça marche</h2>
   <div class="grid3">
-   <div class="card step"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><h3 data-i18n="how.1t">1. Trouvez</h3><p data-i18n="how.1">Votre aéroport et une capsule libre.</p></div></div>
-   <div class="card step"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div><h3 data-i18n="how.2t">2. Réservez</h3><p data-i18n="how.2">De 1 h à la nuit, prix total affiché.</p></div></div>
-   <div class="card step"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><div><h3 data-i18n="how.3t">3. Scannez</h3><p data-i18n="how.3">Votre QR ouvre la capsule pendant votre créneau.</p></div></div>
+   <div class="card step"><span class="ic"><svg class="i"><use href="#i-pin"/></svg></span><div><h3 data-i18n="how.1t">1. Choisissez</h3><p data-i18n="how.1">Votre aéroport et votre cabine : ONE ou Capsule.</p></div></div>
+   <div class="card step"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div><h3 data-i18n="how.2t">2. Réservez</h3><p data-i18n="how.2">De 30 min à la nuit, calé sur votre embarquement.</p></div></div>
+   <div class="card step"><span class="ic"><svg class="i"><use href="#i-scan"/></svg></span><div><h3 data-i18n="how.3t">3. Scannez</h3><p data-i18n="how.3">Votre QR ouvre la cabine pendant votre créneau.</p></div></div>
   </div>
  </div></div>
 
- <div class="blk"><div class="wrap">
-  <div class="card cap-feat">
-   <svg viewBox="0 0 320 200" role="img" aria-label="Vue en coupe d'une capsule RIPOSE : matelas surélevé, vitrage, panneaux acoustiques">
-    <rect x="10" y="20" width="300" height="160" rx="26" fill="#EAF4FB" stroke="#163A5F" stroke-width="3"/>
-    <g stroke="#8EC9F0" stroke-width="6" stroke-linecap="round"><path d="M40 40v40M56 40v40M72 40v40"/></g>
-    <rect x="210" y="40" width="80" height="54" rx="10" fill="#163A5F"/><rect x="218" y="48" width="64" height="38" rx="6" fill="#03082F"/>
-    <rect x="30" y="120" width="260" height="26" rx="10" fill="#fff" stroke="#163A5F" stroke-width="2"/>
-    <rect x="30" y="146" width="260" height="22" rx="4" fill="#163A5F"/>
-    <rect x="40" y="108" width="56" height="18" rx="9" fill="#8EC9F0"/>
-    <circle cx="190" cy="66" r="6" fill="#F5B301"/>
-    <g font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="#03082F"><text x="36" y="98">Acoustique</text><text x="214" y="110">Vitrage</text><text x="176" y="58">USB</text></g>
-   </svg>
-   <div>
-    <p class="eyebrow" data-i18n="cap.eye">La capsule</p>
-    <h2 data-i18n="cap.title">2,00 × 1,50 m de calme</h2>
-    <ul class="feat">
-     <li><svg class="i"><use href="#i-bed"/></svg><span data-i18n="cap.f1">Matelas 90 × 180 surélevé</span></li>
-     <li><svg class="i"><use href="#i-moon"/></svg><span data-i18n="cap.f2">Vitrage électrique occultant</span></li>
-     <li><svg class="i"><use href="#i-wave"/></svg><span data-i18n="cap.f3">Panneaux acoustiques</span></li>
-     <li><svg class="i"><use href="#i-plug"/></svg><span data-i18n="cap.f4">Prises USB et éclairage réglable</span></li>
-     <li><svg class="i"><use href="#i-shield"/></svg><span data-i18n="cap.f5">Sortie libre de l'intérieur, toujours</span></li>
-    </ul>
-   </div>
+ <div class="blk" id="cabines"><div class="wrap">
+  <h2 data-i18n="cab.title">Deux cabines, au choix</h2>
+  <p class="note" style="margin:-8px 0 14px" data-i18n="cab.lead">Plans à l'échelle, vus de dessus.</p>
+  <div class="cabs" id="cabins">
+   <article class="card"><h3>RIPOSE ONE — 2 m²</h3><p>2,00 × 1,00 m, fauteuil inclinable « zéro gravité ». Sieste de 30 min à 3 h.</p></article>
+   <article class="card"><h3>RIPOSE Capsule — 3 m²</h3><p>2,00 × 1,50 m, matelas 90 × 180 à plat. De 1 h à une nuit.</p></article>
   </div>
+  <p class="note" style="margin-top:10px"><span data-i18n="cab.safe">Sortie libre de l'intérieur, toujours.</span> <span data-i18n="cab.access">Aucune des deux n'est accessible en fauteuil roulant. Une cabine ACCESS dédiée est à l'étude.</span></p>
  </div></div>
 
  <div class="blk"><div class="wrap">
@@ -397,7 +416,7 @@ textarea.copy{width:100%;min-height:120px;border-radius:12px;border:1px solid va
 <section class="v" id="v-reserver" aria-labelledby="h-book">
  <div class="blk"><div class="wrap">
   <h1 id="h-book" style="font-size:32px" data-i18n="bk.title">Réserver</h1>
-  <div class="stepper" id="stepper" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="stepper" id="stepper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="flow" aria-live="polite"></div>
  </div></div>
 </section>
@@ -439,7 +458,7 @@ textarea.copy{width:100%;min-height:120px;border-radius:12px;border:1px solid va
    <button class="li" type="button" id="pfExport"><svg class="i"><use href="#i-doc"/></svg><span class="grow"><span data-i18n="pf.export">Copier mes données</span><small data-i18n="pf.exportS">Format JSON (droit d'accès RGPD)</small></span></button>
    <button class="li" type="button" id="pfWipe" style="color:var(--bad)"><svg class="i"><use href="#i-trash"/></svg><span class="grow" data-i18n="pf.wipe">Effacer toutes mes données</span></button>
   </div>
-  <p class="note" style="text-align:center">RIPOSE · v1.0.0 (démo)</p>
+  <p class="note" style="text-align:center">RIPOSE · v1.1.0 (démo)</p>
  </div></div>
 </section>
 

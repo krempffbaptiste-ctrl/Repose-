@@ -1,5 +1,5 @@
 /* RIPOSE — service worker : l'app reste utilisable hors ligne (réservations locales, QR). */
-const CACHE = "ripose-v1.0.0";
+const CACHE = "ripose-v1.1.0";
 const SHELL = ["./", "index.html", "app.js", "vendor/qrcode.js", "manifest.webmanifest", "privacy.html",
   "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });

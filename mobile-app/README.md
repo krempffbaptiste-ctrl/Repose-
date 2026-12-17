@@ -1,6 +1,11 @@
 # RIPOSE — application mobile (PWA + iOS + Android)
 
-Application de réservation de capsules de repos en aéroport. Un seul code web (`www/`) sert :
+Application de réservation de cabines de repos en aéroport, avec deux modèles :
+
+- **RIPOSE ONE** : 2,00 × 1,00 m (2 m²), 2,30 m de haut, fauteuil inclinable « zéro gravité ». Sieste de 30 min à 3 h. Dimensions reprises du dossier de préconception (`industrial/`, PDF 03).
+- **RIPOSE Capsule** : 2,00 × 1,50 m (3 m²), matelas 90 × 180 à plat. De 1 h à une nuit.
+
+Un seul code web (`www/`) sert :
 
 - **le site web**, trouvable sur Google (SEO, sitemap, données structurées) ;
 - **l'app installable** (PWA : icône sur l'écran d'accueil, fonctionne hors ligne) ;
@@ -13,7 +18,7 @@ Application de réservation de capsules de repos en aéroport. Un seul code web 
 | Chemin | Rôle |
 |---|---|
 | `www/index.html` | Interface, styles, balises SEO (title, description, Open Graph, hreflang, JSON-LD Organization / WebSite / WebApplication / FAQPage) |
-| `www/app.js` | Logique : parcours de réservation en 4 étapes, réservations locales, QR, compte à rebours, export et effacement RGPD, FR / EN |
+| `www/app.js` | Logique : parcours de réservation en 5 étapes (aéroport, cabine, créneau, place, confirmation), conseil selon l'embarquement, prolongation, réveil lumineux, réservations locales, QR, compte à rebours, export et effacement RGPD, FR / EN. Données et tarifs (hypothèses) en tête de fichier : `CABINS`, `AIRPORTS`, `PRICING` |
 | `www/vendor/qrcode.js` | Générateur de QR (Kazuhiko Arase, licence MIT) |
 | `www/sw.js` | Service worker : fonctionnement hors ligne |
 | `www/manifest.webmanifest` | Manifeste PWA (icônes, raccourcis, captures) |

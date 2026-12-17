@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "RIPOSE — Capsules de repos",
+  "name": "RIPOSE — Cabines de repos",
   "short_name": "RIPOSE",
-  "description": "Réservez une capsule de repos en aéroport en 1 minute. Accès par QR code.",
+  "description": "Réservez une cabine de repos en aéroport : ONE 2 m² dès 30 min ou Capsule 3 m². Accès par QR code.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "/?source=pwa",
@@ -20,7 +20,8 @@
   ],
   "screenshots": [
     { "src": "screenshots/1-accueil.png", "sizes": "1290x2796", "type": "image/png", "form_factor": "narrow", "label": "Accueil" },
-    { "src": "screenshots/3-capsule.png", "sizes": "1290x2796", "type": "image/png", "form_factor": "narrow", "label": "Choix de la capsule" },
+    { "src": "screenshots/7-cabines.png", "sizes": "1290x2796", "type": "image/png", "form_factor": "narrow", "label": "Deux cabines : ONE 2 m² et Capsule 3 m²" },
+    { "src": "screenshots/3-capsule.png", "sizes": "1290x2796", "type": "image/png", "form_factor": "narrow", "label": "Choix de la cabine" },
     { "src": "screenshots/5-qr.png", "sizes": "1290x2796", "type": "image/png", "form_factor": "narrow", "label": "QR code d'accès" }
   ],
   "shortcuts": [

@@ -54,7 +54,11 @@ PWA de démonstration, séparée de la plateforme Next.js, qui sert de site vitr
 
 | Fonction | Statut |
 |---|---|
-| Parcours de réservation (aéroport, jour, heure, durée, plan des capsules, récapitulatif, prix TTC) | Réel côté interface ; sites et disponibilités **fictifs et simulés** |
+| Deux cabines : RIPOSE ONE (2 m², fauteuil inclinable, 30 min à 3 h) et RIPOSE Capsule (3 m², matelas, 1 h à la nuit) | Réel côté interface ; cabines en **préconception** (dossier `industrial/`), tarifs **hypothèses** |
+| Parcours de réservation en 5 étapes (aéroport, cabine, créneau, place, récapitulatif, prix TTC) | Réel côté interface ; sites et disponibilités **fictifs et simulés** |
+| Conseil de durée selon l'heure d'embarquement (marge de 45 min) | Réel |
+| Prolongation de 30 min si la cabine est libre ensuite | Réel en local ; supplément **simulé** |
+| Réveil lumineux 10 min avant la fin | **Simulé** (aucune cabine connectée) |
 | Réservations, compte à rebours, annulation, export et effacement RGPD | Réel, stockage local sur l'appareil uniquement |
 | QR code d'accès | **Simulé** : jeton aléatoire de 128 bits, aucune signature serveur, n'ouvre aucune porte |
 | Paiement | **Simulé** : aucune carte demandée |
