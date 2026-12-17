@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "RIPOSE — Capsules de repos",
+  "short_name": "RIPOSE",
+  "description": "Réservez une capsule de repos en aéroport en 1 minute. Accès par QR code.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#03082F",
+  "theme_color": "#03082F",
+  "categories": ["travel", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "screenshots": [
+    { "src": "screenshots/1-accueil.png", "sizes": "1290x2796", "type": "image/png", "form_factor": "narrow", "label": "Accueil" },
+    { "src": "screenshots/3-capsule.png", "sizes": "1290x2796", "type": "image/png", "form_factor": "narrow", "label": "Choix de la capsule" },
+    { "src": "screenshots/5-qr.png", "sizes": "1290x2796", "type": "image/png", "form_factor": "narrow", "label": "QR code d'accès" }
+  ],
+  "shortcuts": [
+    { "name": "Réserver", "url": "/#reserver", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mes réservations", "url": "/#reservations", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

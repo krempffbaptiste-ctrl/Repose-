@@ -1,0 +1,8 @@
+{
+  "appId": "ai.ripose.app",
+  "appName": "RIPOSE",
+  "webDir": "www",
+  "backgroundColor": "#03082F",
+  "ios": { "contentInset": "never", "backgroundColor": "#03082F" },
+  "android": { "backgroundColor": "#03082F" }
+}

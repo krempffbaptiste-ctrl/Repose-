@@ -47,3 +47,17 @@ This file mirrors `src/lib/features.ts`, which is the single source of truth. Th
 - **Real:** implemented end to end against the database, with server-side authorization. It may still use fictitious demo data.
 - **Simulated:** the business logic is real, but the external effect (payment capture, email delivery, door unlock, external AI) goes through a sandbox or simulation adapter. The UI shows a `SimulationBadge`.
 - **Planned:** not available. The UI shows it as “Bientôt disponible” / “Coming soon” and never as a working button.
+
+## Application mobile autonome (`mobile-app/`)
+
+PWA de démonstration, séparée de la plateforme Next.js, qui sert de site vitrine indexable et de base pour les apps iOS et Android (Capacitor). Elle ne parle encore à aucun serveur.
+
+| Fonction | Statut |
+|---|---|
+| Parcours de réservation (aéroport, jour, heure, durée, plan des capsules, récapitulatif, prix TTC) | Réel côté interface ; sites et disponibilités **fictifs et simulés** |
+| Réservations, compte à rebours, annulation, export et effacement RGPD | Réel, stockage local sur l'appareil uniquement |
+| QR code d'accès | **Simulé** : jeton aléatoire de 128 bits, aucune signature serveur, n'ouvre aucune porte |
+| Paiement | **Simulé** : aucune carte demandée |
+| Ouverture de la capsule | **Simulée**, active seulement pendant le créneau |
+| Ajout au calendrier (.ics), partage, installation PWA, hors ligne, FR / EN | Réel |
+| Compte et connexion, paiement réel, notifications de rappel | Prévu, affiché « Bientôt disponible » |
