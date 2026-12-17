@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRIS VISION AI</title>
+<meta name="claude:search" content="Page de présentation d'IRIS VISION AI, une plateforme d'analyse photo qui tourne en local : détection d'objets, mesures photographiques, OCR, comparaison et annotations éditables. On y voit des captures du studio, l'état réel de chaque fonction, des résultats de benchmarks synthétiques et les commandes pour lancer l'application. Fond noir profond, bleu électrique et cyan, comme une fiche produit de logiciel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#03050b;--band:#070b16;--card:#0b1122;--line:#1a2440;--ink:#f2f5fb;--mut:#9aa6c2;--blue:#2f7bff;--cyan:#22d3ee;--warn:#f5b54a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,64px);font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:600;margin-bottom:12px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--cyan)}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.alt{background:var(--band);border-block:1px solid var(--line)}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:rgba(3,5,11,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:600 16px "Inter Tight";letter-spacing:.08em;white-space:nowrap}
+.scroll{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
+.scroll a{flex:none;color:var(--mut);text-decoration:none;font-size:15px;padding:8px 0}
+.scroll a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:clamp(18px,2vw,21px);color:#cfd7ea;margin:18px 0 22px}
+.tag{color:var(--cyan);font:500 18px "Inter Tight";margin-bottom:14px}
+.shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(47,123,255,.55)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.note{border-left:3px solid var(--warn);background:#1a1407;padding:12px 16px;border-radius:0 10px 10px 0;font-size:15px;color:#f0dcb4;margin-top:22px;max-width:70ch}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.col{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.col h3{display:flex;align-items:center;gap:10px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.col ul{margin:10px 0 0;padding-left:18px;color:#cfd7ea;font-size:15px}
+.col li{margin:4px 0}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-top:22px}
+.gal figure{flex:0 0 min(860px,88%);scroll-snap-align:start;margin:0}
+.gal figure.ph{flex-basis:min(230px,60%)}
+.gal figcaption{margin-top:10px;color:var(--mut);font-size:15px}
+.gal figcaption b{color:var(--ink);font-weight:600}
+.ctl{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ctl .row{margin:0}
+.eng{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:24px}
+.eng div{background:var(--bg);padding:18px}
+.eng small{display:block;color:var(--cyan);font-size:13px;margin-bottom:4px}
+.eng p{font-size:15px;color:#cfd7ea;margin:0}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:26px 0}
+.kpi div{border-top:2px solid var(--blue);padding-top:12px}
+.kpi strong{display:block;font:600 clamp(30px,4vw,46px)/1 "Inter Tight";color:#fff}
+.kpi span{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.bars{display:grid;gap:10px;margin-top:10px;max-width:760px}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--blue)}
+.bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+pre{background:#060a15;border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#d6def0;margin:0}
+.code{position:relative;margin-top:12px}
+.code button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;cursor:pointer}
+code{overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.status{grid-template-columns:minmax(0,1fr)}.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.bar{grid-template-columns:92px minmax(0,1fr) 58px;font-size:14px}nav .scroll{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#2f7bff" stroke-width="2"/><circle cx="16" cy="16" r="7" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="16" cy="16" r="2.6" fill="#fff"/></svg>IRIS VISION</div>
+  <div class="scroll">
+    <a href="#statut">État réel</a><a href="#studio">Studio</a><a href="#moteurs">Moteurs</a><a href="#mesures">Mesures</a><a href="#lancer">Lancer</a>
+  </div>
+</div></nav>
+
+<header class="band"><div class="in hero">
+  <div>
+    <div class="tag">See beyond the image.</div>
+    <h1>IRIS VISION AI</h1>
+    <p class="lead">Analyse photo qui tourne sur votre machine : objets, pose, texte, qualité de prise de vue, différences avec une référence. Chaque résultat devient une annotation éditable posée sur un calque séparé. L'original n'est jamais modifié.</p>
+    <div class="pills">
+      <span class="pill">YOLOX-S</span><span class="pill">BlazePose</span><span class="pill">Tesseract fra+eng</span><span class="pill">OpenCV</span><span class="pill">FastAPI + Next.js</span>
+    </div>
+    <div class="row" style="margin-top:22px">
+      <a class="btn" href="#lancer">Lancer en local</a>
+      <a class="btn ghost" href="#studio">Voir le studio</a>
+    </div>
+  </div>
+  <figure class="shot" style="margin:0"><img src="img/studio.webp" width="1400" height="875" alt="Studio IRIS : photo d'un bus avec boîtes « bus » et « personne », contours et panneau de mesures photographiques"></figure>
+</div>
+<div class="in"><p class="note">Cette page est une vitrine, pas l'application. IRIS a besoin de son serveur d'analyse (Python) : elle tourne en local ou avec Docker depuis le dossier <code>iris/</code> de la branche <code>claude/magical-curie-w2th39</code>. Les captures viennent d'une session de test locale. Aucun résultat n'est simulé.</p></div>
+</header>
+
+<section class="band alt" id="statut"><div class="in">
+  <h2>Ce qui marche aujourd'hui, et ce qui ne marche pas encore</h2>
+  <p class="mut">Les moteurs locaux fonctionnent sans clé ni réseau. L'IA cloud reste éteinte tant qu'il n'y a ni clé ni consentement de l'utilisateur ; le studio indique alors quels moteurs ont été ignorés et pourquoi.</p>
+  <div class="status" id="cols"></div>
+</div></section>
+
+<section class="band" id="studio"><div class="in">
+  <div class="ctl">
+    <h2 style="margin:0">Le studio en images</h2>
+    <div class="row"><button class="btn ghost" id="prev" aria-label="Capture précédente">←</button><button class="btn ghost" id="next" aria-label="Capture suivante">→</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="Captures du studio"></div>
+</div></section>
+
+<section class="band alt" id="moteurs"><div class="in">
+  <h2>Dix modes, un orchestrateur</h2>
+  <p class="mut">Chaque mode choisit ses moteurs. Une annotation porte toujours sa méthode, son score et ses limites ; les coordonnées sont normalisées pour survivre au zoom et à la rotation.</p>
+  <div class="eng" id="eng"></div>
+</div></section>
+
+<section class="band" id="mesures"><div class="in">
+  <h2>Mesuré sur images synthétiques, pas sur un classement public</h2>
+  <p class="mut">Le script <code>python -m eval.run_benchmarks</code> génère des images contrôlées (flou, bruit, gain, rotation, JPEG) et compare la sortie à la vérité connue. Ces chiffres décrivent le comportement des moteurs ; ils ne prétendent pas à l'état de l'art.</p>
+  <div class="kpi" id="kpi"></div>
+  <div class="two">
+    <div>
+      <h3>Latence médiane par moteur</h3>
+      <p class="mut sm">CPU 4 cœurs, image 1600×1067, en millisecondes.</p>
+      <div class="bars" id="lat"></div>
+    </div>
+    <div>
+      <h3>OCR selon les dégradations</h3>
+      <p class="mut sm">Taux d'erreur par caractère, page FR/EN de 6 lignes.</p>
+      <div class="bars" id="ocr"></div>
+    </div>
+  </div>
+  <p class="mut sm" style="margin-top:22px">Points faibles connus : la détection de changements retrouve 69 % des défauts (IoU ≥ 0,3) ; le bruit est surestimé d'environ 16 %. Tout est dans <code>docs/PERFORMANCE_REPORT.md</code> et <code>docs/LIMITATIONS.md</code>.</p>
+</div></section>
+
+<section class="band alt" id="lancer"><div class="in two">
+  <div>
+    <h2>Lancer IRIS</h2>
+    <p>Sans Docker, il faut Python 3.12 ou plus, Node 20 ou plus et Tesseract. L'API écoute sur le port 8000, l'interface sur le port 3000.</p>
+    <div class="code"><button data-c="c1">Copier</button><pre id="c1">cd iris/backend
+python -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements.txt -r requirements-dev.txt
+python scripts/download_models.py
+uvicorn iris.main:app --port 8000
+
+# second terminal
+cd iris/frontend
+npm install &amp;&amp; npm run dev</pre></div>
+  </div>
+  <div>
+    <h3 style="margin-top:6px">Avec Docker (PostgreSQL et HTTPS)</h3>
+    <div class="code"><button data-c="c2">Copier</button><pre id="c2">cd iris
+cp .env.example .env   # POSTGRES_PASSWORD, IRIS_SECRET_KEY
+docker compose up --build</pre></div>
+    <h3 style="margin-top:26px">Activer l'IA cloud (facultatif)</h3>
+    <p class="sm">Ajoutez <code>IRIS_ANTHROPIC_API_KEY</code> dans <code>.env</code>, puis chaque utilisateur l'active dans Paramètres → Confidentialité. Sans cela, rien n'est envoyé hors de la machine.</p>
+    <p class="sm mut">Les images Docker n'ont pas pu être construites dans l'environnement de développement ; la configuration est validée et chaque service a été testé séparément.</p>
+  </div>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in">
+  IRIS VISION AI, sous-projet du dépôt RIPOSE. Pas de reconnaissance d'identité, pas d'inférence de caractéristiques sensibles, pas d'entraînement sur vos photos. Paiements désactivés ; les offres affichées sont des hypothèses.
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cols=[
+ ['Fonctionne en local','#22d3ee',['Import JPEG, PNG, WebP, jusqu\'à 20 fichiers ; retrait GPS et EXIF','Mesures photo : exposition, netteté, bruit, horizon, composition, histogrammes','Objets (80 classes COCO), contours, pose 33 points','Texte Tesseract avec confiance par mot','Comparaison A/B, défauts par rapport à une référence, comptage calibré','12 types d\'annotations éditables, calques, avant/après','Exports PNG annoté, JSON, rapport HTML ; interface FR/EN et mobile']],
+ ['Avec clé API et consentement','#2f7bff',['Compréhension de scène et matériaux','Assistant en langage naturel (sinon : assistant local par calcul)','Traduction du texte détecté','Mode Explorer : lieux possibles, toujours présentés comme incertains']],
+ ['Bientôt disponible','#f5b54a',['Vidéo, réalité augmentée, appli mobile native','Rapport PDF côté serveur','Recherche sémantique, segmentation SAM, profondeur','OCR de tableaux et d\'écriture manuscrite','Projets partagés, clés d\'API publiques','Paiements (désactivés)']]
+];
+document.getElementById('cols').innerHTML=cols.map(([t,c,l])=>`<div class="col"><h3><span class="dot" style="background:${c}"></span>${esc(t)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const shots=[
+ ['studio','Analyse générale','boîtes, contours et mesures photo ; les moteurs non lancés sont listés avec leur raison.',1400,875],
+ ['assistant','Assistant de zone','une question sur une région sélectionnée, réponse calculée localement.',1400,875],
+ ['compare','Comparateur','deux images, carte des différences, SSIM et métriques côte à côte.',1400,1074],
+ ['industry','IRIS Industry','défauts repérés par rapport à une image de référence recalée.',1400,875],
+ ['before-after','Avant / après','le calque d\'annotations se retire pour voir l\'original intact.',1400,875],
+ ['library','Bibliothèque','recherche, projets et import multiple.',1400,875],
+ ['settings','Paramètres','confidentialité, rétention, IA cloud grisée tant qu\'elle n\'est pas configurée.',1400,961],
+ ['mobile','Mobile','le studio sur un écran de 390 px.',390,844]
+];
+const gal=document.getElementById('gal');
+gal.innerHTML=shots.map(([f,t,d,w,h])=>`<figure class="${w<500?'ph':''}"><div class="shot"><img src="img/${f}.webp" width="${w}" height="${h}" loading="lazy" alt="${esc(t)}"></div><figcaption><b>${esc(t)}</b> : ${esc(d)}</figcaption></figure>`).join('');
+const go=d=>{const f=[...gal.children],x=gal.scrollLeft;let i=f.findIndex(e=>e.offsetLeft-gal.offsetLeft>=x-4);if(i<0)i=0;const n=f[Math.max(0,Math.min(f.length-1,i+d))];gal.scrollTo({left:n.offsetLeft-gal.offsetLeft,behavior:'smooth'})};
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(1)}if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}});
+
+const eng=[
+ ['Recognition','Objets, contours, relations spatiales'],
+ ['Photography','Exposition, netteté, bruit, horizon, palette, conseils'],
+ ['Architecture','Lignes, verticales, point de fuite, symétrie'],
+ ['Sport','Pose 33 points, angles articulaires 2D, inclinaison'],
+ ['Business','Texte, objets, comptage pour inventaires et vitrines'],
+ ['Industry','Différences avec une référence, recalage, SSIM'],
+ ['Text','OCR fra+eng, mots incertains signalés'],
+ ['Explorer','EXIF et indices locaux ; lieux possibles avec clé'],
+ ['Science','Comptage, aires calibrées, seuillage d\'Otsu'],
+ ['Analyse générale','La combinaison par défaut des moteurs locaux']
+];
+document.getElementById('eng').innerHTML=eng.map(([n,d])=>`<div><small>IRIS</small><h3>${esc(n)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const kpi=[['12 / 12','inclinaisons d\'horizon trouvées, erreur moyenne 0,12°'],['100 %','netteté décroissante avec le flou, sur 6 scènes'],['1,1 %','erreur caractère OCR sur page nette'],['0','erreur de comptage, de 5 à 100 objets']];
+document.getElementById('kpi').innerHTML=kpi.map(([v,l])=>`<div><strong>${esc(v)}</strong><span>${esc(l)}</span></div>`).join('');
+
+const bars=(id,rows,max,fmt)=>{document.getElementById(id).innerHTML=rows.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><i style="width:${Math.max(1,v/max*100)}%"></i><b>${esc(fmt(v))}</b></div>`).join('')};
+bars('lat',[['OCR',314],['Photographie',282],['Changements',245],['Détection',192],['Science',23],['Segmentation',12]],320,v=>v+' ms');
+bars('ocr',[['Net',1.11],['Flou σ 1,5',1.11],['Bruit σ 25',0],['JPEG q15',0.74],['Rotation 3°',0.37],['Réduit ×0,5',0.74],['Faible contraste',1.48],['Sombre',1.11]],1.6,v=>v.toFixed(2).replace('.',',')+' %');
+
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById(b.dataset.c).textContent);b.textContent='Copié'}catch(e){b.textContent='Copie refusée'}setTimeout(()=>b.textContent='Copier',1600)}));
+}
+</script>
+</body>
+</html>
