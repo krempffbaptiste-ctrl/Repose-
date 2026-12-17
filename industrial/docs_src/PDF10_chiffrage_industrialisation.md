@@ -47,6 +47,8 @@ Ce document chiffre de façon préliminaire les cabines RIPOSE (§39), l'organis
 ## RIPOSE RECOVERY
 {{T:cost_RECOVERY}}
 
+RECOVERY dépasse 2,55 m de large : elle est **livrée en modules et assemblée sur site** (PDF 09). Les frais de site sont donc détaillés poste par poste, pour un total de {{V:f0(sum(calc.site_costs(M['RECOVERY']).values()))}} € HT : démontage après essais usine, transport, assemblage par {{V:calc.SITE_ASSEMBLY['RECOVERY']['crew']}} monteurs, déplacement, levage, raccordement, essais SAT et mise en service frigorifique. Taux monteur en déplacement : {{V:f0(calc.SITE_RATE)}} €/h (hypothèse). Ces durées sont à mesurer lors du premier montage.
+
 ## Justification des budgets des versions climatiques
 
 Le coût de revient standard des versions SNOW/COOL/MOUNTAIN (≈ 27 k€) est **près de deux fois** celui de la ONE (≈ 14,4 k€). Cet écart s'explique :
@@ -221,7 +223,7 @@ Conclusions :
 # Hypothèses retenues
 
 - Prix unitaires indicatifs de petite série (10–50 u.), sans consultation fournisseur ; taux horaire de 55 €/h.
-- Temps de gamme série : ONE 45 h, SNOW 78 h, COOL 74 h, MOUNTAIN 80 h, ACCESS 85 h, RECOVERY {{V:calc.LAB_H['RECOVERY']}} h (dont 6 h d'intégration de la PAC gainable).
+- Temps de gamme série : ONE 45 h, SNOW 78 h, COOL 74 h, MOUNTAIN 80 h, ACCESS 85 h, RECOVERY {{V:calc.LAB_H['RECOVERY']}} h (dont 6 h d'intégration de la PAC gainable ; montage d'essai complet en usine, l'assemblage sur site étant compté à part dans les frais de site).
 - Amortissements : outillage 50 u., logiciel (60 k€) 200 u., études (40 k€) 50 u.
 - TCO : nettoyage 6 × 10 min/j à 32 €/h ; électricité 0,20 €/kWh ; exploitation 365 j/an.
 - Courbe d'apprentissage à 85 %.

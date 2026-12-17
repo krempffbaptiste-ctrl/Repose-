@@ -138,6 +138,7 @@ Optimisation à étudier : les parois W-IN (HPL compact 8 + 6 mm) représentent 
 |:--|:--|:--|:--|
 | Bâtiment (aéroport, gare, université, entreprise) | Repérage, réception de la dalle (portance, planéité), positionnement, réglage des pieds, raccordements, mise en service, SAT | 230 V dédié (16 A), réseau Ethernet/VLAN ou 4G, liaison éventuelle au SSI du site | ONE : 0,5 jour à 2 personnes (à mesurer) |
 | Station de ski / extérieur | Étude de site, fondations ou plots, ancrages, grutage, mise à niveau, étanchéité des passages, raccordements, mise en service, SAT | 230 V 32 A ou 400 V tri selon modèle, réseau, évacuation des condensats et de l'eau de fonte | SNOW : 1 jour à 3 personnes + grue (à mesurer) |
+| Salle collective livrée en modules (RECOVERY) | Réception de la dalle, pose et réglage des 2 demi-châssis, jonction et boulonnage, pose des parois et de la toiture en panneaux, joints et étanchéité, pose du mobilier, raccordements, unité extérieure PAC, mise en service, SAT | 230 V dédié (puissance ≈ {{V:f1(calc.power_budget(M['RECOVERY'])['P_max']/1000)}} kW), réseau, liaisons frigorifiques vers l'unité extérieure, SSI | {{V:f1(calc.SITE_ASSEMBLY['RECOVERY']['days'])}} jours à {{V:calc.SITE_ASSEMBLY['RECOVERY']['crew']}} monteurs + {{V:calc.SITE_ASSEMBLY['RECOVERY']['sat_days']}} jour de mise en service (à mesurer) |
 
 ## Stockage et reconditionnement
 
@@ -193,7 +194,7 @@ Lecture : la cabine extérieure posée sans ancrage n'a plus de marge au renvers
 | P09-03 | Dimensionnement et essai des points de levage et fourreaux | Ingénieur structure | À valider par un spécialiste |
 | P09-04 | Make-or-buy des panneaux et du châssis (voir PDF 10) | BEC | À valider par BEC |
 | P09-05 | Gabarit routier des modèles extérieurs selon le plateau du transporteur | Transporteur + BEC | À valider par BEC |
-| P09-06 | Livraison en modules d'ACCESS et RECOVERY : interfaces d'assemblage sur site | BEC | Non résolue |
+| P09-06 | Livraison en modules d'ACCESS et RECOVERY : interfaces d'assemblage sur site (RECOVERY chiffrée en hypothèse, PDF 10) | BEC | Non résolue |
 | P09-07 | Étude de site type (géotechnique, neige, vent, risques naturels) pour la première station | Exploitant + bureaux d'études | Non résolue |
 | P09-08 | Procédures d'essais sous tension et de provisionnement sécurisé | BEC + RIPOSE | À valider par BEC |
 | P09-09 | Allègement des parois W-IN (masse ONE) | RIPOSE + BEC | Hypothèse |
