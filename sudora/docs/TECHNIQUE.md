@@ -40,3 +40,14 @@ Un compte récent a accès aux événements et à ses projets. L’annuaire, la 
 ## Sécurité
 
 Vérification de l’origine, validation zod, taille des requêtes bornée, en-têtes CSP et HSTS. La CSP autorise les scripts en ligne, nécessaires aux pages pré-générées de Next. **Il n’y a pas de limitation de débit applicative** : à activer chez l’hébergeur avant l’ouverture des formulaires.
+
+## Comptes réels de l’agence
+
+- **Actions** : `src/club/agency/actions.ts` nomme chaque action. En démonstration elle modifie l’état du navigateur ; avec les comptes, `POST /api/agency` la reçoit sous la forme `[nom, arguments]`.
+- **Trois barrières** : forme et rôle (`src/server/agency.ts`), règles métier rejouées sur l’état lu en base, puis droits PostgreSQL sous l’identité de la personne. Aucune écriture de l’agence n’utilise la clé de service, sauf les formulaires publics et la connexion.
+- **Lecture** : `GET /api/agency` renvoie à chacun son seul périmètre. Le client ne reçoit ni coût, ni marge, ni commission, ni motif de perte ; le prestataire ne reçoit ni nom de client, ni prix de vente. La page se met à jour au retour sur l’onglet et toutes les 45 secondes.
+- **Connexion** : code par e-mail, une demande par minute et cinq par heure, dix essais par heure et par adresse. Réponse identique pour une adresse inconnue. Cookies `HttpOnly`. À la première connexion, tout mot de passe antérieur est neutralisé avant de relier le compte aux fiches portant cette adresse.
+- **Documents** : 3 par demande, 400 Ko chacun, en base, servis en téléchargement.
+- **Limite connue** : l’état complet est relu à chaque action. C’est adapté à quelques milliers de fiches ; au-delà, charger par écran.
+
+`scripts/e2e-accounts.mjs` joue le parcours à trois personnes. Il exige une pile Supabase locale (`supabase start`), un administrateur nommé en SQL et une boîte e-mail de test désignée par `RESEND_API_URL`, qui écrit chaque message sur une ligne JSON du fichier `MAILS`. Il refuse toute adresse autre que `localhost`.

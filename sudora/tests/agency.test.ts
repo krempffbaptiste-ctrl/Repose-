@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { accept, answerInvite, blankControls, blockers, control, deliver, discuss, draft as rawDraft, eraseCompany, invite, issue, late, matches, metrics, missingChecks, move, post, present, priceFor, providerInvoice, request, review, schedule, send, settleInvoice, shares, start, submitProof, totals, validate, verified, withdraw } from "../src/club/agency/engine";
-import { empty } from "../src/club/agency/store";
+import { empty } from "../src/club/agency/empty";
 import type { Agency, Model, Provider } from "../src/club/agency/types";
 /** Un devis part sans périmètre : l’équipe le rédige. */
 const draft: typeof rawDraft = (...a) => { const q = rawDraft(...a); expect(q.scope).toBe(""); q.scope = "Périmètre rédigé pour ce test, livrables compris."; return q; };

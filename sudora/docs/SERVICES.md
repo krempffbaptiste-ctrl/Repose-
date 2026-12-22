@@ -8,12 +8,12 @@
 | Le CRM existant suit des lieux partenaires, pas des ventes | Inadapté aux devis et aux marges : CRM distinct pour l’agence |
 | Les données du club sont fictives et expirent après 14 jours | L’agence a son propre stockage, vide au départ, sans expiration |
 | Identité, composants, droits d’accès et tests sont réutilisables | Repris pour les trois nouvelles interfaces |
-| Aucun compte réel n’est encore branché | Priorité de la prochaine étape |
+| Comptes réels de l’agence | Écrits et testés en local ; à ouvrir avec un projet Supabase |
 
 ## Plan technique
 
 1. **Fait.** Règles métier testées (`src/club/agency/engine.ts`), trois interfaces, tables et droits (`0003_agency.sql`), formulaires publics, recherche au registre officiel.
-2. **À faire.** Comptes réels, écrans branchés sur la base, fichiers privés.
+2. **Fait, à ouvrir.** Comptes réels, écrans branchés sur la base, documents privés des demandes. Reste à créer les services (voir MISE_EN_SERVICE).
 3. **Ensuite.** Signature et facturation électroniques, e-mails transactionnels, rappels automatiques à l’équipe.
 
 ## Plan commercial (propositions à valider)
@@ -47,5 +47,5 @@ Un mandat payé par le client exclut toute rémunération du prestataire. Ces ca
 
 ## Limites actuelles
 
-- Les données restent dans un seul navigateur : le client, le prestataire et l’équipe ne peuvent pas encore travailler chacun sur leur appareil.
+- Tant que les comptes ne sont pas ouverts, les données restent dans un seul navigateur : le client, le prestataire et l’équipe ne travaillent pas encore chacun sur leur appareil.
 - La vérification des prestataires est humaine. Aucun service externe n’est interrogé automatiquement pour les attestations.

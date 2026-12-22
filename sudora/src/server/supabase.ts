@@ -2,13 +2,17 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
-import { need } from "./env";
+import { need, siteUrl } from "./env";
 import { HttpError } from "./http";
 /** Client de service : contourne RLS. Réservé aux webhooks, aux formulaires publics validés et aux actions déjà autorisées. */
 export const service = () => createClient(need("NEXT_PUBLIC_SUPABASE_URL"), need("SUPABASE_SERVICE_ROLE_KEY"), { auth: { persistSession: false } });
+/** Client sous l’identité de la personne connectée. Le cookie de session n’est jamais lisible par le code de la page. */
+export async function session() {
+  const jar = await cookies(), secure = siteUrl().startsWith("https:");
+  return createServerClient(need("NEXT_PUBLIC_SUPABASE_URL"), need("NEXT_PUBLIC_SUPABASE_ANON_KEY"), { cookies: { getAll: () => jar.getAll(), setAll: (l) => { for (const c of l) jar.set(c.name, c.value, { ...c.options, httpOnly: true, sameSite: "lax", secure }); } } });
+}
 export async function requireUser() {
-  const jar = await cookies();
-  const db = createServerClient(need("NEXT_PUBLIC_SUPABASE_URL"), need("NEXT_PUBLIC_SUPABASE_ANON_KEY"), { cookies: { getAll: () => jar.getAll(), setAll: (l) => { for (const c of l) jar.set(c.name, c.value, c.options); } } });
+  const db = await session();
   const { data } = await db.auth.getUser(); if (!data.user) throw new HttpError(401, "Connectez-vous pour continuer.");
   return { user: data.user, db };
 }

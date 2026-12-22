@@ -4,9 +4,9 @@ import { siteUrl, Unconfigured } from "./env";
 export class HttpError extends Error { constructor(public status: number, message: string) { super(message); } }
 export const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 /** Lecture bornée et validée d’un corps JSON envoyé par notre propre site. */
-export async function body<T extends z.ZodType>(req: Request, schema: T): Promise<z.infer<T>> {
+export async function body<T extends z.ZodType>(req: Request, schema: T, max = 10_000): Promise<z.infer<T>> {
   if (req.headers.get("origin") !== new URL(siteUrl()).origin) throw new HttpError(403, "Origine refusée.");
-  const text = await req.text(); if (text.length > 10_000) throw new HttpError(413, "Demande trop volumineuse.");
+  const text = await req.text(); if (text.length > max) throw new HttpError(413, "Demande trop volumineuse.");
   let data: unknown; try { data = JSON.parse(text); } catch { throw new HttpError(400, "Format invalide."); }
   const r = schema.safeParse(data); if (!r.success) throw new HttpError(422, "Certains champs sont incorrects."); return r.data;
 }

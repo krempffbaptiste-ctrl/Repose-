@@ -6,10 +6,11 @@ export type Model = "soustraitance" | "apport" | "mandat";
 export type Trigger = "signature" | "livraison" | "encaissement";
 export type Role = "client" | "provider" | "admin";
 
-export interface Doc { name: string; size: number; data: string }
+/** `id` : document conservé sur le serveur, `data` est alors vide. */
+export interface Doc { name: string; size: number; data: string; id?: string }
 export interface Log { at: string; body: string }
 export interface Company { id: string; name: string; siren: string; sector: string; city: string; country: string; size: string; website: string; source: string; notes: string; at: string; optOut?: string }
-export interface Contact { id: string; companyId: string; name: string; role: string; email: string; phone: string; decision: boolean; optOut?: string }
+export interface Contact { id: string; companyId: string; name: string; role: string; email: string; phone: string; decision: boolean; optOut?: string; portal?: boolean }
 export interface Deal {
   id: string; companyId: string; contactId: string; dept: DeptId; title: string; problem: string; goal: string; budgetCents: number; deadline: string; docs: Doc[];
   stage: Stage; origin: "demande" | "prospection" | "recommandation" | "evenement"; lost?: string; closedAt?: string; log: Log[]; at: string;

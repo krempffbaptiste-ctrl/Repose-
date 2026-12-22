@@ -2,7 +2,7 @@
 
 ## Étape 1 : site et préinscriptions
 
-1. Créer un projet Supabase (région UE) et appliquer, dans l’ordre, `0001_sudora.sql`, `0002_divisions.sql` puis `0003_agency.sql` (dossier `supabase/migrations/`).
+1. Créer un projet Supabase (région UE) et appliquer, dans l’ordre, `0001_sudora.sql`, `0002_divisions.sql`, `0003_agency.sql` puis `0004_agency_accounts.sql` (dossier `supabase/migrations/`).
 2. Créer un compte Resend et vérifier le domaine d’envoi.
 3. Renseigner les variables de `.env.example`, avec `NEXT_PUBLIC_APP_MODE=live`.
 4. Compléter et faire valider les mentions légales et la politique de confidentialité.
@@ -22,12 +22,23 @@
 
 ## Étape 3 : SUDORA Business Services
 
-En mode `live`, les demandes et les candidatures arrivent en base et par e-mail (`ADMIN_EMAIL`). Le back-office reste fermé tant qu’il n’est pas branché.
+Les demandes et les candidatures arrivent en base et par e-mail (`ADMIN_EMAIL`) dès l’étape 1. Les espaces client, prestataire et le back-office s’ouvrent avec les comptes ci-dessous.
+
+### Ouvrir les comptes
+
+1. Dans Supabase, *Authentication* : garder l’e-mail comme seul moyen de connexion, **désactiver l’inscription libre**, code de 6 à 10 chiffres. Le site envoie les codes lui-même, par Resend.
+2. Créer le compte du premier administrateur (*Users*, *Add user*), puis le nommer dans l’éditeur SQL en remplaçant l’adresse :
+   `insert into admin_users (user_id, role) select id, 'owner' from users where email = 'adresse@du-fondateur';`
+3. Mettre `NEXT_PUBLIC_SERVICES_ACCOUNTS=open`, reconstruire et redéployer. La valeur est lue à la construction du site.
+4. Refaire un parcours complet avec trois adresses à vous : demande, proposition, devis, mission, facture. Effacer ensuite ces essais avant le premier vrai client.
+5. Vérifier que les sauvegardes de la base sont actives dans l’offre Supabase choisie.
+
+Une personne qui dépose une demande ou une candidature peut se connecter avec son adresse. Pour un contact saisi par l’équipe, ouvrir son accès depuis la fiche de l’entreprise.
+
+### Avant le premier contrat
 
 1. Faire rédiger par un avocat les trois contrats : sous-traitance (dont l’agrément du sous-traitant par le client), apport d’affaires, mandat.
 2. Faire confirmer par un comptable la TVA selon le client, le pays et le cadre retenu.
 3. Souscrire une assurance de responsabilité professionnelle avant le premier contrat de sous-traitance.
-4. Relier les comptes : `agency_contacts.user_id` et `agency_providers.user_id`, après vérification de l’adresse e-mail.
-5. Brancher les écrans sur les tables `agency_*` et les fonctions `answer_invite`, `send_quote`, `accept_quote`, `start_mission`, `issue_invoice`, etc.
-6. Créer un espace de fichiers privé pour les pièces jointes et les attestations.
-7. Choisir un service de signature électronique et une plateforme agréée de facturation électronique.
+4. Choisir un service de signature électronique et une plateforme agréée de facturation électronique.
+5. Prévoir un dépôt sécurisé des attestations : le prestataire indique aujourd’hui le document transmis, il ne le téléverse pas.

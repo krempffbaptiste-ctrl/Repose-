@@ -16,7 +16,7 @@
 | Témoignages | Aucun inventé ; écrits par les membres, relus avant publication | Table et droits testés | Brancher les écrans |
 | Espace partenaire | Simulé | Droits testés | Brancher les écrans |
 | Services : site, douze pôles, demande, candidature prestataire | Fonctionne, sans faux client ni faux prestataire | **Écrans branchés sur l’API** en mode `live` | Tester avec un vrai projet Supabase et Resend |
-| Services : espaces client et prestataire, back-office, CRM, devis, missions | **Fonctionne pour de vrai dans un navigateur, sur un seul appareil** ; données jamais partagées | Tables, droits et fonctions testés (`0003_agency.sql`) | Authentification, brancher les écrans, stockage de fichiers |
+| Services : espaces client et prestataire, back-office, CRM, devis, missions | **Fonctionne pour de vrai dans un navigateur, sur un seul appareil** ; données jamais partagées | **Comptes et écrans branchés**, testés à trois personnes sur une pile Supabase locale ; fermés par défaut (`NEXT_PUBLIC_SERVICES_ACCOUNTS`) | Créer le projet Supabase et le compte Resend, premier administrateur, essai réel |
 | Recherche d’entreprises | Réelle dans la version hébergée (Annuaire des entreprises de l’État), absente de l’artefact | Route `/api/services/companies` | Limitation de débit |
 | Accord sur devis, factures de l’agence | Suivi interne, **sans valeur juridique ni comptable** | Fonctions testées | Signature électronique, facturation électronique par plateforme agréée |
 | Contrôle des prestataires | Saisie humaine avec preuve et date ; jamais automatique | Fonction réservée à l’équipe | Dépôt sécurisé des attestations |
@@ -26,7 +26,7 @@
 ## Les deux modes
 
 - `demo` (défaut) : tout est fictif, reste dans le navigateur et n’est pas indexé par les moteurs.
-- `live` : les contenus fictifs disparaissent, les formulaires de préinscription et de candidature écrivent dans Supabase. Adhésion, connexion, espaces membre, partenaire, client et prestataire, administration et back-office de l’agence affichent « bientôt » : ils sont fermés tant qu’ils ne sont pas branchés.
+- `live` : les contenus fictifs disparaissent, les formulaires de préinscription et de candidature écrivent dans Supabase. Adhésion, connexion, espaces membre et partenaire, administration du club affichent « bientôt » : ils ne sont pas branchés. Les espaces client, prestataire et le back-office de l’agence s’ouvrent avec `NEXT_PUBLIC_SERVICES_ACCOUNTS=open`.
 
 ## Hypothèses à confirmer
 
