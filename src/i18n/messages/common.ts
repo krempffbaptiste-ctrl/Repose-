@@ -5,12 +5,14 @@ export default defineMessages({
     brand: { slogan: "EXPERIENCE YOUR BEST SLEEP!", signature: "Rest. Work. Move. Live.", founder: "Founded by Baptiste Krempff" },
     offline: { title: "You are offline", text: "Reconnect to book or refresh your access code. Exiting any RIPOSE space never depends on the app or the network: doors always open from the inside. On site, reception can help you." },
     nav: {
-      home: "Home", explore: "Explore", book: "Book", myAccess: "My access", profile: "Profile", universes: "Universes",
+      home: "Home", explore: "Explore", book: "Book", myAccess: "My access", profile: "Profile",
       pass: "RIPOSE PASS", ai: "RIPOSE AI", business: "Business", login: "Sign in", register: "Create account", logout: "Sign out",
       account: "My account", admin: "Command Center", ops: "Operations", pro: "Pro space", partner: "Partner portal", corporate: "Company space",
       skip: "Skip to content", homeLabel: "RIPOSE — home", mainNav: "Main navigation", mobileNav: "Mobile navigation", userMenu: "Account menu of {name}", steps: "Steps", menu: "Menu", close: "Close", language: "Language", theme: "Theme", light: "Light", dark: "Dark", system: "System",
       support: "Help", notifications: "Notifications",
     },
+    pillars: { rest: "REST", lifestyle: "LIFESTYLE", community: "COMMUNITY" },
+    pillarTagline: { rest: "Eight universes to rest, work, move and live better", lifestyle: "Clothing and travel accessories", community: "Ambassadors, clubs and newsletter" },
     universes: {
       sleep: "RIPOSE SLEEP", work: "RIPOSE WORK", wellness: "RIPOSE WELLNESS", health: "RIPOSE HEALTH",
       sport: "RIPOSE SPORT", access: "RIPOSE ACCESS", food: "RIPOSE FOOD", bag: "RIPOSE BAG",
@@ -29,7 +31,7 @@ export default defineMessages({
     actions: { bookNow: "Book now", continue: "Continue", back: "Back", cancel: "Cancel", save: "Save", saved: "Saved", confirm: "Confirm", search: "Search", seeAll: "See all", learnMore: "Learn more", details: "Details", retry: "Try again", send: "Send", delete: "Delete", edit: "Edit", create: "Create", apply: "Apply", close: "Close", download: "Download", refresh: "Refresh", filter: "Filter", reset: "Reset" },
     labels: { from: "from", perHour: "/ hour", perMonth: "/ month", minutes: "min", duration: "Duration", date: "Date", time: "Time", price: "Price", total: "Total", capacity: "Capacity", people: "people", location: "Location", service: "Service", status: "Status", optional: "optional", required: "required", yes: "Yes", no: "No", free: "Free", included: "Included", hypothesis: "Pricing hypothesis — not a final offer", taxIncluded: "VAT included", loading: "Loading…", none: "None" },
     simulation: { badge: "Simulation", payment: "Sandbox payment — no money is charged", iot: "Simulation mode — no physical device is controlled", email: "Emails are simulated (not sent)", ai: "Local assistant (no external AI provider)", demo: "Fictitious demo data" },
-    comingSoon: "Coming soon",
+    comingSoon: "Coming soon", comingSoonShort: "Soon",
     errors: {
       generic: "Something went wrong. Please try again.", notFound: "Page not found", notFoundText: "This page does not exist or has moved.", forbidden: "Access denied",
       forbiddenText: "Your account does not have the permission required for this page.", rateLimited: "Too many attempts. Please wait a moment.",
@@ -44,7 +46,7 @@ export default defineMessages({
     },
     footer: {
       tagline: "A global network of spaces to rest, work, move and live better — in airports, stations, campuses and cities.",
-      platform: "Platform", company: "Company", legal: "Legal", help: "Help",
+      company: "Company", legal: "Legal", help: "Help",
       investors: "Investors", franchise: "Open a RIPOSE", partners: "Partners", faq: "FAQ", support: "Support", mentions: "Legal notice",
       privacy: "Privacy policy", cookies: "Cookies", terms: "Terms of use", status: "Feature status", rights: "All rights reserved.",
       demoNotice: "This platform currently displays fictitious demonstration data. No location is operating yet.",
@@ -56,12 +58,14 @@ export default defineMessages({
     brand: { slogan: "EXPERIENCE YOUR BEST SLEEP!", signature: "Rest. Work. Move. Live.", founder: "Fondé par Baptiste Krempff" },
     offline: { title: "Vous êtes hors ligne", text: "Reconnectez-vous pour réserver ou actualiser votre code d'accès. La sortie d'un espace RIPOSE ne dépend jamais de l'application ni du réseau : les portes s'ouvrent toujours de l'intérieur. Sur place, l'accueil peut vous aider." },
     nav: {
-      home: "Accueil", explore: "Explorer", book: "Réserver", myAccess: "Mon accès", profile: "Profil", universes: "Univers",
+      home: "Accueil", explore: "Explorer", book: "Réserver", myAccess: "Mon accès", profile: "Profil",
       pass: "RIPOSE PASS", ai: "RIPOSE AI", business: "Entreprises", login: "Connexion", register: "Créer un compte", logout: "Déconnexion",
       account: "Mon compte", admin: "Command Center", ops: "Opérations", pro: "Espace pro", partner: "Portail partenaire", corporate: "Espace entreprise",
       skip: "Aller au contenu", homeLabel: "RIPOSE — accueil", mainNav: "Navigation principale", mobileNav: "Navigation mobile", userMenu: "Menu du compte de {name}", steps: "Étapes", menu: "Menu", close: "Fermer", language: "Langue", theme: "Thème", light: "Clair", dark: "Sombre", system: "Système",
       support: "Aide", notifications: "Notifications",
     },
+    pillars: { rest: "REST", lifestyle: "LIFESTYLE", community: "COMMUNITY" },
+    pillarTagline: { rest: "Huit univers pour se reposer, travailler, bouger et mieux vivre", lifestyle: "Vêtements et accessoires de voyage", community: "Ambassadeurs, clubs et newsletter" },
     universes: {
       sleep: "RIPOSE SLEEP", work: "RIPOSE WORK", wellness: "RIPOSE WELLNESS", health: "RIPOSE HEALTH",
       sport: "RIPOSE SPORT", access: "RIPOSE ACCESS", food: "RIPOSE FOOD", bag: "RIPOSE BAG",
@@ -80,7 +84,7 @@ export default defineMessages({
     actions: { bookNow: "Réserver maintenant", continue: "Continuer", back: "Retour", cancel: "Annuler", save: "Enregistrer", saved: "Enregistré", confirm: "Confirmer", search: "Rechercher", seeAll: "Tout voir", learnMore: "En savoir plus", details: "Détails", retry: "Réessayer", send: "Envoyer", delete: "Supprimer", edit: "Modifier", create: "Créer", apply: "Appliquer", close: "Fermer", download: "Télécharger", refresh: "Actualiser", filter: "Filtrer", reset: "Réinitialiser" },
     labels: { from: "dès", perHour: "/ heure", perMonth: "/ mois", minutes: "min", duration: "Durée", date: "Date", time: "Heure", price: "Prix", total: "Total", capacity: "Capacité", people: "personnes", location: "Établissement", service: "Service", status: "Statut", optional: "facultatif", required: "obligatoire", yes: "Oui", no: "Non", free: "Gratuit", included: "Inclus", hypothesis: "Hypothèse tarifaire — pas une offre définitive", taxIncluded: "TTC", loading: "Chargement…", none: "Aucun" },
     simulation: { badge: "Simulation", payment: "Paiement sandbox — aucun débit réel", iot: "Mode simulation — aucun équipement physique n'est piloté", email: "Emails simulés (non envoyés)", ai: "Assistant local (aucun fournisseur d'IA externe)", demo: "Données de démonstration fictives" },
-    comingSoon: "Bientôt disponible",
+    comingSoon: "Bientôt disponible", comingSoonShort: "Bientôt",
     errors: {
       generic: "Une erreur est survenue. Veuillez réessayer.", notFound: "Page introuvable", notFoundText: "Cette page n'existe pas ou a été déplacée.", forbidden: "Accès refusé",
       forbiddenText: "Votre compte ne dispose pas de l'autorisation nécessaire pour cette page.", rateLimited: "Trop de tentatives. Merci de patienter un instant.",
@@ -95,7 +99,7 @@ export default defineMessages({
     },
     footer: {
       tagline: "Un réseau international d'espaces pour se reposer, travailler, bouger et mieux vivre — dans les aéroports, les gares, les campus et les villes.",
-      platform: "Plateforme", company: "Entreprise", legal: "Légal", help: "Aide",
+      company: "Entreprise", legal: "Légal", help: "Aide",
       investors: "Investisseurs", franchise: "Ouvrir un RIPOSE", partners: "Partenaires", faq: "FAQ", support: "Assistance", mentions: "Mentions légales",
       privacy: "Politique de confidentialité", cookies: "Cookies", terms: "Conditions d'utilisation", status: "État des fonctionnalités", rights: "Tous droits réservés.",
       demoNotice: "Cette plateforme affiche actuellement des données de démonstration fictives. Aucun établissement n'est encore en exploitation.",

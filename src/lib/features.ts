@@ -24,6 +24,8 @@ export const FEATURES: { key: string; state: FeatureState; fr: string; en: strin
   { key: "business", state: "real", fr: "Comptes entreprise : enveloppes, budget, crédit prépayé, invitations, statistiques anonymes (k ≥ 5, santé exclue)", en: "Company accounts: allowances, budget, prepaid credit, invitations, anonymous insights (k ≥ 5, health excluded)" },
   { key: "corporate_topup", state: "planned", fr: "Rechargement du crédit entreprise (virement / facture)", en: "Company credit top-up (bank transfer / invoice)" },
   { key: "plan_credits", state: "planned", fr: "Utilisation des crédits mensuels inclus dans les formules RIPOSE PASS", en: "Spending the monthly credits included in RIPOSE PASS plans" },
+  { key: "lifestyle", state: "planned", fr: "RIPOSE LIFESTYLE : vêtements et accessoires de voyage", en: "RIPOSE LIFESTYLE: clothing and travel accessories" },
+  { key: "community", state: "planned", fr: "RIPOSE COMMUNITY : ambassadeurs, clubs et newsletter", en: "RIPOSE COMMUNITY: ambassadors, clubs and newsletter" },
   { key: "command_center", state: "real", fr: "Command Center, opérations (accueil, nettoyage, maintenance, incidents, cuisine), audit", en: "Command Center, operations (front desk, cleaning, maintenance, incidents, kitchen), audit" },
   { key: "locations", state: "simulated", fr: "Établissements : tous fictifs (démonstration)", en: "Locations: all fictitious (demonstration)" },
 ];

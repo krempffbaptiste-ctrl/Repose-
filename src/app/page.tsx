@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Reveal } from "@/components/motion";
 import { MapLoader } from "@/components/map/map-loader";
 import { listLocations, membershipPlans, networkStats } from "@/server/catalog";
-import { UNIVERSES } from "@/lib/universes";
+import { PLANNED_PILLARS, UNIVERSES } from "@/lib/universes";
 import { formatMoney, tr } from "@/lib/utils";
 import { SimulationBadge } from "@/components/simulation-badge";
 import { FaqList } from "@/components/faq-list";
@@ -67,7 +67,9 @@ export default async function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{t("home.universes.eyebrow")}</p>
             <h2 className="mt-3 max-w-2xl font-display text-3xl md:text-5xl">{t("home.universes.title")}</h2>
           </Reveal>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <h3 className="mt-12 font-display text-2xl">{t("common.pillars.rest")}</h3>
+          <p className="mt-1 text-muted">{t("common.pillarTagline.rest")}</p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {UNIVERSES.map((u, i) => {
               const Icon = ICONS[u.key];
               const darkBg = ["sleep", "sport", "bag"].includes(u.key);
@@ -84,6 +86,14 @@ export default async function HomePage() {
                 </li>
               );
             })}
+          </ul>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+            {PLANNED_PILLARS.map((p) => (
+              <li key={p} className="rounded-[1.5rem] border border-dashed border-border p-6">
+                <div className="flex flex-wrap items-center gap-3"><h3 className="font-display text-2xl">{t(`common.pillars.${p}`)}</h3><Badge>{t("common.comingSoon")}</Badge></div>
+                <p className="mt-2 text-muted">{t(`common.pillarTagline.${p}`)}</p>
+              </li>
+            ))}
           </ul>
         </Container>
       </section>

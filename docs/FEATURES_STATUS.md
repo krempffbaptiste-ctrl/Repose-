@@ -41,6 +41,8 @@ This file mirrors `src/lib/features.ts`, which is the single source of truth. Th
 | `wearables` | Apple Health, Health Connect, Garmin, Strava | Apple Santé, Health Connect, Garmin, Strava |
 | `corporate_topup` | Company credit top-up (bank transfer / invoice) | Rechargement du crédit entreprise (virement / facture) |
 | `plan_credits` | Spending the monthly credits included in RIPOSE PASS plans | Utilisation des crédits mensuels inclus dans les formules RIPOSE PASS |
+| `lifestyle` | RIPOSE LIFESTYLE: clothing and travel accessories | RIPOSE LIFESTYLE : vêtements et accessoires de voyage |
+| `community` | RIPOSE COMMUNITY: ambassadors, clubs and newsletter | RIPOSE COMMUNITY : ambassadeurs, clubs et newsletter |
 
 ## Definitions
 

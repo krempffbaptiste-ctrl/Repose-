@@ -27,6 +27,24 @@ test.describe("public pages", () => {
     await expect(page.locator("main").getByText(/démo fictive|fictional demo/i).locator("visible=true").first()).toBeVisible();
   });
 
+  test("REST opens the universes; planned pillars are labelled and never links", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await acceptNecessaryCookies(page);
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Navigation principale" });
+    await expect(nav.getByText("LIFESTYLE").locator("visible=true")).toHaveCount(1);
+    await expect(nav.getByText("COMMUNITY").locator("visible=true")).toHaveCount(1);
+    await expect(nav.getByText("Bientôt", { exact: true }).locator("visible=true")).toHaveCount(1);
+    await expect(page.getByRole("link", { name: /LIFESTYLE|COMMUNITY/ })).toHaveCount(0);
+    for (const width of [1024, 1280, 1439, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${width}px`).toBeLessThanOrEqual(1);
+    }
+    await nav.getByText("REST", { exact: true }).click();
+    await nav.getByRole("link", { name: /RIPOSE SLEEP/ }).click();
+    await expect(page).toHaveURL(/\/sleep/);
+  });
+
   test("security headers are set", async ({ page }) => {
     const res = await page.goto("/");
     const csp = res?.headers()["content-security-policy"] ?? "";

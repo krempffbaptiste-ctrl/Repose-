@@ -8,4 +8,6 @@ export const UNIVERSES = [
   { key: "food", href: "/food", services: ["food.order"] },
   { key: "bag", href: "/bag", services: ["bag.locker"] },
 ] as const;
+/** Brand pillars. REST groups the eight universes above; the planned pillars have no page yet and are never rendered as links. */
+export const PLANNED_PILLARS = ["lifestyle", "community"] as const;
 export type UniverseKey = (typeof UNIVERSES)[number]["key"];

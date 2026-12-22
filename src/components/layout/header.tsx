@@ -6,7 +6,8 @@ import { getCurrentUser } from "@/server/auth";
 import { sql } from "@/server/db";
 import { LanguageSwitcher, ThemeToggle } from "./client-controls";
 import { buttonVariants } from "@/components/ui/button";
-import { UNIVERSES } from "@/lib/universes";
+import { Badge } from "@/components/ui/primitives";
+import { PLANNED_PILLARS, UNIVERSES } from "@/lib/universes";
 import { cookies } from "next/headers";
 
 export async function Header() {
@@ -23,12 +24,12 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur-xl">
       <a href="#main" className="skip-link">{t("common.nav.skip")}</a>
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-7xl items-center min-[1440px]:max-w-[1440px] gap-2 px-4 sm:gap-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label={t("common.nav.homeLabel")} className="shrink-0"><Logo className="[&>span]:max-[359px]:sr-only" /></Link>
-        <nav aria-label={t("common.nav.mainNav")} className="ml-6 hidden items-center gap-1 text-sm font-medium lg:flex">
+        <nav aria-label={t("common.nav.mainNav")} className="ml-6 hidden items-center gap-1 text-sm font-medium lg:flex xl:whitespace-nowrap">
           <details className="group relative">
             <summary className="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 hover:bg-surface-2">
-              {t("common.nav.universes")} <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden />
+              {t("common.pillars.rest")} <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden />
             </summary>
             <div className="absolute left-0 top-11 grid w-[520px] grid-cols-2 gap-1 rounded-2xl border border-border bg-surface p-2 shadow-xl">
               {UNIVERSES.map((u) => (
@@ -37,8 +38,21 @@ export async function Header() {
                   <span className="block text-xs text-muted">{t(`common.universeTagline.${u.key}`)}</span>
                 </Link>
               ))}
+              {/* below 1440px the planned pillars do not fit in the bar: they are listed here instead */}
+              <ul className="col-span-2 grid grid-cols-2 gap-1 border-t border-border pt-1 min-[1440px]:hidden">
+                {PLANNED_PILLARS.map((p) => (
+                  <li key={p} className="p-3">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-muted">{t(`common.pillars.${p}`)} <Badge>{t("common.comingSoon")}</Badge></span>
+                    <span className="block text-xs text-muted">{t(`common.pillarTagline.${p}`)}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </details>
+          <span className="hidden items-center gap-3 whitespace-nowrap px-3 py-2 text-muted min-[1440px]:inline-flex">
+            {PLANNED_PILLARS.map((p) => <span key={p}>{t(`common.pillars.${p}`)}</span>)}
+            <Badge>{t("common.comingSoonShort")}</Badge>
+          </span>
           <Link href="/explore" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.explore")}</Link>
           <Link href="/pass" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.pass")}</Link>
           <Link href="/ai" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.ai")}</Link>
