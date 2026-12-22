@@ -20,12 +20,12 @@ const offres = fetch("data/offres.json").then((r) => r.json()).catch(() => null)
 const octets = async (u) => { for (let k = 0; ; k++) { try { const r = await fetch(u); if (!r.ok) throw new Error(r.status); return await r.arrayBuffer(); } catch (e) { if (k > 1) throw e; await new Promise((r) => setTimeout(r, 700)); } } };
 const png = async (b) => { const im = await createImageBitmap(new Blob([b]), { colorSpaceConversion: "none", premultiplyAlpha: "none" }), c = new OffscreenCanvas(im.width, im.height).getContext("2d", { willReadFrequently: true }); c.drawImage(im, 0, 0); return c.getImageData(0, 0, im.width, im.height); };
 const image = async (u) => { const r = await fetch(u); return r.ok ? createImageBitmap(await r.blob()) : null; };
-const decompresser = async (b) => { const u = new Uint8Array(b); return u[0] === 31 && u[1] === 139 ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream("gzip"))).json() : JSON.parse(new TextDecoder().decode(u)); };
+const decompresser = (b64) => new Response(new Blob([Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).json();
 const pret = new Set(), photos = new Set();
 const inventaire = fetch("data/inventaire.json").then((r) => r.json()).then((l) => l.forEach((e) => (e.k === "t" ? pret : photos).add(e.n))).catch(console.error);
 const enDirect = (async () => { try { const c = new AbortController(); setTimeout(() => c.abort(), 6000); const r = await fetch("https://tiles.openfreemap.org/planet", { signal: c.signal }); direct = (await r.json()).tiles[0]; } catch { direct = null; } $("portee").textContent = direct ? tr("Cliquez n'importe où sur le globe pour y aller.") : tr("{n} villes sont ouvertes dans cette version.", { n: VILLES.length }); })();
 const source = {
-  async tuile(x, y) { await inventaire; if (pret.has(x + "-" + y)) return decompresser(await octets(`data/b/${x}-${y}.bin`)); await enDirect; return direct ? fabriquer(x, y, { octets, png, ofm: direct }) : null; },
+  async tuile(x, y) { await inventaire; if (pret.has(x + "-" + y)) return decompresser(JSON.parse(new TextDecoder().decode(await octets(`data/b/${x}-${y}.json`)))); await enDirect; return direct ? fabriquer(x, y, { octets, png, ofm: direct }) : null; },
   async photo(z, x, y) { await inventaire; const n = `${z}-${x}-${y}`; if (photos.has(n)) return image(`data/p/${n}.webp`); await enDirect; const c = 2 ** z, la = Math.atan(Math.sinh(Math.PI * (1 - 2 * (y + .5) / c))) * 57.2958, lo = (x + .5) / c * 360 - 180; if (!direct || !enFrance(la, lo) || !ici?.france) return null;
     const T = 40075016.6856, t = T / c; return image(`https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&STYLES=&CRS=EPSG:3857&BBOX=${x * t - T / 2},${T / 2 - (y + 1) * t},${(x + 1) * t - T / 2},${T / 2 - y * t}&LAYERS=HR.ORTHOIMAGERY.ORTHOPHOTOS&WIDTH=2048&HEIGHT=2048&FORMAT=image/jpeg`); },
 };
