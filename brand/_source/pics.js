@@ -1,0 +1,4 @@
+// pictos + logos SVG -> PNG (pour PowerPoint)
+const fs=require('fs'),{chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({deviceScaleFactor:4});const A=__dirname+'/../assets/';
+for(const [f,w,h] of [...fs.readdirSync(A+'pictos').map(f=>['pictos/'+f,96,96]),...['ripose-horizontal-negatif','ripose-horizontal-couleur','ripose-symbole-couleur','ripose-symbole-negatif','ripose-vertical-negatif','ripose-store-couleur','ripose-horizontal-mono-marine'].map(n=>['logo/'+n+'.svg'])]){const s=fs.readFileSync(A+f,'utf8');const m=s.match(/viewBox="0 0 (\S+) (\S+)"/);const W=w||Math.round(120*m[1]/m[2]),H=h||120;await p.setViewportSize({width:W,height:H});await p.setContent(`<body style="margin:0">${s.replace('<svg','<svg style="display:block;width:'+W+'px;height:'+H+'px"')}`);await p.screenshot({path:__dirname+'/png/'+f.split('/')[1].replace('.svg','.png'),omitBackground:true})}
+await b.close()})()
