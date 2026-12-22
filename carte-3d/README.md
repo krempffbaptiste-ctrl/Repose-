@@ -37,3 +37,8 @@ Sources : © contributeurs OpenStreetMap (ODbL), OpenMapTiles, OpenFreeMap ; IGN
 - `vie.js` : passants et circulation, générés au hasard autour du marcheur. Ils ne représentent aucune fréquentation réelle.
 - Voitures garées, cheminées, intérieurs derrière les vitres, fissures et plaques du bitume : décor généré lui aussi.
 - Hors de France, le relief mondial contient les immeubles. `tuiles.js` les retire (point bas sur une soixantaine de mètres, puis lissage) ; les reliefs très fins y sont donc adoucis.
+
+## Personnages et façades
+
+- `corps.js` : un seul maillage de personnage, animé dans le shader. Morphologie, coiffure, vêtements et couleurs changent par instance. Personnes imaginaires, aucun visage réel.
+- Façades : moulures, balcons et stores sont de vrais volumes, affichés à moins de 300 m. Les enseignes sont des mots génériques, pas des commerces réels ; l'aspect des immeubles est une reconstitution.

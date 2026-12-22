@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { Ville, commun, majLampes } from "./ville.js";
+import { Ville, commun, majLampes, enseignes } from "./ville.js";
 import { fabriquer, lngX, latY, enFrance, U, ZT } from "./tuiles.js";
 import { VILLES, CABINES } from "./lieux.js";
 import { cabineOne, kiosque, lumieres } from "./cabine.js";
@@ -8,6 +8,7 @@ import { Qualite } from "./qualite.js";
 import { t as tr, prix, langue, changerLangue, traduirePage } from "./textes.js";
 import { vitrine } from "./vitrine.js";
 import { Vie } from "./vie.js";
+import { Foule, PIECES, cycle } from "./corps.js";
 traduirePage();
 
 const $ = (id) => document.getElementById(id);
@@ -72,15 +73,11 @@ const lueur = new THREE.PointLight("#ffd9a0", 0, 14, 1.6); scene.add(lueur); // 
 const portes = (o) => { const l = []; o.traverse((x) => { if (x.name === "porte") l.push(x); }); return l; };
 
 /* ---------- Personnage ---------- */
-const faireCorps = (fin = 1) => { const G = new THREE.Group(), peau = mat("#c98f6b"), veste = mat("#1f4f68"), pant = mat("#2b2f38"), chauss = mat("#e9e6df"), chev = mat("#2a1f1a"), sac = mat("#d8cbb8"), M = (g, m, x, y, z, p = G) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; }, cap = (r, l) => new THREE.CapsuleGeometry(r, l, fin ? 6 : 2, fin ? 14 : 7);
-  const corps = new THREE.Group(); G.add(corps); const t = M(cap(.17, .34), veste, 0, 1.2, 0, corps); t.scale.set(1.12, 1, .78); M(cap(.15, .06), pant, 0, .95, 0, corps).scale.set(1.1, 1, .8); M(new THREE.CylinderGeometry(.055, .06, .1, 10), peau, 0, 1.5, 0, corps); const te = M(new THREE.SphereGeometry(.115, fin ? 20 : 10, fin ? 16 : 8), peau, 0, 1.645, 0, corps); te.scale.set(.92, 1.12, 1); const ch = M(new THREE.SphereGeometry(.124, fin ? 20 : 10, fin ? 12 : 6, 0, 6.3, 0, 1.75), chev, 0, 1.665, .012, corps); ch.scale.set(.96, 1.12, 1.03); ch.rotation.x = .38; const s = M(cap(.11, .2), sac, 0, 1.22, .17, corps); s.scale.set(1.1, 1, .75);
-  const membre = (x, y, r, l, m, bout, mb) => { const a = new THREE.Group(); a.position.set(x, y, 0); G.add(a); M(cap(r, l), m, 0, -l / 2 - r * .3, 0, a); const b = new THREE.Group(); b.position.y = -l - r; a.add(b); M(cap(r * .86, l), m, 0, -l / 2 - r * .3, 0, b); const f = M(bout, mb, 0, -l - r * 1.3, 0, b); a.b = b; a.f = f; return a; };
-  const j = [-1, 1].map((k) => { const a = membre(k * .095, .92, .078, .3, pant, new THREE.BoxGeometry(.1, .08, .25), chauss); a.f.position.z = -.05; return a; }), b = [-1, 1].map((k) => { const a = membre(k * .245, 1.4, .052, .2, veste, new THREE.SphereGeometry(.05, 10, 8), peau); a.rotation.z = k * .045; return a; });
-  Object.assign(G, { corps, j, b, phase: 0, allure: 0 }); return G; }, perso = faireCorps(); scene.add(perso);
+const perso = new Foule(1, true); Object.assign(perso, { phase: 0, allure: 0 }); perso.habiller(0, { couleurs: ["#c98f6b", "#24506b", "#2f3542", "#2a1d16", "#cdbfa9"], coiffure: PIECES.court, sac: PIECES.dos, plus: PIECES.capuche, morpho: -.22 }); scene.add(perso);
 const tache = (() => { const cv = document.createElement("canvas"); cv.width = cv.height = 64; const g = cv.getContext("2d"), d = g.createRadialGradient(32, 32, 2, 32, 32, 31); d.addColorStop(0, "rgba(20,22,30,.62)"); d.addColorStop(1, "rgba(20,22,30,0)"); g.fillStyle = d; g.fillRect(0, 0, 64, 64); const m = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 })); scene.add(m); return m; })();
 const P = { x: 0, y: 0, z: 0, cap: 0, but: null, coince: 0 }, V = { az: 0, el: .16, d: 5.2, dr: 5.2 };
 const touches = new Set(), manche = { x: 0, y: 0, id: null };
-function animer(dt, v, perso) { const a = perso.allure += (v - perso.allure) * Math.min(1, dt * 9); perso.phase += dt * (a > .1 ? 2.1 + a * 1.05 : 0); const s = Math.min(1, a / 1.7) * (a > 3 ? 1.25 : 1), p = Math.sin(perso.phase * 1.9) * .52 * s, c = perso.phase * 1.9; [1, -1].forEach((k, i) => { perso.j[i].rotation.x = p * k; perso.j[i].b.rotation.x = -Math.max(0, Math.cos(c) * k) * .95 * s; perso.b[i].rotation.x = -p * k * .85; perso.b[i].b.rotation.x = (.15 + s * (a > 3 ? 1.1 : .25)); }); perso.corps.position.y = Math.abs(Math.cos(c)) * .035 * s; perso.corps.rotation.x = -Math.min(.14, a * .025); }
+function animer(dt, v, perso) { const a = perso.allure += (v - perso.allure) * Math.min(1, dt * 8); perso.phase = (perso.phase + dt * (a > .05 ? 2 * Math.PI * a / cycle(a) : 0)) % (Math.PI * 200); perso.animer(0, perso.phase, a, calme ? 0 : Math.sin(commun.temps.value * .45) * .22 * Math.max(0, 1 - a)); }
 function marcher(dt) {
   let ax = manche.x, ay = manche.y; const t = (...k) => k.some((q) => touches.has(q)); if (t("KeyW", "ArrowUp")) ay -= 1; if (t("KeyS", "ArrowDown")) ay += 1; if (t("KeyA", "ArrowLeft")) ax -= 1; if (t("KeyD", "ArrowRight")) ax += 1;
   let n = Math.hypot(ax, ay), v = 0, dx = 0, dz = 0; const court = t("ShiftLeft", "ShiftRight") || Math.hypot(manche.x, manche.y) > .93;
@@ -113,7 +110,7 @@ const proche = (lat, lng) => VILLES.map((v) => [v, Math.hypot(v.lat - lat, (v.ln
 async function aller(p, mode = "marche") { // p : {lat, lng, nom?}
   const no = ++occupe, [v, d] = proche(p.lat, p.lng), dans = d < .06; await inventaire; const cle = Math.floor(lngX(p.lng)) + "-" + Math.floor(latY(p.lat)); if (!pret.has(cle)) { await enDirect; if (!direct) { dire(tr("Cet endroit n'est pas encore préparé dans cette version. La ville ouverte la plus proche est {v}.", { v: tr(v.nom) })); return false; } } if (no !== occupe) return false;
   const local = ici && Math.hypot(...ville.local(p.lat, p.lng)) < 6000;
-  if (!local) { ici = { ...(dans ? v : { nom: p.nom ?? tr("Lieu choisi"), style: enFrance(p.lat, p.lng) ? "pierre" : "moderne" }), lat: p.lat, lng: p.lng, france: enFrance(p.lat, p.lng) && v.pays === "France" || dans && v.pays === "France" }; ville.ouvrir(p.lat, p.lng, ici.style); eviter(); vie.vider(/Royaume|Japon|Singapour|Australie/.test(ici.pays ?? "") ? -1 : 1); cabines.clear(); }
+  if (!local) { ici = { ...(dans ? v : { nom: p.nom ?? tr("Lieu choisi"), style: enFrance(p.lat, p.lng) ? "pierre" : "moderne" }), lat: p.lat, lng: p.lng, france: enFrance(p.lat, p.lng) && v.pays === "France" || dans && v.pays === "France" }; enseignes(enFrance(p.lat, p.lng) || ici.pays === "Suisse"); ville.ouvrir(p.lat, p.lng, ici.style); eviter(); vie.vider(/Royaume|Japon|Singapour|Australie/.test(ici.pays ?? "") ? -1 : 1); cabines.clear(); }
   if (visite) sortir(); attente(tr("Chargement de {v}", { v: tr(ici.nom) }), .1); const [x, z] = ville.local(p.lat, p.lng); P.x = x; P.z = z; P.but = null;
   try { await ville.chargerTuile(Math.floor(lngX(p.lng)), Math.floor(latY(p.lat))); } catch (e) { console.error(e); } if (no !== occupe) return false;
   if (!ville.tuileEn(x, z)?.pret) { attente(); ici = null; dire(tr("Ce lieu n'a pas pu se charger. Réessayez dans un instant.")); changer("monde"); return false; }
@@ -127,7 +124,7 @@ function placer(x, z, id) { const c = id && cabines.children.find((c) => c.userD
   const q = { x: r.x, z: r.z }; ville.repousser(q, .4); P.x = q.x; P.z = q.z; P.y = ville.sol(P.x, P.z); const h = ville.pont(P.x, P.z, P.y + 3); if (h != null) P.y = h; P.cap = V.az; V.el = .12; V.d = 5.2; V.dr = 5; }
 function survol(x, z, d, net) { const y = ville.sol(x, z), but = new THREE.Vector3(x, y, z), dir = net ? new THREE.Vector3(Math.sin(V.az), 0, Math.cos(V.az)) : camV.position.clone().sub(ctlV.target).setY(0).normalize(), pos = but.clone().addScaledVector(dir, d * .75).setY(y + d * .6); if (net) { camV.position.copy(pos); ctlV.target.copy(but); } else voler(camV, ctlV, pos, but); }
 function eviter() { ville.eviter = [...miens, ...CABINES].map((p) => ville.local(p.lat, p.lng)).filter(([x, z]) => Math.hypot(x, z) < 7000); }
-const vie = new Vie(ville, scene, faireCorps, animer, leger);
+const vie = new Vie(ville, scene, leger);
 function poserCabines() { ombre.change = true; if (visite) return; cabines.clear(); if (!ici) return; for (const p of [...miens, ...CABINES]) { let [x, z] = ville.local(p.lat, p.lng); if (Math.hypot(x, z) > 7000) continue; const t = ville.tuileEn(x, z); if (!t?.pret) { if (!t) ville.chargerTuile(Math.floor(lngX(p.lng)), Math.floor(latY(p.lat)))?.then(poserCabines); else t.attend?.then(() => t.pret && poserCabines()); continue; }
     const r = ville.rueProche(x, z, 150); let a = 0; if (r) { a = Math.atan2(r.dz, -r.dx); if (p.demo || ville.dansBat(x, z)) { let mieux = null; for (const c of [1, -1]) for (const e of p.kiosque ? [2.6, 4, 6, 8] : [1.5, 2.1, .9]) for (const g of [0, 6, -6, 13, -13, 22, -22, 32, -32, 45, -45]) { const w = (r.w / 2 + e) * c, X = r.x + r.dx * g - r.dz * w, Z = r.z + r.dz * g + r.dx * w; if (mieux || !ville.libre(X, Z) || ville.dansBat(X, Z) || ville.eauEn(X, Z) || p.kiosque && [[2.3, 1.6], [-2.3, 1.6], [2.3, -1.6], [-2.3, -1.6]].some(([a, b]) => !ville.libre(X + r.dx * a - r.dz * b, Z + r.dz * a + r.dx * b))) continue; const q = { x: X, z: Z }; ville.repousser(q, p.kiosque ? 2.9 : 1.05); if (Math.hypot(q.x - X, q.z - Z) > .3) continue; mieux = [X, Z, Math.atan2(r.dz * c, -r.dx * c)]; } if (mieux) [x, z, a] = mieux; else { x = r.x; z = r.z; } } }
     const o = (p.kiosque ? kiosque : cabineOne).clone(); o.position.set(x, ville.sol(x, z), z); o.rotation.y = a; o.userData.p = p; cabines.add(o); } }
