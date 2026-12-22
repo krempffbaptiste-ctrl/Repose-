@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RIPOSE Robotics</title>
-<meta name="claude:search" content="Showroom et dossier de conception du robot modulaire RIPOSE ONE. On y fait tourner un modèle 3D, on explore ses composants et ses dix modules, on configure un robot avec masse, autonomie, coût et réglementation calculés, puis on parcourt architecture, gamme, coûts, simulateur financier, feuille de route et conformité. Interface blanche, bleu clair et bleu profond. Autres noms : configurateur de robot, dossier de préconception, robotics product configurator.">
+<meta name="claude:search" content="Showroom et dossier de conception du robot modulaire RIPOSE ONE. On y fait tourner un modèle 3D, on explore ses composants et ses dix modules, on configure un robot avec masse, autonomie, coût et réglementation calculés, puis on parcourt architecture, gamme, coûts, simulateur financier, feuille de route, phase 1 détaillée et conformité. Interface blanche, bleu clair et bleu profond. Autres noms : configurateur de robot, dossier de préconception, robotics product configurator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..750&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -152,6 +152,22 @@
   <div class="band sky"><h2>Stratégie de prototypage</h2><div class="steps" id="protos"></div></div>
 </section>
 
+<section class="page" id="phase1" hidden>
+  <div class="band">
+    <h1>Phase 1 : livrer, guider, animer</h1>
+    <p class="sub">Trois usages dans un même lieu, l’établissement de soins ou la résidence pour aînés, avec un seul châssis et sans bras. Six mois et 0,55 M€ pour prouver qu’ils sont utiles avant de construire.</p>
+    <div class="picks" id="p1picks"></div>
+    <p class="row" style="margin-top:24px"><button class="btn" id="p1conf">Ouvrir cette configuration</button></p>
+    <p class="note" style="margin-top:14px">Les cibles sont des hypothèses à tester. Aucun établissement n’a encore été contacté.</p>
+  </div>
+  <div class="band pane"><h2>Pourquoi ces trois usages</h2><p class="sub">Note sur 100, d’après cinq critères pondérés. Ce sont des jugements de conception, que le terrain peut contredire. À poids égaux, les trois mêmes usages restent en tête.</p><div class="hb" id="p1score"></div><div class="note" id="p1crit" style="margin-top:22px"></div></div>
+  <div class="band"><h2>Six chantiers en 26 semaines</h2><div class="gantt" id="p1lots"></div></div>
+  <div class="band sky"><h2>Quatre décisions, avec une vraie possibilité de dire non</h2><div class="steps" id="p1gates"></div></div>
+  <div class="band"><h2>Où vont les 550 000 €</h2><div class="split even"><div class="hb" id="p1bud"></div><div><h3>Équipe</h3><div id="p1team"></div></div></div></div>
+  <div class="band pane"><h2>Quarante entretiens</h2><div class="hb" id="p1people"></div></div>
+  <div class="band"><h2>Ce qui peut faire échouer la phase</h2><div class="cols3" id="p1risks"></div><h2 class="gap">À faire avant le lancement</h2><ul id="p1first" class="todo"></ul></div>
+</section>
+
 <section class="page" id="conformite" hidden>
   <div class="band">
     <h1>Sécurité et conformité</h1>
@@ -170,7 +186,7 @@
   <div class="band"><h2>Sources</h2><ul class="src" id="sources"></ul></div>
 </section>
 </main>
-<footer class="deep"><p><b>RIPOSE — Technology that serves humanity.</b></p><p>Dossier de préconception, version 1. Les valeurs estimées et les hypothèses ne sont ni des mesures, ni des devis, ni une offre commerciale.</p></footer>
+<footer class="deep"><p><b>RIPOSE — Technology that serves humanity.</b></p><p>Dossier de préconception, version 2. Les valeurs estimées et les hypothèses ne sont ni des mesures, ni des devis, ni une offre commerciale.</p></footer>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="data.js"></script>

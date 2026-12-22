@@ -199,3 +199,43 @@ net: [['local', 'Local seul', 'Aucune donnée ne quitte le robot. Mises à jour 
 
 sources: [['DREES, Études et Résultats 1351 : établissements d’hébergement pour personnes âgées', 'https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-11/ER%201351%20EHPA-MEL.pdf'], ['DREES, Les établissements de santé, vue d’ensemble 2025', 'https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/ES%202025%20-%20Vue%20d%27ensemble.pdf'], ['IFR, ventes de robots de service professionnels en 2025', 'https://ifr.org/ifr-press-releases/news/global-sales-of-professional-service-robots-surge-24-percent'], ['Commission européenne, machines', 'https://single-market-economy.ec.europa.eu/sectors/mechanical-engineering/machinery_da'], ['Report des échéances IA et place des machines (source secondaire)', 'https://www.setaicomply.com/resources/eu-ai-act-new-2027-deadlines-digital-omnibus'], ['ISO 13482, état de la révision', 'https://www.iso.org/standard/83498.html'], ['Prix des modules Jetson, juillet 2026', 'https://www.cnx-software.com/2026/07/22/nvidia-increases-the-price-of-jetson-modules-and-devkits-by-up-to-101/'], ['Prix KettyBot, Génération Robots', 'https://www.generationrobots.com/en/404251-pudu-kettybot-home-robot.html'], ['Mirokaï à l’hôpital, L’Essentiel de l’Éco', 'https://lessentieldeleco.fr/1179-mirokai-le-robot-francais-deploye-a-lhopital/'], ['France 2030, appel Défi Flagships', 'https://www.entreprises.gouv.fr/espace-entreprises/appels-a-projets-et-appels-a-manifestation-d-interet/defi-flagships-sous']]
 };
+
+/* Phase 1 détaillée. Notes, cibles et budgets : hypothèses de travail (H) et estimations (E). */
+window.D.p1 = {
+crit: [['Maturité', 25], ['Utilité mesurable', 25], ['Simplicité réglementaire', 20], ['Coût du module', 15], ['Même châssis', 15]],
+// nom, notes de 1 à 5 dans l'ordre des critères, motif
+uses: [
+ ['Livraison interne', [5, 5, 4, 4, 5], 'Gain de temps facile à chronométrer'],
+ ['Accueil et guidage', [4, 4, 5, 5, 5], 'Aucun module de baie à développer'],
+ ['Animation et relaxation en groupe', [5, 3, 5, 4, 4], 'Porte l’identité RIPOSE, sans donnée de santé'],
+ ['Rappels et alertes individuels', [4, 4, 2, 5, 4], 'Données de santé et responsabilité : deuxième vague'],
+ ['Inspection technique', [4, 4, 4, 2, 2], 'Autre clientèle, module coûteux'],
+ ['Éducation', [4, 3, 3, 4, 2], 'Autre châssis, protection des mineurs'],
+ ['Nettoyage', [4, 3, 3, 2, 2], 'Machines spécialisées déjà performantes'],
+ ['Appui à la marche', [2, 4, 1, 2, 3], 'Risque de chute, probable dispositif médical'],
+ ['Manipulation avec bras', [1, 5, 1, 1, 2], 'Technologie encore expérimentale']],
+picks: [
+ ['Livrer', 'Livraison interne de linge propre, de plis et de petit matériel', 'Une aide-soignante charge les tiroirs, choisit un service et badge. Le robot part seul, la collègue badge à l’arrivée.', 'Écran et transport', 'Médicaments, prélèvements, repas chauds et déchets', 'Temps de marche épargné par agent', '20 min par poste', 'Moins de 10 min mesurables sur les trois sites'],
+ ['Guider', 'Accueil et accompagnement des visiteurs', 'Un visiteur annonce le service qu’il cherche. Le robot confirme oralement, l’accompagne à son rythme, puis revient à l’accueil.', 'Écran seul', 'Nom des patients, transport de personnes, urgences', 'Visiteurs arrivés sans aide humaine', '80 %', 'Moins de 50 % en essai simulé'],
+ ['Animer', 'Séances collectives de respiration, musique et jeux', 'L’animatrice choisit une séance de vingt minutes. Le robot guide le groupe pendant qu’elle s’occupe des participants.', 'Écran et bien-être', 'Séance sans professionnel, analyse d’émotion, promesse thérapeutique', 'Participants actifs jusqu’à la fin', '70 %', 'Les animateurs jugent la préparation plus lourde que sans robot']],
+weeks: 26,
+lots: [
+ ['Terrain', 1, 12, '40 entretiens et 15 jours d’observation, soit 5 par site', 'Parcours chronométrés, carte des irritants, chiffres de référence'],
+ ['Sécurité et réglementation', 3, 24, 'Analyse de risques, qualification des trois usages, protection des données', 'Dossier de risques, avis réglementaire écrit, analyse d’impact préliminaire'],
+ ['Faisabilité technique', 5, 20, 'Base roulante du commerce louée, sans public', 'Mesures de navigation, de bruit, d’arrêt et de reconnaissance vocale'],
+ ['Design et ergonomie', 8, 22, 'Maquettes en carton puis en mousse, à l’échelle 1', 'Hauteurs, visage, tiroirs et parole validés par les usagers'],
+ ['Cahier des charges', 14, 25, 'Exigences numérotées, reliées à un besoin et à un essai', 'Cahier des charges, architecture retenue, plan de la phase 2'],
+ ['Sites et financement', 1, 26, 'Recherche de trois sites et des aides', 'Trois lettres d’engagement, plan de financement']],
+gates: [
+ ['Semaine 6', 'Accès au terrain', 'Trois sites d’observation ont donné leur accord écrit.', 'Sinon : élargir à une autre région, sans lancer les maquettes.'],
+ ['Semaine 12', 'Confirmation des usages', 'Chaque usage répond à un problème cité dans au moins deux sites sur trois.', 'Sinon : le remplacer par les rappels, avec leur surcoût réglementaire.'],
+ ['Semaine 20', 'Preuve technique', '50 trajets sans intervention sur 55, bruit sous 50 dB(A), 90 % des demandes comprises.', 'Sinon : réduire la vitesse, le périmètre ou le vocabulaire.'],
+ ['Semaine 26', 'Revue de sortie', 'Trois lettres d’engagement, risques traités, budget de la phase 2 financé.', 'Sinon : arrêt ou prolongation de huit semaines au plus.']],
+people: [['Aides-soignants et infirmiers', 12], ['Résidents, patients et proches', 8], ['Agents logistiques et hôteliers', 6], ['Animateurs et agents d’accueil', 6], ['Directions et acheteurs', 5], ['Techniques, informatique, sécurité', 3]],
+team: [['Responsable de programme', 1], ['Ingénieur système et robotique', 1], ['Sûreté et réglementation', 1], ['Designer ergonome', .8], ['Recherche utilisateur', .8], ['Logiciel et dialogue', .6]],
+rate: 8500,
+ext: [['Base roulante louée et essais', 60], ['Terrain, déplacements, indemnités', 45], ['Conseil réglementaire', 45], ['Maquettes d’aspect', 35], ['Propriété intellectuelle et marque', 25], ['Protection des données', 20]],
+total: 550,
+risks: [['Aucun site ne s’engage', 'Contacter dix établissements dès maintenant pour en retenir trois.'], ['Le robot ajoute du travail', 'Chronométrer aussi chargement, attente et assistance, pas seulement le trajet.'], ['Les personnes fragiles se sentent obligées', 'Information adaptée, refus sans conséquence, retrait à tout moment.'], ['Les usages se multiplient', 'Toute nouvelle demande va dans une liste d’attente jusqu’à la semaine 26.']],
+first: ['Dresser une liste de dix établissements et demander un premier échange à chacun', 'Désigner la personne responsable du programme', 'Vérifier l’éligibilité à l’appel Défi Flagships, clos le 6 avril 2027', 'Demander deux devis de conseil réglementaire et un de location de base roulante']
+};

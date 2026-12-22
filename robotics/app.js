@@ -17,7 +17,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const valid = s => s && s.c && D.range.some(r => r.id === s.c.type) && ['mods', 'equip', 'ai', 'safe'].every(a => Array.isArray(s.c[a])) && D.net.some(n => n[0] === s.c.net) && ['P1', 'P2', 'P3'].includes(s.c.plat);
 
 /* ---------- navigation ---------- */
-const pages = [['showroom', 'Showroom'], ['modele', 'Modèle 3D'], ['fonctions', 'Fonctionnalités'], ['configurateur', 'Configurateur'], ['architecture', 'Architecture'], ['gamme', 'Gamme'], ['industrialisation', 'Industrialisation'], ['business', 'Business'], ['roadmap', 'Roadmap'], ['conformite', 'Conformité']];
+const pages = [['showroom', 'Showroom'], ['modele', 'Modèle 3D'], ['fonctions', 'Fonctionnalités'], ['configurateur', 'Configurateur'], ['architecture', 'Architecture'], ['gamme', 'Gamme'], ['industrialisation', 'Industrialisation'], ['business', 'Business'], ['roadmap', 'Roadmap'], ['phase1', 'Phase 1'], ['conformite', 'Conformité']];
 html('nav', pages, ([i, l]) => `<a href="#${i}">${l}</a>`);
 const lab = { plat: 'P1', mods: ['m1', 'm4'], sel: null, shell: '#f3f6f9' };
 const cfg3 = c => ({ plat: c.plat, mods: c.mods, shell: c.shell });
@@ -117,7 +117,7 @@ function alerts(c, r) {
   if (has('m6') && c.env !== 'Usine') a.push('Nettoyage : à programmer hors présence du public, sol mouillé balisé.');
   if (kids && !c.safe.includes('slow')) a.push('Ajoutez le bridage à 0,3 m/s pour un lieu accueillant des enfants.');
   if (kids && c.net !== 'local') a.push('Données de mineurs : le mode local est recommandé.');
-  if (['EHPAD', 'Hôpital', 'Domicile'].includes(c.env) && !c.ai.includes('alert')) a.push('Ajoutez l’alerte vers un humain dans un lieu de soin ou à domicile.');
+  if (['EHPAD', 'Hôpital', 'Domicile'].includes(c.env) && !c.ai.includes('alert')) a.push('Sans alerte vers un humain, limitez le robot aux usages collectifs ou logistiques : aucun suivi individuel.');
   if (c.ai.includes('alert') && c.net === 'local') a.push('L’alerte à distance ne peut pas partir en mode local. Choisissez un réseau.');
   if (c.ai.includes('fleet') && c.net === 'local') a.push('La gestion de flotte exige au moins le réseau du site.');
   if (!c.safe.includes('cliff')) a.push('Sans détection de vide renforcée, interdisez les zones proches d’un escalier.');
@@ -231,6 +231,20 @@ function gantt() { $('gantt').innerHTML = D.phases.map((p, i) => `<button data-i
 $('gantt').onclick = e => { const b = e.target.closest('button'); if (b) { ph = +b.dataset.i; gantt(); document.querySelector(`#gantt [data-i="${ph}"]`).focus({ preventScroll: true }); } };
 $('t0').onchange = e => { if (/^\d{4}-\d\d$/.test(e.target.value)) { S.t0 = e.target.value; gantt(); save(); } };
 html('protos', [['Maquette d’aspect', 'Mousse et impression 3D, échelle 1', 'Juger la présence, la hauteur, la peur ou la confiance'], ['Châssis lesté', 'Base roulante sans carter', 'Mesurer freinage, bruit et stabilité'], ['Prototype fonctionnel', 'Trois robots, sécurité complète', 'Essais en laboratoire, puis sites volontaires'], ['Présérie', 'Vingt robots sur outillage pilote', 'Prouver la répétabilité et le coût']], ([a, b, c]) => `<div><h3>${a}</h3>${b}<small>${c}</small></div>`);
+
+/* ---------- phase 1 ---------- */
+{ const P = D.p1, sc = u => u[1].reduce((s, n, i) => s + n * P.crit[i][1], 0) / 5, bar = (l, v, w, me, n) => `<div><p><span>${l}</span><span>${v}</span></p><i class="${me ? 'me' : ''}" style="width:${w}%"></i>${n ? `<small class="fine">${n}</small>` : ''}</div>`;
+  html('p1picks', P.picks, u => `<div><h2>${u[0]}</h2><h3>${u[1]}</h3><p>${u[2]}</p><dl><dt>Modules</dt><dd>${u[3]}</dd><dt>Exclus au départ</dt><dd>${u[4]}</dd><dt>Mesure</dt><dd>${u[5]}</dd><dt>Cible</dt><dd><b>${u[6]}</b></dd><dt>On abandonne si</dt><dd>${u[7]}</dd></dl></div>`);
+  html('p1score', P.uses, (u, i) => bar(u[0], Math.round(sc(u)), sc(u), i < 3, u[2]));
+  $('p1crit').innerHTML = `Poids : ${P.crit.map(c => `${c[0].toLowerCase()} ${c[1]} %`).join(', ')}.`;
+  $('p1lots').innerHTML = P.lots.map(l => `<div class="lot"><div><b>${l[0]}</b><small>Semaines ${l[1]} à ${l[2]}</small></div><div><span class="z"><i style="left:${(l[1] - 1) / P.weeks * 100}%;width:${(l[2] - l[1] + 1) / P.weeks * 100}%"></i></span><p>${l[3]}.</p><p><b>Livrable :</b> ${l[4].replace(/^./, x => x.toLowerCase())}.</p></div></div>`).join('');
+  html('p1gates', P.gates, g => `<div><small style="margin:0 0 6px">${g[0]}</small><h3>${g[1]}</h3>${g[2]}<small>${g[3]}</small></div>`);
+  const etp = P.team.reduce((s, t) => s + t[1], 0), pay = etp * 6 * P.rate / 1000, ex = P.ext.reduce((s, e) => s + e[1], 0), B = [['Équipe', pay, `${dec(etp)} temps pleins pendant 6 mois, à ${nf.format(P.rate)} € chargés par mois`], ...P.ext, ['Aléas', P.total - pay - ex, `${Math.round((P.total - pay - ex) / P.total * 100)} % du budget`]];
+  html('p1bud', B, b => bar(b[0], nf.format(Math.round(b[1])) + ' k€', b[1] / pay * 100, b[0] === 'Équipe', b[2]));
+  $('p1team').innerHTML = table(['Rôle', 'Temps plein'], [...P.team.map(t => [t[0], dec(t[1])]), ['<b>Total</b>', `<b>${dec(etp)}</b>`]], [1], '');
+  html('p1people', P.people, p => bar(p[0], p[1], p[1] / 12 * 100, true));
+  html('p1risks', P.risks, r => `<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`); html('p1first', P.first, x => `<li>${x}</li>`);
+  $('p1conf').onclick = () => { push(); S.c = { type: 'one', plat: 'P1', env: 'EHPAD', mods: ['m1', 'm4'], equip: ['rfid'], ai: ['nav', 'voice'], safe: ['cliff', 'shut', 's3d', 'remote'], net: 'site', shell: '#f3f6f9' }; drawConf(); save(); location.hash = 'configurateur'; }; }
 
 /* ---------- conformité ---------- */
 function stop() { const v = $('spd').value / 10, t = $('react').value / 100, a = v * t, b = v * v / 2, W = 1.6, pct = x => x / W * 100; $('spdv').textContent = dec(v) + ' m/s'; $('reactv').textContent = dec(t, 2) + ' s';
