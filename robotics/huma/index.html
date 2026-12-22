@@ -27,10 +27,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:n
 .small{font-size:15px}
 .fig{display:flex;gap:32px;flex-wrap:wrap}.fig div{font-size:15px;color:var(--soft);max-width:19ch;line-height:1.35}.fig b{display:block;font-size:clamp(34px,3.6vw,50px);font-stretch:112%;font-weight:640;line-height:1.05;color:#fff;margin-bottom:4px;white-space:nowrap}
 .btn{align-self:flex-start;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#fff;color:var(--ink);font-weight:640}
-.bar{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:12px max(16px,5vw) 16px;display:flex;gap:10px;align-items:center;overflow-x:auto;scrollbar-width:none;background:linear-gradient(transparent,#061536 55%)}.bar::-webkit-scrollbar{display:none}
-.seg{display:flex;flex:none;gap:2px;background:#133a86;border-radius:24px;padding:3px}.seg button{flex:none;border:0;background:none;min-height:44px;padding:0 15px;border-radius:22px;font-size:15px}.seg [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
-.seg label{display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15px;min-height:44px}
-input[type=range]{appearance:none;width:110px;height:44px;background:none;margin:0}input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#8fb4e6}input::-moz-range-track{height:4px;border-radius:2px;background:#8fb4e6}input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-10px}input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff}
+@media(min-width:821px){.bar{justify-content:safe center}}.bar{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:12px 16px 16px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none;background:linear-gradient(transparent,#061536 55%)}.bar::-webkit-scrollbar{display:none}
+.seg{display:flex;flex:none;gap:2px;background:#133a86;border-radius:24px;padding:3px}.seg button{flex:none;border:0;background:none;min-height:44px;padding:0 clamp(9px,.95vw,15px);border-radius:22px;font-size:clamp(14px,1.05vw,15px)}.seg [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.seg label{display:flex;align-items:center;gap:8px;padding:0 10px;font-size:14px;min-height:44px}
+input[type=range]{appearance:none;width:72px;height:44px;background:none;margin:0}input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#8fb4e6}input::-moz-range-track{height:4px;border-radius:2px;background:#8fb4e6}input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-10px}input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff}
 .nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
 .band{padding:clamp(52px,7vw,110px) max(20px,5vw,calc((100% - 1240px)/2))}
 .sky{background:var(--sky);color:var(--ink)}.sky .in{margin:16px 0 44px;max-width:62ch;font-size:19px}
@@ -38,13 +38,21 @@ input[type=range]{appearance:none;width:110px;height:44px;background:none;margin
 .rec em{font-style:normal;display:inline-block;margin-top:8px;padding:3px 12px;border-radius:14px;font-size:14px;font-weight:600;background:#fff}.rec em.go{background:var(--ink);color:#fff}.rec em.no{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
 .rec .b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px;margin-bottom:10px}.rec .b i{grid-column:1/-1;display:block;height:16px;background:#6fa9dc}.rec .b.me{font-weight:660}.rec .b.me i{background:var(--ink)}
 .rec p{font-size:15px;line-height:1.45}
+.brake{background:#eef4fa;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px clamp(36px,6vw,96px);align-items:center}
+.brake .in{margin:16px 0 26px;max-width:50ch;color:#3d5270}.brake svg{display:block;width:100%;max-width:600px;margin:auto;height:auto}.brake svg text{font-size:15px;fill:#3d5270}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.pre button{min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#d3e3f3;font-weight:560}.pre [aria-pressed=true]{background:var(--ink);color:#fff}.brake :focus-visible{outline-color:var(--ink)}
+.brake label{display:grid;grid-template-columns:1fr auto;font-size:16px;align-items:center}.brake label b{font-variant-numeric:tabular-nums}.brake input{grid-column:1/-1;width:100%}.brake input::-webkit-slider-runnable-track{background:#9dbbd8}.brake input::-moz-range-track{background:#9dbbd8}.brake input::-webkit-slider-thumb{background:var(--deep)}.brake input::-moz-range-thumb{background:var(--deep)}
+.brake .btn{background:var(--deep);color:#fff;margin-top:14px}
+.out{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.9fr);gap:24px 32px;border-top:2px solid var(--ink);padding-top:24px}.out div{font-size:15px;line-height:1.4;color:#3d5270}.out b{display:block;font-size:clamp(27px,3vw,42px);font-stretch:112%;font-weight:640;line-height:1.1;color:var(--ink);white-space:nowrap}.out strong{color:var(--ink)}.out .bad b,.out .bad strong{color:#a3242f}
+.dots{display:grid;grid-template-columns:repeat(25,1fr);gap:4px;margin-bottom:10px}.dots i{aspect-ratio:1;border-radius:50%;background:var(--deep)}.dots i.x{background:none;box-shadow:inset 0 0 0 2px #a3242f}
+.brake .note{grid-column:1/-1;font-size:15px;color:#3d5270;max-width:86ch}
 .last{background:#fff;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 72px}.score{font-size:clamp(72px,11vw,150px);font-stretch:112%;font-weight:680;line-height:.95;letter-spacing:-.04em;margin-top:26px;white-space:nowrap}
 .last ol{padding:0;list-style:none}.last li{padding:18px 0;border-top:1px solid #b9cbdd}.last li:last-child{border-bottom:1px solid #b9cbdd}.last li p{color:#3d5270;margin-top:4px;font-size:16px}
 footer{background:var(--night);font-size:15px;color:var(--soft)}footer.band{padding-block:40px}footer p{max-width:80ch}footer p+p{margin-top:12px}
 @media(max-width:820px){
 .stage::after{content:none}.stage{grid-area:auto;height:56vh;height:56svh;z-index:2}.chaps{grid-area:auto;background:var(--night)}
 .chaps section{width:auto;margin:0 20px;padding:34px 0 60px;min-height:62vh;justify-content:flex-start}.bar{padding:8px 16px 10px}
-.rec{grid-template-columns:minmax(0,1fr)}.last{grid-template-columns:minmax(0,1fr)}h1{font-size:36px}}
+.rec,.brake{grid-template-columns:minmax(0,1fr)}.out{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 14px}.out .all{grid-column:1/-1}.out b{font-size:clamp(20px,6.2vw,34px)}.last{grid-template-columns:minmax(0,1fr)}h1{font-size:36px}}
 </style>
 </head>
 <body>
@@ -53,7 +61,7 @@ footer{background:var(--night);font-size:15px;color:var(--soft)}footer.band{padd
   <div class="stage" id="stage">
     <div class="bar" role="group" aria-label="Commandes du robot">
       <div class="seg" id="moves" role="group" aria-label="Mouvement"></div>
-      <div class="seg"><button id="xray" aria-pressed="false">Voir l’intérieur</button><button id="turn">Tourner</button><button id="in" aria-label="Zoom avant">+</button><button id="out" aria-label="Zoom arrière">−</button></div>
+      <div class="seg"><button id="xray" aria-pressed="false">Intérieur</button><button id="turn">Tourner</button><button id="in" aria-label="Zoom avant">+</button><button id="out" aria-label="Zoom arrière">−</button></div>
       <div class="seg"><label for="ex">Éclater <input type="range" id="ex" min="0" max="100" value="0"></label></div>
       <div class="seg" id="cols" role="group" aria-label="Finition"></div>
     </div>
@@ -66,8 +74,8 @@ footer{background:var(--night);font-size:15px;color:var(--soft)}footer.band{padd
     </section>
     <section>
       <h2>Sans courant, il s’agenouille</h2>
-      <p>Un bipède sans dispositif dédié s’effondre quand on coupe son alimentation. Les genoux de HUMA freineraient la descente en deux temps : doucement, puis plus fort près du sol. Une petite réserve d’énergie servirait à reculer le pied arrière.</p>
-      <div class="fig"><div><b>0,9 s</b>pour passer de debout à genou</div><div><b>≈ 230 J</b>à absorber, pour 62 kg descendus de 38 cm</div></div>
+      <p>Un bipède sans dispositif dédié s’effondre quand on coupe son alimentation. Les genoux de HUMA freineraient la descente en deux temps : d’abord doucement, puis fort près du sol. Une petite réserve d’énergie servirait à reculer le pied arrière.</p>
+      <div class="fig"><div><b>1,3 s</b>pour passer de debout à genou</div><div><b>≈ 230 J</b>à absorber, pour 62 kg descendus de 38 cm</div></div>
       <button class="btn" data-pose="descente">Couper le courant</button>
     </section>
     <section>
@@ -95,6 +103,20 @@ footer{background:var(--night);font-size:15px;color:var(--soft)}footer.band{padd
   </div>
 </div>
 
+<div class="band brake" id="frein">
+  <div>
+    <h2>Freinez-le vous-même</h2>
+    <p class="in">Le courant est coupé et 46,5 kg pèsent sur un genou. Réglez les deux freins pour poser la jambe en douceur, même quand le moteur est chaud ou la charge différente.</p>
+    <div class="pre" id="fpre" role="group" aria-label="Réglages types"></div>
+    <label for="f1">Premier frein, dès la coupure <b id="f1v"></b><input type="range" id="f1" min="0" max="80" step="2"></label>
+    <label for="f2">Second frein, 15 cm avant le sol <b id="f2v"></b><input type="range" id="f2" min="0" max="240" step="5"></label>
+    <button class="btn" id="fgo">Couper le courant</button>
+  </div>
+  <svg id="fsvg" viewBox="0 0 460 400" role="img" aria-label="Jambe pliée au cours de la descente et vitesse de la hanche selon sa hauteur"></svg>
+  <div class="out" id="fout" aria-live="polite"></div>
+  <p class="note">Freins exprimés en N·m·s/rad. Calcul simplifié d’une jambe guidée : il ignore la souplesse des pièces et l’équilibre du robot. Les cent essais font varier la charge de 40 à 53 kg, la température du moteur, le frottement, la posture et l’élan. Seul le banc dira si le modèle a raison.</p>
+</div>
+
 <div class="band sky">
   <h2>Huit critères, trois renoncements</h2>
   <p class="in">Aucun robot n’est le meilleur en tout. Voici ce que d’autres fabricants publient, et ce que HUMA vise. Il laisse la force, la vitesse et l’immersion à d’autres : elles n’aident pas à prendre soin.</p>
@@ -104,7 +126,7 @@ footer{background:var(--night);font-size:15px;color:var(--soft)}footer.band{padd
 <div class="band last">
   <div><h2>Le titre se gagne par la preuve</h2><p class="score" aria-label="0 épreuve réussie sur 5">0 / 5</p><p>épreuves réussies aujourd’hui. HUMA pourra se dire le meilleur dans son domaine le jour où ce chiffre sera 5.</p></div>
   <ol>
-    <li><h3>Prouver la descente sur une seule jambe</h3><p>Un banc coupe le courant mille fois. Sans freinage fiable, le projet s’arrête ici.</p></li>
+    <li><h3>Prouver la descente sur une seule jambe</h3><p>Un banc coupe le courant mille fois. Sans freinage fiable, le projet s’arrête ici. <a href="https://claude.ai/artifact/X1G6eyPy1YGS2v3QaSMTtR">Lire le cahier des charges</a></p></li>
     <li><h3>Construire un robot complet sous harnais</h3><p>Il marche, s’agenouille et se relève en laboratoire, sans public.</p></li>
     <li><h3>Faire mesurer les cinq valeurs par un laboratoire indépendant</h3><p>Toucher, descente, autonomie, bruit et axes, avec un protocole publié.</p></li>
     <li><h3>Inviter les autres fabricants à refaire les épreuves</h3><p>Un record qui ne se répète pas ne compte pas.</p></li>
@@ -113,11 +135,12 @@ footer{background:var(--night);font-size:15px;color:var(--soft)}footer.band{padd
 </main>
 <footer class="band">
   <p>Chiffres des fabricants relevés le 22 décembre 2026 : <a href="https://www.figure.ai/news/introducing-figure-03">Figure 03</a>, <a href="https://www.1x.tech/neo">1X NEO</a>, <a href="https://bostondynamics.com/products/atlas/">Boston Dynamics Atlas</a>. Course de Pékin : <a href="https://www.npr.org/2026/04/20/g-s1-118086/humanoid-robot-half-marathon">NPR</a> et <a href="https://www.irunfar.com/2026-beijing-e-town-half-marathon-humanoid-robot-beats-human-world-record">iRunFar</a>. Les fabricants ne mesurent pas tous de la même façon : la comparaison reste indicative et ne couvre pas tous les robots.</p>
-  <p>Freiner un moteur de robot par court-circuit lors d’une perte de courant fait déjà l’objet de brevets, dont <a href="https://patents.google.com/patent/US12311543">US 12,311,543</a> de Boston Dynamics. La solution de HUMA reste à choisir et à vérifier.</p>
+  <p>Freiner un moteur de robot par court-circuit lors d’une perte de courant fait déjà l’objet de brevets, dont <a href="https://patents.google.com/patent/US12311543">US 12,311,543</a> de Boston Dynamics. Une demande européenne de la même famille, <a href="https://patents.google.com/patent/EP4434152A1/en">EP 4434152</a>, est en cours. La solution de HUMA reste à choisir et à vérifier.</p>
   <p>Dessin original RIPOSE. Pour les premiers établissements, RIPOSE recommande toujours son robot à roues : <a href="https://claude.ai/artifact/1Vdr1JH1gic1no6F6q7KGW">dossier RIPOSE Robotics</a>.</p>
 </footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="huma.js"></script>
+<script src="frein.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id), narrow = matchMedia('(max-width:820px)');
@@ -126,7 +149,7 @@ const cols = [['Craie', '#f1f4f7', '#0b2a63', .02, '#7da3c9'], ['Nuit', '#17397c
 // [critère, sens, verdict, classe, autre, valeur, texte, HUMA valeur, texte, épreuve]
 const recs = [
   ['Toucher', 'Moins, c’est mieux', 'Dépasser', 'go', 'Figure 03', 3, '3 g', 2, '2 g', 'Poser des masses étalons sur chaque pulpe, cent fois par doigt.'],
-  ['Arrêt sans chute', 'Sur courant coupé', 'Établir', 'go', 'Aucun chiffre trouvé sur les pages consultées', 0, '', .9, '0,9 s', 'Couper l’alimentation à un instant tiré au sort, en marche comme à l’arrêt.'],
+  ['Arrêt sans chute', 'Sur courant coupé', 'Établir', 'go', 'Aucun chiffre trouvé sur les pages consultées', 0, '', 1.3, '1,3 s', 'Couper l’alimentation à un instant tiré au sort, en marche comme à l’arrêt.'],
   ['Autonomie', 'Plus, c’est mieux', 'Dépasser', 'go', 'Atlas et 1X NEO', 4, '4 h', 5, '5 h', 'Enchaîner marche, port et attente jusqu’à la batterie vide.'],
   ['Bruit', 'Moins, c’est mieux', 'Égaler', '', '1X NEO', 22, '22 dB', 22, '22 dB', 'Mesurer à un mètre dans une chambre calme, robot en mouvement.'],
   ['Mobilité', 'Axes, mains comprises', 'Égaler', '', '1X NEO, somme des axes publiés', 75, '75', 76, '76', 'Compter les axes réellement motorisés.'],
@@ -159,6 +182,40 @@ else {
   addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = $('stage').getBoundingClientRect(), c = narrow.matches ? .5 : .7; HU.gaze(Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - c) * 2)), Math.max(-1, Math.min(1, (.32 - (e.clientY - r.top) / r.height) * 2))); }, { passive: true });
   // Hors de l’écran, la 3D s’arrête
   new IntersectionObserver(([e]) => { e.isIntersecting ? HU.host($('stage')) : HU.host(null); }).observe($('story'));
+}
+// Simulateur de freinage : indépendant de la 3D
+{
+const F = window.FREIN, still = matchMedia('(prefers-reduced-motion:reduce)').matches, fr = (v, d) => v.toFixed(d).replace('.', ',');
+const pre = [['Sans frein', 0, 0], ['Un seul frein', 28, 28], ['Deux freins', 28, 160]];
+const Y = h => 352 - (h + .085) * 340, X = v => 214 + v * 76, AX = 70, S = 340;
+let res, raf = 0;
+$('fpre').innerHTML = pre.map((p, i) => `<button data-i="${i}">${p[0]}</button>`).join('');
+const frame = i => {
+  const [t, h] = res.path[i], [kx, ky] = F.knee(h), hy = Y(h), px = AX + kx * S, py = Y(ky), ay = Y(0), run = res.path.slice(0, i + 1);
+  const line = p => p.map(([, a, v], j) => (j ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(a).toFixed(1)).join('');
+  const y1 = Y(F.HF), y0 = Y(F.H0), [, , v] = res.path[i], bad = res.v > F.lim.v, c = bad ? '#a3242f' : '#0c2c6e';
+  $('fsvg').innerHTML = `<path d="M10 352H450" stroke="#0a1f44" stroke-width="2"/>
+  <path d="M${X(0)} ${y0 - 12}V${y1}H${X(3)}" fill="none" stroke="#7d93ad"/><rect x="${X(0)}" y="${y1 - 7}" width="${X(F.lim.v) - X(0)}" height="7" fill="#0c2c6e"/>
+  ${[0, 1, 2, 3].map(n => `<text x="${X(n)}" y="${y1 + 20}" text-anchor="middle">${n}</text>`).join('')}<text x="${X(3)}" y="${y1 + 42}" text-anchor="end">Vitesse de descente, m/s</text><text x="${X(0) + 8}" y="${y1 + 64}">Barre bleue : arrivée douce</text>
+  <path d="${line(res.path)}" fill="none" stroke="${c}" stroke-opacity=".28" stroke-width="3"/><path d="${line(run)}" fill="none" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M${AX + 30} ${hy}H${X(v)}" stroke="#7d93ad" stroke-dasharray="3 5"/><circle cx="${X(v)}" cy="${hy}" r="7" fill="${c}"/>
+  <path d="M${AX} ${ay}L${px} ${py}L${AX} ${hy}" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/><path d="M${AX} ${ay}L${px} ${py}L${AX} ${hy}" fill="none" stroke="#8fb9de" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M${AX - 26} 351q0-20 26-20h22q22 4 24 20z" fill="#0a1f44"/><circle cx="${px}" cy="${py}" r="15" fill="#0c2c6e"/><circle cx="${px}" cy="${py}" r="6" fill="#8fd0ff"/>
+  <rect x="${AX - 44}" y="${hy - 46}" width="88" height="42" rx="8" fill="#0a1f44"/><text x="${AX}" y="${hy - 20}" text-anchor="middle" style="fill:#fff">46,5 kg</text><circle cx="${AX}" cy="${hy}" r="11" fill="#0c2c6e"/>
+  <text x="${X(3)}" y="336" text-anchor="end" style="font-size:34px;font-weight:640;fill:#0a1f44">${fr(t, 2)} s</text>`;
+};
+const drop = () => { cancelAnimationFrame(raf); if (still) return frame(res.path.length - 1); const a = performance.now(); let i = 0; const step = n => { const t = (n - a) / 1000; while (i < res.path.length - 1 && res.path[i + 1][0] <= t) i++; frame(i); if (i < res.path.length - 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+const calc = () => {
+  cancelAnimationFrame(raf); const a = +$('f1').value, b = +$('f2').value, L = F.lim; res = F.run(46.5, a, b, { log: true });
+  $('f1v').textContent = a; $('f2v').textContent = b; [...$('fpre').children].forEach((x, i) => x.setAttribute('aria-pressed', pre[i][1] === a && pre[i][2] === b));
+  const all = F.many(a, b, .15), n = all.filter(Boolean).length, cell = (good, v, t) => `<div class="${good ? '' : 'bad'}"><b>${v}</b>${good ? t : `<strong>Hors seuil.</strong> ${t}`}</div>`;
+  $('fout').innerHTML = cell(!res.fall && res.t >= L.tMin && res.t <= L.tMax, res.fall ? '> 6 s' : fr(res.t, 2) + ' s', 'Durée visée : 0,8 à 1,6 s') + cell(res.v <= L.v, fr(res.v, 2) + ' m/s', 'À l’arrivée, 0,5 au plus') + cell(res.T <= L.T, Math.round(res.T) + ' N·m', 'Au genou, 300 au plus')
+    + `<div class="all"><div class="dots" aria-hidden="true">${all.map(o => `<i class="${o ? '' : 'x'}"></i>`).join('')}</div><strong>${n} essais simulés sur 100</strong> respectent les trois seuils quand les conditions varient.</div>`;
+  frame(res.path.length - 1);
+};
+const set = i => { $('f1').value = pre[i][1]; $('f2').value = pre[i][2]; calc(); };
+$('fpre').onclick = e => { const b = e.target.closest('button'); if (b) { set(+b.dataset.i); drop(); } };
+$('f1').oninput = $('f2').oninput = calc; $('fgo').onclick = drop; set(2);
 }
 }
 </script>
