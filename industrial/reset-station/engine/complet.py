@@ -18,7 +18,7 @@ def main():
     out = fitz.open((OUT/"_draft"/"html_atelier" if AT else OUT/"dossier")/"RESET-STATION_Dossier-technique.pdf"); toc = out.get_toc(); n0 = len(out); W, H = out[1].rect.width, out[1].rect.height
     a = len(out)+1                                                   # A. rendus
     for i, (n, leg) in enumerate(VUES, 1):
-        im = Image.open(OUT/"renders"/f"{n}.png").convert("RGB"); b = io.BytesIO(); im.thumbnail((2000, 2000) if AT else im.size); im.save(b, "JPEG", quality=80 if AT else 90); p = out.new_page(width=W, height=H)
+        im = Image.open(OUT/"renders"/f"{n}.png").convert("RGB"); b = io.BytesIO(); im.thumbnail((1600, 1600) if AT else im.size); im.save(b, "JPEG", quality=74 if AT else 90); p = out.new_page(width=W, height=H)
         p.insert_image(fitz.Rect(28, 28, W-28, H-44), stream=b.getvalue()); t(p, 28, H-22, leg, 10, BOLD, NAVY); s = f"Annexe A, {i} / {len(VUES)}"; t(p, W-28-fitz.Font(fontfile=REG).text_length(s, 8), H-22, s, 8, REG, SOFT)
     pat = fitz.open(OUT/"plans"/"RESET-STATION_Patrons_echelle-1-1.pdf"); c = len(out)+1      # B. patrons
     p = out.new_page(width=W, height=H); t(p, 43, 62, "Annexe B. Patrons à l'échelle 1:1", 22, BOLD, NAVY)
