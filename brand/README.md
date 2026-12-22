@@ -28,6 +28,8 @@ RIPOSE est un projet : aucun lieu n'est ouvert, aucun partenaire n'est signé, a
 
 Logos, pictogrammes et images : `assets/`.
 
+Modèles Canva : les 8 modèles A4 ont été recréés dans le Canva du fondateur. Les 5 modèles écran restent à importer depuis `12_Modeles_Canva_ecran.pptx`.
+
 ## À valider avant usage
 
 - **Droit du travail** : relecture par un avocat de tous les documents RH. Des règles disciplinaires ou de sécurité ne s'imposent qu'après la procédure du règlement intérieur.
