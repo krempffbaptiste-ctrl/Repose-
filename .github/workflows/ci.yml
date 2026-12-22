@@ -64,14 +64,14 @@ jobs:
           path: playwright-report
           retention-days: 7
 
-  krempf-ventures:
+  krempff-ventures:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:
       run:
-        working-directory: krempf-ventures/site
+        working-directory: krempff-ventures/site
     env:
-      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/krempf
+      DATABASE_URL: postgres://postgres:postgres@127.0.0.1:5432/krempff
       APP_URL: http://localhost:3100
       NEXT_TELEMETRY_DISABLED: "1"
     services:
@@ -79,7 +79,7 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_PASSWORD: postgres
-          POSTGRES_DB: krempf
+          POSTGRES_DB: krempff
         ports: ["5432:5432"]
         options: >-
           --health-cmd "pg_isready -U postgres"
@@ -90,7 +90,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: krempf-ventures/site/package-lock.json
+          cache-dependency-path: krempff-ventures/site/package-lock.json
       - run: npm ci
       - run: npm run db:migrate
       - run: npm test
