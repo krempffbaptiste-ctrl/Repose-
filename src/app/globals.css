@@ -69,6 +69,7 @@
   --color-warning: var(--warning);
   --color-success: var(--success);
   --color-ring: var(--ring);
+  --color-sky: var(--sky, #B9D3EA);
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
   --radius-xl2: 1.25rem;
@@ -100,3 +101,22 @@ body {
 .ambience-access { background: radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, #E7E7E7 60%, #CFCFCF 100%); }
 .ambience-food { background: radial-gradient(120% 90% at 80% 80%, #EAD9BF 0%, #D8B98E 55%, #A9845A 100%); }
 .ambience-bag { background: radial-gradient(120% 90% at 20% 20%, #4A5568 0%, #2D3748 55%, #1A202C 100%); }
+
+/* RIPOSE CONNECT — same night / ivory base as the parent brand, with light blue as its accent */
+.connect {
+  --accent: #2C5A8A;       /* ≥5.5:1 on ivory, white and --accent-soft */
+  --accent-soft: #E1ECF6;
+  --sand-soft: #E9F0F7;
+  --surface-2: #EEF2F6;
+  --border: #D9DFE6;
+  --sky: #B9D3EA;
+}
+.dark .connect {
+  --accent: #9CC3E8;
+  --accent-soft: #1B2F49;
+  --sand-soft: #17283F;
+  --surface-2: #16263D;
+  --border: #263B57;
+  --primary: #B9D3EA;
+  --primary-foreground: #101010;
+}

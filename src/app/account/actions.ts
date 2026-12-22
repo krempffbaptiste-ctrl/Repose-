@@ -189,7 +189,9 @@ export async function deleteAccountAction(_: FormState, form: FormData): Promise
     const anon = `deleted-${u.id}@deleted.invalid`;
     await tx`update users set email = ${anon}, password_hash = null, phone = null, phone_verified_at = null, mfa_secret_enc = null, mfa_enabled = false, status = 'deleted', deleted_at = now() where id = ${u.id}`;
     await tx`update profiles set first_name = null, last_name = null, display_name = null, avatar_url = null, preferences = '{}'::jsonb where user_id = ${u.id}`;
-    await tx`update invoices set buyer = jsonb_build_object('name', 'Client supprimé / deleted customer') where user_id = ${u.id}`;
+    await tx`update invoices set buyer = jsonb_build_object('name', 'Client supprimé / deleted customer') where user_id = ${u.id} and connect_order_id is null`; // equipment invoices are addressed to the establishment
+    await tx`delete from connect_reservations where user_id = ${u.id}`;
+    await tx`delete from connect_members where user_id = ${u.id}`;
     await tx`delete from favorites where user_id = ${u.id}`;
     await tx`delete from push_subscriptions where user_id = ${u.id}`;
     await tx`delete from notifications where user_id = ${u.id}`;

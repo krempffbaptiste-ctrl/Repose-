@@ -8,6 +8,7 @@ import postgres from "postgres";
 import { loadEnvConfig } from "@next/env";
 import { createHash, randomBytes } from "node:crypto";
 import { hashPassword, randomToken } from "../src/server/crypto";
+import { seedConnect } from "./seed-connect";
 
 loadEnvConfig(process.cwd()); // same .env files as the app (never overrides platform variables)
 // A production build only seeds the fictitious demo data for an explicit demo deployment.
@@ -93,7 +94,7 @@ const sha = (s: string) => createHash("sha256").update(s).digest("hex");
 
 async function main() {
   const existing = await sql`select 1 from locations limit 1`;
-  if (existing.length) { console.log("Database already seeded. Use npm run db:reset to start over."); await sql.end(); return; }
+  if (existing.length) { await seedConnect(sql); console.log("Database already seeded. Use npm run db:reset to start over."); await sql.end(); return; }
 
   const [hq] = await sql`insert into organizations (name, kind, country_code, is_demo) values ('RIPOSE (démo)', 'ripose_hq', 'FR', true) returning id`;
   const [fr] = await sql`insert into organizations (name, kind, country_code, parent_id, is_demo) values ('Franchise Démo Rhône (fictive)', 'franchise', 'FR', ${hq!.id}, true) returning id`;
@@ -284,6 +285,8 @@ async function main() {
   for (const [month, cat, amount] of [[0, "rent", 1200000], [0, "staff", 900000], [0, "energy", 150000], [0, "cleaning", 200000], [0, "maintenance", 60000]] as const) {
     await sql`insert into cost_entries (location_id, period_month, category, amount_cents) values (${cdg}, date_trunc('month', now() - make_interval(months => ${month}))::date, ${cat}, ${amount})`;
   }
+
+  await seedConnect(sql);
 
   console.log("\nDemo data seeded (fictitious).");
   console.log(`Demo accounts: client@ / founder@ / admin@ / manager@ / frontdesk@ / cleaner@ / tech@ / security@ / accountant@ / franchisee@ / partner@ / practitioner@ / coach@ / corporate@ demo.ripose.ai`);

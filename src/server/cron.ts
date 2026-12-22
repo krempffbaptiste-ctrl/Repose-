@@ -4,6 +4,7 @@ import { releaseExpiredHolds } from "./booking";
 import { releaseStaleOrders } from "./food";
 import { processSubscriptionPeriods } from "./subscriptions";
 import { notify } from "./notify";
+import { connectTick } from "./connect/space";
 
 /** Periodic maintenance. Every step is idempotent and safe to run concurrently or repeatedly. */
 export async function runTick() {
@@ -34,6 +35,7 @@ export async function runTick() {
       and not exists (select 1 from notifications n where n.user_id = b.user_id and n.kind = 'booking_reminder' and n.link = '/account/bookings/' || b.id)`;
   for (const b of due) await notify(b.user_id, { kind: "booking_reminder", title: { fr: "C'est bientôt", en: "Starting soon" }, body: { fr: "Votre réservation commence dans moins d'une heure. Vos codes d'accès sont dans « Mon accès ».", en: "Your booking starts within the hour. Your access codes are in “My access”." }, link: `/account/bookings/${b.id}` });
   out.reminders = due.length;
+  Object.assign(out, await connectTick());
   await sql`delete from rate_limits where window_start < now() - interval '1 day'`;
   return out;
 }

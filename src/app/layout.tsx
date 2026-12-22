@@ -5,6 +5,9 @@ import { getI18n } from "@/i18n/server";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { BottomNav, CookieBanner, SwRegister } from "@/components/layout/client-controls";
+import { ChromeSwitch } from "@/components/connect/chrome-switch";
+import { ConnectHeader } from "@/components/connect/header";
+import { ConnectFooter } from "@/components/connect/footer";
 import { env } from "@/server/env";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,10 +44,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
-        <Header />
+        <ChromeSwitch main={<Header />} connect={<ConnectHeader />} />
         <main id="main" tabIndex={-1} className="focus:outline-none">{children}</main>
-        <Footer />
-        <BottomNav labels={{ home: t("common.mobile.home"), explore: t("common.mobile.explore"), book: t("common.mobile.book"), access: t("common.mobile.access"), profile: t("common.mobile.profile"), nav: t("common.nav.mobileNav") }} />
+        <ChromeSwitch main={<><Footer /><BottomNav labels={{ home: t("common.mobile.home"), explore: t("common.mobile.explore"), book: t("common.mobile.book"), access: t("common.mobile.access"), profile: t("common.mobile.profile"), nav: t("common.nav.mobileNav") }} /></>} connect={<ConnectFooter />} />
         {!consent && <CookieBanner privacyHref="/legal/cookies" labels={{ title: t("common.cookie.title"), text: t("common.cookie.text"), accept: t("common.cookie.accept"), refuse: t("common.cookie.refuse") }} />}
         <SwRegister />
       </body>

@@ -14,6 +14,7 @@ const NAV: [string, string, string[]][] = [
   ["users", "/admin/users", ["users.manage"]],
   ["finance", "/admin/finance", ["finance.refund"]],
   ["costs", "/admin/costs", ["finance.read"]],
+  ["connect", "/admin/connect", ["connect.manage"]],
   ["practitioners", "/admin/practitioners", ["practitioners.verify"]],
   ["applications", "/admin/applications", ["network.manage"]],
   ["partners", "/admin/partners", ["network.manage"]],

@@ -26,4 +26,9 @@ export const FEATURES: { key: string; state: FeatureState; fr: string; en: strin
   { key: "plan_credits", state: "planned", fr: "Utilisation des crédits mensuels inclus dans les formules RIPOSE PASS", en: "Spending the monthly credits included in RIPOSE PASS plans" },
   { key: "command_center", state: "real", fr: "Command Center, opérations (accueil, nettoyage, maintenance, incidents, cuisine), audit", en: "Command Center, operations (front desk, cleaning, maintenance, incidents, kitchen), audit" },
   { key: "locations", state: "simulated", fr: "Établissements : tous fictifs (démonstration)", en: "Locations: all fictitious (demonstration)" },
+  { key: "connect_shop", state: "real", fr: "RIPOSE CONNECT : catalogue, comparateur, configurateur, demandes de devis, devis en ligne, espace client, administration", en: "RIPOSE CONNECT: catalogue, comparison, configurator, quote requests, online quotes, customer space, administration" },
+  { key: "connect_cocoons", state: "real", fr: "Gestion des cocons : disponibilité, réservation, nettoyage, maintenance, statistiques anonymes (k ≥ 5)", en: "Cocoon management: availability, booking, cleaning, maintenance, anonymous statistics (k ≥ 5)" },
+  { key: "connect_orders", state: "planned", fr: "RIPOSE CONNECT : commande directe et paiement par carte (développés, fermés tant que produit, prix, stock, conditions et compte Stripe ne sont pas validés)", en: "RIPOSE CONNECT: direct orders and card payment (built, closed until product, price, stock, terms and the Stripe account are validated)" },
+  { key: "connect_rent_autopay", state: "planned", fr: "RIPOSE CONNECT : prélèvement automatique des loyers", en: "RIPOSE CONNECT: automatic rental payments" },
+  { key: "connect_devices", state: "planned", fr: "Cocons connectés : capteurs, contrôle à distance (aucun matériel relié)", en: "Connected cocoons: sensors, remote control (no hardware linked)" },
 ];

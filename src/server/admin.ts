@@ -319,4 +319,4 @@ export async function myPerms(userId: string, perms: string[]): Promise<Set<stri
     select p, (app.has_perm(p, null) or exists (select 1 from locations l where app.has_perm(p, l.id))) as ok from unnest(${perms}::text[]) p`);
   return new Set(rows.filter((r) => r.ok).map((r) => r.p));
 }
-export const ADMIN_PERMS = ["analytics.read", "finance.read", "finance.refund", "catalog.manage", "locations.create", "users.manage", "roles.superadmin", "audit.read", "practitioners.verify", "network.manage", "support.manage"];
+export const ADMIN_PERMS = ["analytics.read", "finance.read", "finance.refund", "catalog.manage", "locations.create", "users.manage", "roles.superadmin", "audit.read", "practitioners.verify", "network.manage", "support.manage", "connect.manage"];

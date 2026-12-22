@@ -15,6 +15,8 @@ This file mirrors `src/lib/features.ts`, which is the single source of truth. Th
 | `partners` | Partner API (availability, locations) — no signed partner | API partenaires (disponibilités, établissements) — aucun partenaire signé |
 | `business` | Company accounts: allowances, budget, prepaid credit, invitations, anonymous insights (k ≥ 5, health excluded) | Comptes entreprise : enveloppes, budget, crédit prépayé, invitations, statistiques anonymes (k ≥ 5, santé exclue) |
 | `command_center` | Command Center, operations (front desk, cleaning, maintenance, incidents, kitchen), audit | Command Center, opérations (accueil, nettoyage, maintenance, incidents, cuisine), audit |
+| `connect_shop` | RIPOSE CONNECT: catalogue, comparison, configurator, quote requests, online quotes, customer space, administration | RIPOSE CONNECT : catalogue, comparateur, configurateur, demandes de devis, devis en ligne, espace client, administration |
+| `connect_cocoons` | Cocoon management: availability, booking, cleaning, maintenance, anonymous statistics (k ≥ 5) | Gestion des cocons : disponibilité, réservation, nettoyage, maintenance, statistiques anonymes (k ≥ 5) |
 
 ## Simulated (sandbox / simulation adapter, labelled in the UI)
 
@@ -38,6 +40,9 @@ This file mirrors `src/lib/features.ts`, which is the single source of truth. Th
 | `vending` | Connected vending machines | Distributeurs connectés |
 | `wallet` | Apple Wallet / Google Wallet | Apple Wallet / Google Wallet |
 | `giftcards` | Gift cards | Cartes cadeaux |
+| `connect_orders` | RIPOSE CONNECT: direct orders and card payment (built, closed until product, price, stock, terms and the Stripe account are validated) | RIPOSE CONNECT : commande directe et paiement par carte (développés, fermés tant que produit, prix, stock, conditions et compte Stripe ne sont pas validés) |
+| `connect_rent_autopay` | RIPOSE CONNECT: automatic rental payments | RIPOSE CONNECT : prélèvement automatique des loyers |
+| `connect_devices` | Connected cocoons: sensors, remote control (no hardware linked) | Cocons connectés : capteurs, contrôle à distance (aucun matériel relié) |
 | `wearables` | Apple Health, Health Connect, Garmin, Strava | Apple Santé, Health Connect, Garmin, Strava |
 | `corporate_topup` | Company credit top-up (bank transfer / invoice) | Rechargement du crédit entreprise (virement / facture) |
 | `plan_credits` | Spending the monthly credits included in RIPOSE PASS plans | Utilisation des crédits mensuels inclus dans les formules RIPOSE PASS |

@@ -19,8 +19,10 @@ import network from "./network";
 import legal from "./legal";
 import support from "./support";
 import pro from "./pro";
+import connect from "./connect";
+import connectAdmin from "./connect-admin";
 
-const namespaces = { common, home, auth, explore, booking, access, account, universes, health, food, pass, ai, business, admin, ops, network, legal, support, pro } as const;
+const namespaces = { common, home, auth, explore, booking, access, account, universes, health, food, pass, ai, business, admin, ops, network, legal, support, pro, connect, connectAdmin } as const;
 
 function build(locale: Locale): Dict {
   const out: Dict = {};

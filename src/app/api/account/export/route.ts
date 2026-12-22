@@ -26,6 +26,13 @@ export async function GET() {
     reviews: await tx`select rating, comment, created_at from reviews where user_id = ${u.id}`,
     supportTickets: await tx`select subject, status, created_at from support_tickets where user_id = ${u.id}`,
     notifications: await tx`select kind, category, title, created_at, read_at from notifications where user_id = ${u.id}`,
+    connect: {
+      requests: await tx`select reference, kind, status, establishment, contact_name, email, phone, message, created_at from connect_quotes where user_id = ${u.id}`,
+      orders: await tx`select reference, status, total_cents, currency, created_at from connect_orders where user_id = ${u.id}`,
+      memberships: await tx`select c.name, m.role, m.created_at from connect_members m join connect_customers c on c.id = m.customer_id where m.user_id = ${u.id}`,
+      reservations: await tx`select starts_at, ends_at, status from connect_reservations where user_id = ${u.id}`,
+      serviceRequests: await tx`select reference, category, description, status, created_at from connect_service_requests where user_id = ${u.id}`,
+    },
     appointments: await tx`select starts_at, ends_at, status, created_at from appointments where patient_id = ${u.id}`,
     fitness: { goals: await tx`select * from fitness_goals where user_id = ${u.id}`, workouts: await tx`select * from workouts where user_id = ${u.id}` },
   }));

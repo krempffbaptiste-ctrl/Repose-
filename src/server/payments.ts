@@ -8,7 +8,7 @@ import { includedTax } from "@/lib/pricing";
 import { randomUUID } from "node:crypto";
 import { captureError } from "./observability";
 
-export type Purpose = "booking" | "order" | "subscription" | "gift_card";
+export type Purpose = "booking" | "order" | "subscription" | "gift_card" | "connect_order";
 
 const SELLER = { name: "RIPOSE (entité juridique à confirmer)", address: "À compléter avant production", vat_number: "À compléter" };
 
@@ -34,6 +34,12 @@ export async function startPayment(userId: string, purpose: Purpose, refId: stri
       if (!s || !["pending_payment", "past_due"].includes(s.status)) throw new BookingError("not_payable");
       return { email: u!.email, amount: s.price_cents, currency: s.currency, description: `RIPOSE PASS ${s.key.toUpperCase()} — 1 mois`, success: `/account/subscription?paid=1`, cancel: `/pass`, holdUntil: null };
     }
+    if (purpose === "connect_order") {
+      // RLS: only an owner/manager of the establishment can read (hence pay) the order
+      const [o] = await tx<{ total_cents: number; currency: string; status: string; reference: string; payment_method: string }[]>`select total_cents, currency, status, reference, payment_method from connect_orders where id = ${refId}`;
+      if (!o || o.status !== "pending_payment" || o.payment_method !== "card") throw new BookingError("not_payable");
+      return { email: u!.email, amount: o.total_cents, currency: o.currency, description: `RIPOSE CONNECT — commande ${o.reference}`, success: `/connect/espace/commandes/${refId}?paid=1`, cancel: `/connect/espace/commandes/${refId}`, holdUntil: null };
+    }
     const [g] = await tx<{ initial_cents: number; currency: string; status: string }[]>`select initial_cents, currency, status from gift_cards where id = ${refId} and purchaser_id = ${userId}`;
     if (!g || g.status !== "pending_payment") throw new BookingError("not_payable");
     return { email: u!.email, amount: g.initial_cents, currency: g.currency, description: "Carte cadeau RIPOSE", success: `/account/rewards?gift=1`, cancel: `/account/rewards`, holdUntil: null };
@@ -41,7 +47,9 @@ export async function startPayment(userId: string, purpose: Purpose, refId: stri
   if (ctx.amount <= 0) throw new BookingError("nothing_to_pay");
 
   const provider = paymentProvider();
-  const col = purpose === "booking" ? "booking_id" : purpose === "order" ? "order_id" : purpose === "subscription" ? "subscription_id" : "gift_card_id";
+  // Equipment orders are never paid through the simulation (also enforced by a database constraint).
+  if (purpose === "connect_order" && provider.simulated) throw new BookingError("not_payable");
+  const col = purpose === "connect_order" ? "connect_order_id" : purpose === "booking" ? "booking_id" : purpose === "order" ? "order_id" : purpose === "subscription" ? "subscription_id" : "gift_card_id";
   // One open payment per target (unique partial index): reuse it, or replace it if provider/amount changed.
   const paymentId = await asSystem(async (tx) => {
     const [open] = await tx<{ id: string; provider: string; amount_cents: number; currency: string }[]>`
@@ -49,8 +57,8 @@ export async function startPayment(userId: string, purpose: Purpose, refId: stri
     if (open && open.provider === provider.name && open.amount_cents === ctx.amount && open.currency.trim() === ctx.currency.trim()) return open.id;
     if (open) await tx`update payments set status = 'cancelled', failure_reason = 'superseded' where id = ${open.id}`;
     const [p] = await tx<{ id: string }[]>`
-      insert into payments (user_id, booking_id, order_id, subscription_id, gift_card_id, purpose, provider, idempotency_key, amount_cents, currency, status)
-      values (${userId}, ${purpose === "booking" ? refId : null}, ${purpose === "order" ? refId : null}, ${purpose === "subscription" ? refId : null}, ${purpose === "gift_card" ? refId : null},
+      insert into payments (user_id, booking_id, order_id, subscription_id, gift_card_id, connect_order_id, purpose, provider, idempotency_key, amount_cents, currency, status)
+      values (${userId}, ${purpose === "booking" ? refId : null}, ${purpose === "order" ? refId : null}, ${purpose === "subscription" ? refId : null}, ${purpose === "gift_card" ? refId : null}, ${purpose === "connect_order" ? refId : null},
         ${purpose}, ${provider.name}, ${`${purpose}:${refId}:${randomUUID()}`}, ${ctx.amount}, ${ctx.currency}, 'requires_payment')
       on conflict do nothing returning id`;
     if (p) return p.id;
@@ -72,7 +80,7 @@ export async function startPayment(userId: string, purpose: Purpose, refId: stri
   return { redirectUrl: res.redirectUrl, paymentId };
 }
 
-type PaymentRow = { id: string; user_id: string; purpose: Purpose; status: string; amount_cents: number; refunded_cents: number; currency: string; booking_id: string | null; order_id: string | null; subscription_id: string | null; gift_card_id: string | null; provider: string; provider_ref: string | null };
+type PaymentRow = { id: string; user_id: string; purpose: Purpose; status: string; amount_cents: number; refunded_cents: number; currency: string; booking_id: string | null; order_id: string | null; subscription_id: string | null; gift_card_id: string | null; connect_order_id: string | null; provider: string; provider_ref: string | null };
 
 type AutoRefund = "slot_lost" | "not_payable" | "duplicate";
 export type ConfirmOutcome = { status: "succeeded" | "already" | "auto_refund"; p: PaymentRow; refundReason?: AutoRefund };
@@ -102,6 +110,9 @@ export async function confirmPaymentInTx(tx: Tx, paymentId: string): Promise<Con
     fulfilled = await activateSubscriptionInTx(tx, p.subscription_id);
   } else if (p.purpose === "gift_card" && p.gift_card_id) {
     fulfilled = (await tx`update gift_cards set status = 'active' where id = ${p.gift_card_id} and status = 'pending_payment' returning id`).length > 0;
+  } else if (p.purpose === "connect_order" && p.connect_order_id) {
+    const { confirmConnectOrderInTx } = await import("./connect/orders");
+    fulfilled = await confirmConnectOrderInTx(tx, p.connect_order_id);
   }
   await createInvoice(tx, p, p.purpose);
   const row = { ...p, status: "succeeded" };
@@ -120,7 +131,11 @@ export async function settleConfirmation(o: ConfirmOutcome): Promise<{ status: "
       : { kind: "refund", title: { fr: "Paiement remboursé", en: "Payment refunded" }, body: { fr: "Ce paiement ne correspondait plus à un élément payable (déjà payé, annulé ou expiré). Il est intégralement remboursé.", en: "This payment no longer matched a payable item (already paid, cancelled or expired). It has been fully refunded." } });
     return { status: o.refundReason === "slot_lost" ? "refunded_slot_lost" : "refunded" };
   }
-  if (o.status === "succeeded") {
+  if (o.status === "succeeded" && p.connect_order_id) {
+    const { notifyOrderPaid } = await import("./connect/orders");
+    await notifyOrderPaid(p.connect_order_id);
+    await notify(p.user_id, { kind: "payment_succeeded", title: { fr: "Paiement confirmé", en: "Payment confirmed" }, body: { fr: "Votre commande est confirmée. Notre équipe vous communiquera la date de livraison.", en: "Your order is confirmed. Our team will let you know the delivery date." }, link: `/connect/espace/commandes/${p.connect_order_id}` });
+  } else if (o.status === "succeeded") {
     const link = p.purpose === "booking" ? `/account/bookings/${p.booking_id}` : p.purpose === "order" ? `/food/orders/${p.order_id}` : "/account";
     await notify(p.user_id, { kind: "payment_succeeded", title: { fr: "Paiement confirmé", en: "Payment confirmed" }, body: { fr: "Votre paiement a été validé. Vos titres d'accès sont disponibles dans « Mon accès ».", en: "Your payment is confirmed. Your passes are available in “My access”." }, link });
   }
@@ -140,6 +155,37 @@ export async function failPayment(paymentId: string, reason: string) {
   await sql`update payments set status = 'failed', failure_reason = ${reason} where id = ${paymentId} and status in ('requires_payment','processing')`;
 }
 
+/** Equipment orders are invoiced by the company configured in the RIPOSE CONNECT settings, to the establishment. */
+async function connectParties(tx: Tx, orderId: string) {
+  const [s] = await tx<{ seller_name: string | null; seller_address: string | null; seller_registration: string | null; seller_vat_number: string | null }[]>`select seller_name, seller_address, seller_registration, seller_vat_number from connect_settings`;
+  const [o] = await tx<{ name: string; contact_name: string; email: string; vat_number: string | null; billing: Record<string, string>; reference: string; subtotal_cents: number; shipping_cents: number; tax_cents: number; total_cents: number; currency: string; vat_rate: number; acquisition: string }[]>`
+    select c.name, o.contact_name, o.email::text as email, o.vat_number, o.billing, o.reference, o.subtotal_cents, o.shipping_cents, o.tax_cents, o.total_cents, o.currency, o.vat_rate::float as vat_rate, o.acquisition from connect_orders o join connect_customers c on c.id = o.customer_id where o.id = ${orderId}`;
+  const lines = await tx<Line[]>`select label, quantity, unit_cents, unit_cents * quantity as total_cents, ${o!.vat_rate}::float as vat_rate from connect_order_lines where order_id = ${orderId} order by position`;
+  if (o!.shipping_cents > 0) lines.push({ label: "Livraison", quantity: 1, unit_cents: o!.shipping_cents, total_cents: o!.shipping_cents, vat_rate: o!.vat_rate });
+  const b = o!.billing;
+  return {
+    order: o!, lines: [...lines] as Line[],
+    seller: s?.seller_name ? { name: s.seller_name, address: s.seller_address ?? "", registration: s.seller_registration ?? "", vat_number: s.seller_vat_number ?? "" } : SELLER,
+    buyer: Object.fromEntries(Object.entries({ name: o!.name, contact: o!.contact_name, address: [b.line1, b.line2, `${b.postalCode ?? ""} ${b.city ?? ""}`.trim(), b.country].filter(Boolean).join(", "), vat_number: o!.vat_number ?? "", email: o!.email, order: o!.reference }).filter(([, v]) => v)),
+  };
+}
+
+async function nextInvoiceNumber(tx: Tx, prefix: "FA" | "AV") {
+  const [seq] = await tx<{ n: string }[]>`select nextval('invoice_seq')::text as n`;
+  return `${prefix}-${new Date().getFullYear()}-${seq!.n.padStart(6, "0")}`;
+}
+
+/** Invoice for an equipment order settled by bank transfer (team action, at most one per order). */
+export async function issueConnectInvoiceInTx(tx: Tx, orderId: string): Promise<string | null> {
+  const c = await connectParties(tx, orderId);
+  const existing = await tx`select 1 from invoices where connect_order_id = ${orderId} and kind = 'invoice'`;
+  if (existing.length) return null;
+  const number = await nextInvoiceNumber(tx, "FA");
+  await tx`insert into invoices (number, connect_order_id, kind, seller, buyer, lines, subtotal_cents, tax_cents, total_cents, currency)
+    values (${number}, ${orderId}, 'invoice', ${tx.json(c.seller)}, ${tx.json(c.buyer)}, ${tx.json(c.lines)}, ${c.order.total_cents - c.order.tax_cents}, ${c.order.tax_cents}, ${c.order.total_cents}, ${c.order.currency})`;
+  return number;
+}
+
 type Line = { label: string; quantity: number; unit_cents: number; total_cents: number; vat_rate: number };
 
 async function createInvoice(tx: Tx, p: PaymentRow, kind: string, creditNote?: { amount: number; reason: string }) {
@@ -147,6 +193,7 @@ async function createInvoice(tx: Tx, p: PaymentRow, kind: string, creditNote?: {
   let lines: Line[];
   let total: number;
   let tax: number;
+  const connect = p.connect_order_id ? await connectParties(tx, p.connect_order_id) : null;
   if (creditNote) {
     // VAT of a credit note is prorated from the original invoice (mixed rates, discounts)
     const [inv] = await tx<{ tax_cents: number; total_cents: number }[]>`select tax_cents, total_cents from invoices where payment_id = ${p.id} and kind = 'invoice' order by issued_at limit 1`;
@@ -168,17 +215,20 @@ async function createInvoice(tx: Tx, p: PaymentRow, kind: string, creditNote?: {
       from order_items oi join products pr on pr.id = oi.product_id where oi.order_id = ${p.order_id}`;
     total = p.amount_cents;
     tax = o && o.total_cents > 0 ? Math.round((o.tax_cents * p.amount_cents) / o.total_cents) : 0;
+  } else if (connect) {
+    lines = connect.lines;
+    total = p.amount_cents;
+    tax = connect.order.tax_cents;
   } else {
     const rate = kind === "gift_card" ? 0 : 0.2; // gift cards: VAT due at redemption; PASS VAT rate is an assumption to validate with an accountant
     lines = [{ label: kind === "subscription" ? "Abonnement RIPOSE PASS" : "Carte cadeau RIPOSE", quantity: 1, unit_cents: p.amount_cents, total_cents: p.amount_cents, vat_rate: rate }];
     total = p.amount_cents;
     tax = includedTax(total, rate);
   }
-  const [seq] = await tx<{ n: string }[]>`select nextval('invoice_seq')::text as n`;
-  const number = `${creditNote ? "AV" : "FA"}-${new Date().getFullYear()}-${seq!.n.padStart(6, "0")}`;
-  await tx`insert into invoices (number, user_id, payment_id, kind, seller, buyer, lines, subtotal_cents, tax_cents, total_cents, currency)
-    values (${number}, ${p.user_id}, ${p.id}, ${creditNote ? "credit_note" : "invoice"}, ${tx.json(SELLER)},
-      ${tx.json({ email: u?.email ?? "", name: [u?.first_name, u?.last_name].filter(Boolean).join(" ") })},
+  const number = await nextInvoiceNumber(tx, creditNote ? "AV" : "FA");
+  await tx`insert into invoices (number, user_id, payment_id, connect_order_id, kind, seller, buyer, lines, subtotal_cents, tax_cents, total_cents, currency)
+    values (${number}, ${p.user_id}, ${p.id}, ${p.connect_order_id}, ${creditNote ? "credit_note" : "invoice"}, ${tx.json(connect?.seller ?? SELLER)},
+      ${tx.json(connect?.buyer ?? { email: u?.email ?? "", name: [u?.first_name, u?.last_name].filter(Boolean).join(" ") })},
       ${tx.json(lines)}, ${total - tax}, ${tax}, ${total}, ${p.currency})`;
 }
 
@@ -231,6 +281,10 @@ export async function refundPayment(paymentId: string, amountCents: number, reas
     await tx`update refunds set status = 'succeeded', provider_ref = ${providerRef} where id = ${refundId}`;
     await tx`update payments set status = case when refunded_cents >= amount_cents then 'refunded' else 'partially_refunded' end where id = ${paymentId}`;
     await createInvoice(tx, p, "credit_note", { amount, reason });
+    if (p.connect_order_id && p.refunded_cents + amount >= p.amount_cents) {
+      const { onConnectRefundInTx } = await import("./connect/orders");
+      await onConnectRefundInTx(tx, p.connect_order_id);
+    }
     if (p.booking_id) {
       // company-paid booking: the refund goes back to the corporate credit balance
       if (p.provider === "corporate_credit") await tx`update corporate_accounts set credit_balance_cents = credit_balance_cents + ${amount} where id = (select corporate_account_id from bookings where id = ${p.booking_id})`;
