@@ -44,6 +44,11 @@ The assistant:
 ## Food
 `/food`: order ahead with click & collect. You get a pickup QR code. Unpaid orders are released automatically.
 
+## RIPOSE CONNECT (organisations)
+1. Choose one or more cocoons at `/connect/catalogue`, then use the configurator or the short quote form. No account is needed: keep the link of the request.
+2. Create an account to keep quotes, orders, invoices, contracts and maintenance requests in **My space** (`/connect/espace`).
+3. Invite colleagues: managers can buy; members can book a cocoon (30-minute slots) and report a problem. Nobody sees who booked a slot.
+
 ## Support
 - `/support`: open a ticket, signed in or not.
 - `/faq`: frequently asked questions.

@@ -127,6 +127,23 @@ Health appointments are readable only by the patient and the practitioner (`appo
   - always exclude health.
 - Administrators see each member's monthly company spend, not places or times.
 
+## 7 bis. RIPOSE CONNECT (`/connect`, `src/server/connect`)
+Equipment shop for organisations, inside the same application: it shares accounts, roles, payments, invoices, emails, i18n and the design tokens of the RIPOSE site (`.connect` in `globals.css` only changes the accents). `ChromeSwitch` swaps the header and footer under `/connect`.
+
+| Layer | Files |
+|---|---|
+| Pure rules (price, delivery estimate, order conditions, validation) | `src/lib/connect.ts`, shared with the configurator; the server always recomputes |
+| Catalogue, quotes, orders, space, admin | `src/server/connect/*.ts` |
+| Pages | `src/app/connect/**`, `src/app/admin/connect/**` |
+| Schema, RLS, constraints | `db/migrations/0014_connect_commerce.sql`, `0015_connect_demo_flag.sql` |
+
+- **Catalogue in the database**: products, options, prices, stage (`concept` → `prototype` → `available`), stock and features are rows. Adding a product needs no code.
+- **A direct paid order** requires all of: product `available` and `orderable`, confirmed price, counted stock, validated terms, complete seller, carrier rate for the address, Stripe connected, order below the quote threshold. `directOrderBlockers()` lists what is missing; the server and database constraints enforce it.
+- **Never a simulated payment**: `startPayment` refuses the sandbox for `connect_order`, and `connect_payments_are_real` refuses the row. Confirmation comes only from the signed Stripe webhook. Unpaid orders are released after 24 h; a late payment is refunded.
+- **Quotes**: a request opens with a 256-bit secret link (stored hashed) or from the space of its establishment. A quote on a product that is not available is sent as *indicative* and cannot be accepted. Accepting creates one order, holds stock and drafts the contract for rentals.
+- **Establishment roles**: `owner`, `manager` (buy, invite), `member` (book a cocoon, report a problem). RLS isolates establishments.
+- **Privacy**: a reservation is readable only by the person who made it. Colleagues, managers and RIPOSE see "taken". Usage statistics need five different people per time band. `user_id` is erased 35 days after the slot. The cleaning log does not store who cleaned.
+
 ## 8. i18n
 
 - Messages are split by namespace in `src/i18n/messages/*.ts`.

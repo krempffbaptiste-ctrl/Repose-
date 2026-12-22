@@ -74,7 +74,7 @@ export default async function ConnectHome() {
       </section>
 
       <Container className="grid items-center gap-12 pt-24 md:pt-32 lg:grid-cols-2">
-        <Image src="/connect/signature-room.webp" alt={t("connect.render")} width={1800} height={1200} sizes="(min-width: 1024px) 600px, 100vw" className="rounded-[1.5rem]" />
+        <Image src="/connect/signature-room.webp" alt={t("connect.render")} width={1800} height={1200} sizes="(min-width: 1024px) 600px, 100vw" className="h-auto w-full min-w-0 rounded-[1.5rem]" />
         <div>
           <h2 className="font-display text-3xl text-balance md:text-5xl">{t("connect.home.platformTitle")}</h2>
           <p className="mt-4 text-lg text-muted">{t("connect.home.platformText")}</p>

@@ -10,6 +10,7 @@ Statuses below come from the code. `docs/FEATURES_STATUS.md` (mirroring `src/lib
 | 2. Booking & payments | Transactional booking engine (exclusion constraint, 10-min holds, cleaning buffers, capacities, waitlist), cart, payment adapters (sandbox / Stripe Checkout + signed webhook), invoices and credit notes, signed rotating access codes |
 | 3–7. Universes & operations | SLEEP (cabin controls via the simulated adapter), WORK, WELLNESS, SPORT, ACCESS (toilets/showers/lockers), BAG, FOOD click & collect, HEALTH scheduling (consent, verified practitioners), RIPOSE PASS (hypothesis plans, bounded quotas), RIPOSE AI planner, BUSINESS company accounts, Command Center, operations (front desk, cleaning, maintenance, incidents, security, kitchen), partner portal and API, franchise/investor/partner applications, support tickets, legal drafts, GDPR export and deletion, PWA, CSP |
 | 8. Quality (in progress) | Unit and integration tests (Vitest on real Postgres), Playwright e2e, CI, Sentry adapter, documentation |
+- RIPOSE CONNECT: equipment catalogue, comparison, configurator, quotes, orders (closed until validated), customer space, cocoon management, administration.
 
 ## Next: before any real opening
 
@@ -32,6 +33,7 @@ Statuses below come from the code. `docs/FEATURES_STATUS.md` (mirroring `src/lib
 | `wearables` | Apple Health, Health Connect, Garmin, Strava | Explicit consent; sport data only |
 | `corporate_topup` | Company credit top-up by bank transfer / invoice | Credit is currently set by admins |
 | `plan_credits` | Spending the monthly credits included in PASS plans | Plans display credits as a hypothesis; they cannot be spent yet |
+- RIPOSE CONNECT: automatic rental payments (Stripe Billing), picture upload in the admin, PDF quotes and electronic signature, connected cocoons (presence, light, audio), customer orders to several delivery addresses.
 
 ## Also open
 

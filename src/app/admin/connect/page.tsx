@@ -19,7 +19,7 @@ export default async function ConnectOverview() {
           {o.revenue.length ? <table className="mt-4 w-full text-sm tabular-nums"><thead><tr className="text-left text-muted"><th className="py-1 font-medium">{t(`${k}.month`)}</th><th className="py-1 text-right font-medium">{t(`${k}.orderCount`)}</th><th className="py-1 text-right font-medium">{t(`${k}.amount`)}</th></tr></thead><tbody>{o.revenue.map((r) => <tr key={r.month + r.currency} className="border-t border-border"><td className="py-2">{r.month}</td><td className="py-2 text-right">{r.orders}</td><td className="py-2 text-right">{formatMoney(r.net_cents, r.currency, locale)}</td></tr>)}</tbody></table> : <p className="mt-3">{t(`${k}.revenueNone`)}</p>}
           <p className="mt-3 text-sm text-muted">{t(`${k}.revenueNote`)}</p></Card>
         <Card className="p-6"><h2 className="font-display text-xl">{t(`${k}.ready`)}</h2><p className="mt-2 text-sm text-muted">{t(`${k}.readyText`)}</p>
-          <ul className="mt-4 divide-y divide-border text-sm">{(Object.entries(o.readiness)).map(([r, done]) => <li key={r} className="flex justify-between gap-4 py-2.5"><span>{t(`${k}.r.${r}`)}</span><Badge tone={done ? "success" : "warning"}>{t(`${k}.${done ? "done" : "todo"}`)}</Badge></li>)}</ul></Card>
+          <ul className="mt-4 divide-y divide-border text-sm">{(Object.entries(o.readiness)).map(([r, done]) => <li key={r} className="flex justify-between gap-4 py-2.5"><span>{t(`${k}.r.${r}`)}</span><Badge tone={done ? "success" : "warning"} className="shrink-0 whitespace-nowrap">{t(`${k}.${done ? "done" : "todo"}`)}</Badge></li>)}</ul></Card>
       </div>
     </>
   );

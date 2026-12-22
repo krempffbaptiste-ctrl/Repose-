@@ -52,6 +52,17 @@ Nothing below is done yet unless it is ticked. Every item needs a named owner an
 - [ ] Monitoring and alerting: `/api/health`, cron tick success, error rate, payment webhook failures.
 - [ ] FR/EN content proofread; other locales reviewed by native speakers before being enabled.
 
+## RIPOSE CONNECT (before opening direct orders)
+- [ ] Company registered; seller details entered in `/admin/connect/settings`.
+- [ ] Terms of sale, rental contract, warranty and take-back obligations (WEEE, furniture) validated by counsel; `/connect/cgv` updated from draft.
+- [ ] Final prices confirmed product by product (purchase, rental, options), VAT rate checked for each country served.
+- [ ] Product conformity file complete (stability, fire, electrical, CE marking where it applies) before a product becomes `available`. No certification is displayed until the document exists.
+- [ ] Real photographs replace the 3D concept renders.
+- [ ] Physical stock counted and entered; carrier rates agreed and entered.
+- [ ] Stripe account verified, live keys and webhook set, one real low-amount order and refund tested.
+- [ ] `RESEND_API_KEY` and the sending domain configured: without it no quote or invitation email leaves the site.
+- [ ] Works council and DPO consulted by customers where the cocoon module is used by employees.
+
 ## Go-live
 - [ ] The location record has the demo flag removed and `status = open` set with explicit confirmation.
 - [ ] Founder sign-off recorded.

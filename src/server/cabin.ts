@@ -108,7 +108,7 @@ export async function extendBooking(userId: string, itemId: string, extraMin: nu
       return { bookingId: b!.id, totalCents: price };
     });
   } catch (e) {
-    if ((e as { code?: string }).code === "23P01") throw new BookingError("slot_unavailable");
+    if (["23P01", "40P01"].includes((e as { code?: string }).code ?? "")) throw new BookingError("slot_unavailable");
     throw e;
   }
 }

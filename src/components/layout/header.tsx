@@ -43,7 +43,7 @@ export async function Header() {
           <Link href="/pass" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.pass")}</Link>
           <Link href="/ai" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.ai")}</Link>
           <Link href="/business" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("common.nav.business")}</Link>
-          <Link href="/connect" className="rounded-full px-3 py-2 hover:bg-surface-2">{t("connect.nav.catalogue")}</Link>
+          <Link href="/connect" className="rounded-full px-3 py-2 hover:bg-surface-2">RIPOSE CONNECT</Link>
         </nav>
         <div className="ml-auto flex items-center gap-1">
           <Link href="/support" className="hidden h-9 w-9 items-center justify-center rounded-full hover:bg-surface-2 sm:inline-flex" aria-label={t("common.nav.support")}><LifeBuoy className="h-4.5 w-4.5" aria-hidden /></Link>

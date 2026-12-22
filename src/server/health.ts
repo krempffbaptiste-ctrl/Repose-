@@ -100,9 +100,13 @@ export async function bookAppointment(userId: string, practitionerId: string, st
   const slot = (await practitionerSlots(practitionerId, dateStr)).find((s) => s.start.getTime() === startsAt.getTime());
   if (!slot) throw new BookingError("slot_unavailable");
   try {
-    const [a] = await withUser(userId, (tx) => tx<{ id: string }[]>`
+    const [a] = await withUser(userId, async (tx) => {
+      // concurrent inserts into an exclusion constraint may deadlock: take turns per practitioner
+      await tx`select pg_advisory_xact_lock(hashtextextended(${"appointment:" + practitionerId}, 0))`;
+      return tx<{ id: string }[]>`
       insert into appointments (practitioner_id, patient_id, location_id, starts_at, ends_at, status, price_cents, currency)
-      values (${practitionerId}, ${userId}, ${slot.locationId}, ${slot.start}, ${slot.end}, 'confirmed', ${p.fee_cents}, ${p.currency}) returning id`);
+      values (${practitionerId}, ${userId}, ${slot.locationId}, ${slot.start}, ${slot.end}, 'confirmed', ${p.fee_cents}, ${p.currency}) returning id`;
+    });
     // Generic wording on purpose: notifications/emails never contain the profession or any health detail.
     await notify(userId, { kind: "appointment_confirmed", title: { fr: "Rendez-vous confirmé", en: "Appointment confirmed" }, body: { fr: "Votre rendez-vous est confirmé. Détails dans votre espace.", en: "Your appointment is confirmed. Details in your account." }, link: "/health/appointments" });
     return a!.id;

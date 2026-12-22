@@ -182,7 +182,8 @@ export async function createBooking(input: CreateBookingInput): Promise<Quote> {
     if (e instanceof DryRun) return e.result;
     if (e instanceof BookingError) throw e;
     const code = (e as { code?: string }).code;
-    if (code === "23P01") throw new BookingError("slot_unavailable");
+    // 40P01: concurrent holds on one slot can deadlock on the exclusion constraint; the other customer keeps the slot
+    if (code === "23P01" || code === "40P01") throw new BookingError("slot_unavailable");
     throw e;
   }
 }

@@ -20,6 +20,13 @@ Who can open it: roles with `analytics.read` / `catalog.manage` / `finance.read`
 
 Revenue figures include sandbox payments while Stripe is not live; the dashboard labels them.
 
+## RIPOSE CONNECT (`/admin/connect`, permission `connect.manage`)
+- **Overview**: requests, quotes, orders, revenue received (demo excluded) and the list of conditions before direct orders can open.
+- **Requests and quotes**: price each line and the delivery, then send. While a product is not available, the quote goes out as an indicative proposal.
+- **Orders**: move the status, enter the carrier, tracking number and the delivery date *confirmed with the carrier* (never an estimate), record a bank transfer after checking the account, refund a card payment, export CSV.
+- **Products / Options**: texts, prices, stage, real stock, pictures. Pictures are files in `public/`; there is no upload yet.
+- **Customers**: establishments, users, and their installed cocoons. **Contracts**, **Maintenance**, **Settings** (seller, terms, VAT, carrier rates).
+
 ## Operations (`/ops`)
 | Page | Role(s) | What it does |
 |---|---|---|

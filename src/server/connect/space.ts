@@ -117,6 +117,7 @@ export async function reserve(userId: string, unitId: string, startsAt: Date) {
       const offset = (startsAt.getTime() - zonedToUtc(day, "08:00", u.timezone).getTime()) / 60_000;
       if (startsAt.getTime() < Date.now() || day > shiftDateStr(today, BOOKING_DAYS) || offset < 0 || offset >= LAST - FIRST || offset % SLOT_MIN !== 0) throw new ConnectError("invalid_slot");
       await tx`select pg_advisory_xact_lock(hashtextextended(${"connect-res:" + userId}, 0))`;
+      await tx`select pg_advisory_xact_lock(hashtextextended(${"connect-unit:" + unitId}, 0))`; // no deadlock on the exclusion constraint
       const [n] = await tx<{ n: number }[]>`select count(*)::int as n from connect_reservations where user_id = ${userId} and status = 'booked' and starts_at > now()`;
       if (n!.n >= 3) throw new ConnectError("too_many_reservations");
       await tx`insert into connect_reservations (unit_id, user_id, starts_at, ends_at) values (${unitId}, ${userId}, ${startsAt}, ${addMinutes(startsAt, SLOT_MIN)})`;

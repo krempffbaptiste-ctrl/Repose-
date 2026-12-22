@@ -25,7 +25,7 @@
   --accent-soft: #E4EAE3;
   --sand-soft: #EFE8DD;
   --danger: #A12C2C;
-  --warning: #8A5A00;
+  --warning: #774D00;       /* ≥4.5:1 on its own 15% tint */
   --success: #2F6B3A;
   --ring: #101D30;
 }
