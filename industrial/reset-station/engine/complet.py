@@ -1,5 +1,5 @@
 """PDF unique : dossier + rendus pleine page + patrons 1:1 + fichiers de fabrication en pièces jointes."""
-import io
+import io, sys
 import fitz
 from PIL import Image
 from params import *
@@ -11,12 +11,14 @@ VUES = [("01_exterieur_ferme", "Vue 1. Station fermée"), ("02_station_ouverte",
         ("09C_face_sol", "Vue 9C. Face sol"), ("10_situation_apres_seance", "Vue 10. Après une séance"), ("11B_black_edition_ferme", "V02 Black Edition, fermée"), ("11B_black_edition_ouverte", "V02 Black Edition, ouverte"),
         ("11C_light_edition_ferme", "V03 Light Edition, fermée"), ("11C_light_edition_ouverte", "V03 Light Edition, ouverte")]
 JOINTS = [("nomenclature", "Nomenclature et budget"), ("dxf", "Patrons et placements pour la découpe, 1:1, en mm"), ("cad", "Modèles 3D : STEP, STL, 3MF")]
+AT = "--atelier" in sys.argv
+if AT: JOINTS = JOINTS[1:]                                          # le classeur contient les prix
 def t(p, x, y, s, size=10, font=REG, color=INK): p.insert_text((x, y), s, fontsize=size, fontfile=font, fontname="IB" if font == BOLD else "IR", color=color)
 def main():
-    out = fitz.open(OUT/"dossier"/"RESET-STATION_Dossier-technique.pdf"); toc = out.get_toc(); n0 = len(out); W, H = out[1].rect.width, out[1].rect.height
+    out = fitz.open((OUT/"_draft"/"html_atelier" if AT else OUT/"dossier")/"RESET-STATION_Dossier-technique.pdf"); toc = out.get_toc(); n0 = len(out); W, H = out[1].rect.width, out[1].rect.height
     a = len(out)+1                                                   # A. rendus
     for i, (n, leg) in enumerate(VUES, 1):
-        im = Image.open(OUT/"renders"/f"{n}.png").convert("RGB"); b = io.BytesIO(); im.save(b, "JPEG", quality=90); p = out.new_page(width=W, height=H)
+        im = Image.open(OUT/"renders"/f"{n}.png").convert("RGB"); b = io.BytesIO(); im.thumbnail((2000, 2000) if AT else im.size); im.save(b, "JPEG", quality=80 if AT else 90); p = out.new_page(width=W, height=H)
         p.insert_image(fitz.Rect(28, 28, W-28, H-44), stream=b.getvalue()); t(p, 28, H-22, leg, 10, BOLD, NAVY); s = f"Annexe A, {i} / {len(VUES)}"; t(p, W-28-fitz.Font(fontfile=REG).text_length(s, 8), H-22, s, 8, REG, SOFT)
     pat = fitz.open(OUT/"plans"/"RESET-STATION_Patrons_echelle-1-1.pdf"); c = len(out)+1      # B. patrons
     p = out.new_page(width=W, height=H); t(p, 43, 62, "Annexe B. Patrons à l'échelle 1:1", 22, BOLD, NAVY)
@@ -35,7 +37,7 @@ def main():
     for i, (l, titre, n) in enumerate((("A", "Rendus en pleine page", a), ("B", "Patrons à l'échelle 1:1", c), ("C", "Fichiers de fabrication joints", d))):
         y = 400+i*26; t(s, 43, y, l, 11); t(s, 71, y, titre, 11); t(s, 395, y, str(n), 11); s.insert_link({"kind": fitz.LINK_GOTO, "from": fitz.Rect(43, y-12, 408, y+5), "page": n-1})
     out.set_toc(toc+[[1, "A. Rendus en pleine page", a], [1, "B. Patrons à l'échelle 1:1", c], [1, "C. Fichiers de fabrication joints", d]]); out.set_metadata({"title": "RIPOSE RESET STATION, dossier complet", "author": "RIPOSE EQUIPMENT"})
-    f = OUT/"dossier"/"RESET-STATION_Dossier-complet.pdf"; out.subset_fonts(); out.save(f, garbage=4, deflate=True)
+    f = OUT/"dossier"/f"RESET-STATION_Dossier-{'atelier' if AT else 'complet'}.pdf"; out.subset_fonts(); out.save(f, garbage=4, deflate=True)
     v = fitz.open(f)                                                 # relecture
     for k, _ in JOINTS:
         for g in (OUT/k).iterdir(): assert v.embfile_get(g.name) == g.read_bytes(), g

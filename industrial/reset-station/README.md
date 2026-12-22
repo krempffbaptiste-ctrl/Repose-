@@ -10,6 +10,7 @@ Dossier de conception d'une station de change textile pliable, à remettre à un
 |:--|:--|
 | Tout avoir en un fichier | `out/dossier/RESET-STATION_Dossier-complet.pdf` (dossier, rendus, patrons 1:1, fichiers joints) |
 | Tout lire | `out/dossier/RESET-STATION_Dossier-technique.pdf` |
+| Envoyer à un atelier, sans budget ni prix | `out/dossier/RESET-STATION_Dossier-atelier.pdf` |
 | Couper | `out/dxf/` (1:1, mm) ou `out/plans/RESET-STATION_Patrons_echelle-1-1.pdf` |
 | Assembler, contrôler | `out/plans/RESET-STATION_Plans_A3.pdf` |
 | Chiffrer | `out/nomenclature/RESET-STATION_Nomenclature.xlsx` (et `.csv`) |

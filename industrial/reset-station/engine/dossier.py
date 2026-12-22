@@ -7,6 +7,8 @@ from feasibility import R, FOLD
 from draw import fr
 from plans import TOL
 DD = OUT/"dossier"; TMP = OUT/"_draft"/"html"; TMP.mkdir(parents=True, exist_ok=True); DD.mkdir(parents=True, exist_ok=True); RD = OUT/"renders"
+AT = "--atelier" in sys.argv                     # version à remettre à un atelier : ni budget, ni coûts, ni taux, ni liste d'ateliers
+if AT: TMP = OUT/"_draft"/"html_atelier"; TMP.mkdir(parents=True, exist_ok=True)
 e = html.escape; T = R["fold"]; V = R["vol"]; X_, Y_, T_ = (fr(round(FOLD[k])) for k in "XYT")
 eur = lambda v, n=2: f"{v:,.{n}f}".replace(",", " ").replace(".", ",")
 
@@ -85,7 +87,8 @@ page(f'''<div class="cols c55"><div><p>Quinze planches A3, en millimètres, avec
 @@PLANS5@@''', "Plans industriels cotés", 5)
 
 # ================================================================== 6
-mc = lambda L: table(["Usage", "Matière", "Ép. mm", "g/m²", "Résistance", "Abrasion", "Eau", "Nettoyage", "Durée de vie, validation", "€/m²", "Fournisseurs", "Décision"], [[f"<b>{e(c)}</b>" if i == 1 else e(c) for i, c in enumerate(m)] for m in L], [7, 13, 6, 6, 9, 8, 10, 8, 10, 6, 8, 10], "xs")
+dc = lambda row, i: [c for k, c in enumerate(row) if not (AT and k == i)]
+mc = lambda L: table(dc(["Usage", "Matière", "Ép. mm", "g/m²", "Résistance", "Abrasion", "Eau", "Nettoyage", "Durée de vie, validation", "€/m²", "Fournisseurs", "Décision"], 9), [dc([f"<b>{e(c)}</b>" if i == 1 else e(c) for i, c in enumerate(m)], 9) for m in L], dc([7, 13, 6, 6, 9, 8, 10, 8, 10, 6, 8, 10], 9), "xs")
 page(f'''<p>(R) valeur publiée par un vendeur. (H) hypothèse. « Attendue » et « cible » désignent un objectif : rien n'est mesuré ni certifié. Demander la fiche technique de chaque matière avant achat.</p>{mc(MATCOMP)}''', "Matériaux et colorimétrie", 6)
 def sw(k): return f'<i class="sw" style="background:{COLORS[k]}"></i>'
 roles = [("Semelle, sac", "M1"), ("Tapis", "M2"), ("Pochette B", "B"), ("Accessoires D", "D"), ("Sac humide C", "C"), ("Bordures, sangles", "trim"), ("Logo extérieur", "logo"), ("Bandes face sol", "M4")]
@@ -104,9 +107,10 @@ def bom(ps):
         g, c = part_mass_cost(p); d = p[4]; o.append((f"<b>{p[0]}</b>", e(p[1]), e(mat_name(p[3])), "" if not d else (f"{d[0]} x {d[1]}" if d[1] else f"L {d[0]}"), p[5], fr(g), eur(c)))
     return o
 h7 = ["Référence", "Composant", "Matériau", "Dimensions (mm)", "Quantité", "Masse (g)", "Coût estimé (€)"]; w7 = [9, 25, 34, 12, 6, 7, 7]
-page(table(h7, bom(PARTS[:17]), w7, "sm"), "Nomenclature complète (1/2)", 7)
+t7 = lambda rows: table(dc(h7, 6), [dc(x, 6) for x in rows], dc(w7, 6), "sm")
+page(t7(bom(PARTS[:17])), "Nomenclature complète (1/2)", 7)
 net = sum(part_mass_cost(p)[1] for p in PARTS)+THREAD_EUR
-page(table(h7, bom(PARTS[17:])+[("", "Fil polyester tex 75", "", "", 1, fr(THREAD_G), eur(THREAD_EUR)), ("", "<b>Total</b>", "", "", "", f"<b>{R['mass']}</b>", f"<b>{eur(net)}</b>")], w7, "sm")+f'''<p class="s">Dimensions de coupe, coutures incluses. Coût matière net au prix de détail TTC, sans chute ni façon. Masses et prix de M1, M3, du zip et de la boucle : relevés chez un vendeur. Les autres sont des hypothèses. Détail, origine et formules dans RESET-STATION_Nomenclature.xlsx.</p>''', "Nomenclature complète (2/2)")
+page(t7(bom(PARTS[17:])+[("", "Fil polyester tex 75", "", "", 1, fr(THREAD_G), eur(THREAD_EUR)), ("", "<b>Total</b>", "", "", "", f"<b>{R['mass']}</b>", f"<b>{eur(net)}</b>")])+("<p class='s'>Dimensions de coupe, coutures incluses. Masses de M1, M3, du zip et de la boucle : relevées chez un vendeur. Les autres sont des hypothèses.</p>" if AT else f'''<p class="s">Dimensions de coupe, coutures incluses. Coût matière net au prix de détail TTC, sans chute ni façon. Masses et prix de M1, M3, du zip et de la boucle : relevés chez un vendeur. Les autres sont des hypothèses. Détail, origine et formules dans RESET-STATION_Nomenclature.xlsx.</p>'''), "Nomenclature complète (2/2)")
 
 # ================================================================== 8
 page(f'''<div class="cols c55"><div><p>Onze références découpées au patron, seize coupées en longueur. Coutures incluses dans les contours.</p>{table(["Marge", "Valeur (mm)", "Où"], [("Pochettes, périphérie", SA, "Dans la bordure RS-28"), ("Zip", SA_ZIP, "RS-07 et RS-08"), ("Soudure du sac", C["weld"], "RS-17, deux côtés"), ("Ourlet du sac", C["hem"], "RS-17, deux bouts"), ("Ourlet accessoires", D["hem"], "RS-11, bord haut"), ("Pourtour", 0, "Bord à cru, couvert par RS-27 sur 12,5")], [36, 20, 44])}
@@ -125,9 +129,12 @@ page(f'''<div class="cols c55"><div><h2>Machines</h2>{table(["Équipement", "Usa
 bl = lambda L: [(e(b[0]), e(b[1]), fr(b[2])+" "+b[3], eur(b[4]), eur(b[2]*b[4]), {"R": "Relevé", "H": "Hyp."}[b[5]], e(b[6])) for b in L]
 sm, ss = sum(b[2]*b[4] for b in BUDGET_M), sum(b[2]*b[4] for b in BUDGET_S)
 hb = ["Poste", "Détail", "Qté", "PU €", "Total €", "Origine", "Remarque ou repli"]
-page(table(hb, bl(BUDGET_M)+[("<b>Matières et fournitures</b>", "", "", "", f"<b>{eur(sm)}</b>", "", "")]+bl(BUDGET_S)+[("<b>Façon, port, essais</b>", "", "", "", f"<b>{eur(ss)}</b>", "", ""), ("Aléas", "15 %", "", "", eur(B_BASE*CONTING), "Hyp.", ""), ("<b>Total TTC</b>", "", "", "", f"<b>{eur(B_TOTAL)}</b>", "", "Objectif : 1 000 € au plus")], [18, 23, 8, 8, 8, 8, 27], "xs"), "Budget détaillé du prototype", 10)
+if not AT: page(table(hb, bl(BUDGET_M)+[("<b>Matières et fournitures</b>", "", "", "", f"<b>{eur(sm)}</b>", "", "")]+bl(BUDGET_S)+[("<b>Façon, port, essais</b>", "", "", "", f"<b>{eur(ss)}</b>", "", ""), ("Aléas", "15 %", "", "", eur(B_BASE*CONTING), "Hyp.", ""), ("<b>Total TTC</b>", "", "", "", f"<b>{eur(B_TOTAL)}</b>", "", "Objectif : 1 000 € au plus")], [18, 23, 8, 8, 8, 8, 27], "xs"), "Budget détaillé du prototype", 10)
+NE = ul(["Soudure du sac humide et bande RS-29 : elles font la séparation propre et humide.", "Renfort RS-05 et coutures en X-box.", "Bandes d'adhérence."])
+SI = ul(["Un seul coloris de M3, logo et étiquette provisoires.", "Cordelette à la place de la tirette RS-32.", "Soudure au fer si les éprouvettes tiennent 40 N."])
+if AT: page(f'''<div class="cols c55"><div><h2>À ne pas simplifier</h2>{NE}<h2>Simplifications acceptables sur P1</h2>{SI}</div><div><h2>Pièces interchangeables</h2><p>Sac humide, mousquetons, tirette et boucle se remplacent sans découdre la station. Un sac étanche du commerce avec deux anneaux peut servir de C provisoire pour tester l'usage.</p></div></div>''', "Choix pour le premier prototype", 10)
 s_m = (net*1.2*.7/1.2); s_t = s_m+T_SERIE/60*RATE_SERIE+1200/200+3
-page(f'''<div class="cols c55"><div><h2>Lecture</h2><p>Le prototype P1 et sa maquette tiennent dans {eur(B_TOTAL, 0)} € TTC, aléas compris, avec un taux d'atelier de {RATE_PROTO} €/h TTC. Ce taux est une hypothèse.</p>
+if not AT: page(f'''<div class="cols c55"><div><h2>Lecture</h2><p>Le prototype P1 et sa maquette tiennent dans {eur(B_TOTAL, 0)} € TTC, aléas compris, avec un taux d'atelier de {RATE_PROTO} €/h TTC. Ce taux est une hypothèse.</p>
 <p>Le budget reste sous 1 000 € jusqu'à {eur(B_RATEMAX, 0)} €/h TTC. Au-delà, faire soi-même la maquette P0 et la coupe : cela retire 2,75 h.</p>
 <p>Non compris : essais en laboratoire, second prototype P2, teintes sur mesure, dépôt de modèle, transport du produit fini.</p>
 <h2>Où ne pas économiser</h2>{ul(["Soudure du sac humide et bande RS-29 : elles font la séparation propre et humide.", "Renfort RS-05 et coutures en X-box.", "Bandes d'adhérence : une chute coûte plus cher qu'un demi-mètre de matière."])}
@@ -146,11 +153,12 @@ page(f'''<div class="cols c55"><div><h2>Cotes (mm)</h2>{table(["Point", "Exigenc
 <p>Pièce n° ________________ &nbsp; Lot matière ________________ &nbsp; Contrôlé par ________________ &nbsp; Date ________________ &nbsp; Décision : ☐ accepté ☐ à reprendre ☐ refusé</p>''', "Fiche de contrôle à remplir")
 
 # ================================================================== 12
-page(f'''{table(["Étape", "Objet", "Contenu", "Essais", "Pour passer à la suite"], [(f"<b>{a}</b>", *map(e, r)) for a, *r in PHASES], [8, 20, 30, 16, 26])}
-<div class="cols c55"><div><h2>Questions à poser à l'atelier</h2>{ul(["Soudez-vous le TPU, et avec quel procédé ? Sinon, qui ferait RS-17 ?", "La surépaisseur du bord arrière passe-t-elle sur vos machines ?", "Quel temps annoncez-vous pour les opérations 6, 10 et 12 ?", "Travaillez-vous en matière fournie ? Quel minimum en série ?", "Quelles cotes de la révision A modifieriez-vous ?"])}
-<h2>Premier geste</h2><p>Coudre la maquette P0 en toile à patron. Elle coûte moins de 100 € et vérifie en une journée les deux hypothèses les plus fragiles : l'épaisseur pliée et le volume utile.</p></div>
+page(f'''{table(["Étape", "Objet", "Contenu", "Essais", "Pour passer à la suite"], [(f"<b>{a}</b>", *map(e, r)) for a, *r in [[x.replace(' Budget distinct.', '') if AT else x for x in ph] for ph in PHASES]], [8, 20, 30, 16, 26])}
+<div class="cols c55"><div><h2>{'Questions à l’atelier' if AT else 'Questions à poser à l’atelier'}</h2>{ul(["Soudez-vous le TPU, et avec quel procédé ? Sinon, qui ferait RS-17 ?", "La surépaisseur du bord arrière passe-t-elle sur vos machines ?", "Quel temps annoncez-vous pour les opérations 6, 10 et 12 ?", "Travaillez-vous en matière fournie ? Quel minimum en série ?", "Quelles cotes de la révision A modifieriez-vous ?"])}
+<h2>Premier geste</h2><p>Coudre la maquette P0 en toile à patron. {'Elle vérifie' if AT else 'Elle coûte moins de 100 € et vérifie en une journée'} les deux hypothèses les plus fragiles : l'épaisseur pliée et le volume utile.</p></div>
 <div><h2>Reporté à la version 2</h2>{table(["Idée", "Pourquoi plus tard"], V2, [44, 56])}</div></div>''', "Recommandations pour le premier prototype", 12)
-page(f'''<h2>À consulter</h2>{table(["Nom", "Lieu", "Intérêt", "À vérifier"], SUPPLIERS, [22, 16, 32, 30], "sm")}<p class="s">Aucun contact pris, aucun accord. Les capacités sont à confirmer auprès de chacun.</p>
+if AT: page(f'<div class="cols c55"><div><h2>Statut du dossier</h2><p>Dossier de conception avant prototype. Rien n’a été cousu, soudé, pesé ni essayé. Chaque valeur est un relevé vendeur, un calcul ou une hypothèse, et elle est signalée comme telle.</p></div><div><h2>Crédits des images</h2><p class="s">{CREDITS}</p></div></div>', "Statut et crédits")
+else: page(f'''<h2>À consulter</h2>{table(["Nom", "Lieu", "Intérêt", "À vérifier"], SUPPLIERS, [22, 16, 32, 30], "sm")}<p class="s">Aucun contact pris, aucun accord. Les capacités sont à confirmer auprès de chacun.</p>
 <div class="cols c55"><div><h2>Sources</h2>{table(["Source", "Utilisée pour"], SOURCES, [30, 70], "sm")}</div><div><h2>Crédits des images</h2><p class="s">{CREDITS}</p><h2>Statut du dossier</h2><p class="s">Dossier de conception avant prototype. Rien n'a été cousu, soudé, pesé ni essayé. Chaque valeur est un relevé vendeur, un calcul ou une hypothèse, et elle est signalée comme telle.</p></div></div>''', "Fournisseurs, sources et crédits")
 
 CSS = """@page{size:297mm 210mm;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Inter,sans-serif;font-size:9.6pt;line-height:1.42;color:#25282C}
@@ -163,7 +171,7 @@ figure{margin:0}img{width:100%;display:block}figcaption{font-size:8.2pt;color:#5
 .cover{padding:0;background:#e3e9ed}.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}.ct{position:absolute;left:15mm;top:14mm}.ct .br{font-weight:600;letter-spacing:.12em;font-size:9pt;color:#142A42}.ct h1{font-size:44pt;margin:3mm 0 1mm}.ct p{margin:0;font-size:14pt;color:#142A42}.ct .tag{font-size:10.5pt;margin-top:3mm;color:#25282C}.cb{position:absolute;right:15mm;top:14mm;text-align:right;font-size:9pt}
 .toc td{font-size:11pt;padding:1.7mm 0}.toc td:last-child{text-align:right}.miss{height:60mm;background:#eee}"""
 def write(pages=None):
-    st = [("Fait", "Étude de pliage, volumes et masse calculés, CAO, patrons, plans, rendus, nomenclature, gamme, budget"), ("Vérifié par calcul", "Encombrement recoupé entre calcul et CAO, longueurs de couture appariées, placements sans chevauchement"), ("Pas encore fait", "Maquette, prototype, essais, devis d'atelier, nuancier physique, vérification de conformité"), ("À ne pas annoncer", "Étanche, antiglisse, conforme, certifié : rien de cela n'est démontré")]
+    st = [("Fait", "Étude de pliage, volumes et masse calculés, CAO, patrons, plans, rendus, nomenclature, gamme"+("" if AT else ", budget")), ("Vérifié par calcul", "Encombrement recoupé entre calcul et CAO, longueurs de couture appariées, placements sans chevauchement"), ("Pas encore fait", "Maquette, prototype, essais, devis d'atelier, nuancier physique, vérification de conformité"), ("À ne pas annoncer", "Étanche, antiglisse, conforme, certifié : rien de cela n'est démontré")]
     toc = "".join(f'<tr><td style="width:10mm">{s}</td><td>{re.split(r' [(:]', t)[0]}</td><td style="width:14mm">{(pages or {}).get(s, "")}</td></tr>' for s, t in TOC)
     body = "".join(P).replace("@@TOC@@", f'<section class="page"><h1>Sommaire</h1><div class="cols c55"><table class="toc">{toc}</table><div><h2>Où en est le projet</h2>{table(["Statut", "Contenu"], [(f"<b>{a}</b>", b) for a, b in st], [28, 72])}<div class="note">Destinataire : atelier textile. Pour chiffrer, lire d\'abord les sections 5, 7, 8 et 9.</div></div></div></section>')
     body = re.sub(r'(?<![\w/-])((?:E|RS|GAB|RS-PL)-\d\d)(?!\w|\.\w)', r'<span style="white-space:nowrap">\1</span>', body)
@@ -189,4 +197,4 @@ if __name__ == "__main__":
         a3 = p.rect.width > 1000; y = p.rect.height-(8 if a3 else 18)
         p.insert_text((28 if a3 else 42, y), "RIPOSE RESET STATION, dossier technique, révision "+REV, fontsize=7, color=(.4, .44, .48)); p.insert_text((p.rect.width-(60 if a3 else 60), y), f"{i+1} / {len(out)}", fontsize=7, color=(.4, .44, .48))
     names = dict(TOC); out.set_toc([[1, f"{s}. {re.split(r' [(:]', names[s])[0]}", n] for s, n in sorted(sec.items())]); out.set_metadata({"title": "RIPOSE RESET STATION, dossier technique", "author": "RIPOSE EQUIPMENT"})
-    f = DD/"RESET-STATION_Dossier-technique.pdf"; out.save(f, garbage=4, deflate=True); print("OK", f, len(out), "pages", f.stat().st_size//1024, "Ko")
+    f = (TMP if AT else DD)/"RESET-STATION_Dossier-technique.pdf"; out.save(f, garbage=4, deflate=True); print("OK", f, len(out), "pages", f.stat().st_size//1024, "Ko")
