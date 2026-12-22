@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIPOSE Robotics</title>
+<meta name="claude:search" content="Showroom et dossier de conception du robot modulaire RIPOSE ONE. On y fait tourner un modèle 3D, on explore ses composants et ses dix modules, on configure un robot avec masse, autonomie, coût et réglementation calculés, puis on parcourt architecture, gamme, coûts, simulateur financier, feuille de route et conformité. Interface blanche, bleu clair et bleu profond. Autres noms : configurateur de robot, dossier de préconception, robotics product configurator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..750&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <a href="#showroom" class="logo" aria-label="RIPOSE Robotics, accueil"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M3 27V12a9 9 0 0 1 18 0v15" fill="none" stroke="currentColor" stroke-width="4"/><path d="M9.5 11v5M14.5 11v5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b>RIPOSE</b> Robotics</a>
+  <nav class="scroll" id="nav" aria-label="Pages du dossier"></nav>
+</header>
+<main>
+
+<section class="page" id="showroom">
+  <div class="hero">
+    <div class="word" aria-hidden="true">RIPOSE</div>
+    <div class="stage" id="stage-hero"></div>
+    <div class="hero-text">
+      <h1>RIPOSE ONE</h1>
+      <p class="lead">Un robot de service construit autour d’une arche. Le vide au centre accueille le module dont le lieu a besoin.</p>
+      <p class="row"><a class="btn" href="#configurateur">Configurer le robot</a><a class="btn ghost" href="#modele">Explorer en 3D</a></p>
+      <p class="note">Concept visuel et dossier de préconception. Aucun prototype, aucune certification et aucun partenaire à ce jour.</p>
+    </div>
+    <div class="finish"><span id="fin-l">Finition</span><div id="finishes" role="group" aria-labelledby="fin-l"></div><p id="fin-n"></p></div>
+  </div>
+  <dl class="keys band deep" id="keys"></dl>
+  <div class="band">
+    <h2>Trois vues, une silhouette</h2>
+    <div class="trio" id="trio"></div>
+  </div>
+  <div class="band pane">
+    <h2>L’arche est la signature et la structure</h2>
+    <div class="cols3">
+      <div><h3>Une forme qui porte</h3><p>Deux montants en aluminium et un cintre remplacent le tronc fermé des robots habituels. Ils servent de rails, de chemin de câbles et de poignées de manutention.</p></div>
+      <div><h3>Un visage qui se tait</h3><p>Deux traits lumineux sur verre noir. Ils indiquent l’écoute, le repos ou l’alerte, sans imiter un visage humain. Une machine doit rester reconnaissable comme telle.</p></div>
+      <div><h3>Une lumière qui prévient</h3><p>Le halo de la base annonce le mouvement avant qu’il commence. Rien ne clignote, rien ne surprend.</p></div>
+    </div>
+    <h3 class="gap">Palette et matières</h3>
+    <div class="palette" id="palette"></div>
+  </div>
+</section>
+
+<section class="page" id="modele" hidden>
+  <div class="lab">
+    <div class="stage big" id="stage-lab"><div class="tag" id="tag" hidden></div>
+      <div class="pad" role="group" aria-label="Vues"><button data-v="trois">3/4</button><button data-v="avant">Avant</button><button data-v="arriere">Arrière</button><button data-v="gauche">Gauche</button><button data-v="droite">Droite</button><button data-v="dessus">Dessus</button><button data-z="1.25" aria-label="Zoom avant">+</button><button data-z=".8" aria-label="Zoom arrière">−</button></div>
+    </div>
+    <div class="side">
+      <h1>Modèle 3D</h1>
+      <p class="note">Glissez pour tourner, pincez ou utilisez + et − pour zoomer, touchez une pièce pour l’identifier. Géométrie conceptuelle à l’échelle, pas une CAO de fabrication.</p>
+      <div class="seg" id="skinmode" role="group" aria-label="Mode de rendu"><button data-m="ext" aria-pressed="true">Extérieur</button><button data-m="xray" aria-pressed="false">Écorché</button></div>
+      <label for="explode">Vue éclatée</label><input type="range" id="explode" min="0" max="100" value="0">
+      <span class="lab-l" id="face-l">Expression</span>
+      <div class="seg wrap" id="faces" role="group" aria-labelledby="face-l"></div>
+      <label for="labplat">Châssis</label>
+      <select id="labplat"><option value="P1">Arche, 1 380 mm</option><option value="P2">Arche compacte, 980 mm</option><option value="P3">Arche industrielle, 1 020 mm de long</option></select>
+      <div class="info" id="info" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="band">
+    <h2>Dix modules, une seule interface</h2>
+    <p class="sub">Choisissez un module pour l’installer sur le modèle et lire sa fiche. Les coûts sont des estimations internes en petite série, hors taxes.</p>
+    <div class="split"><div class="list" id="modlist" role="group" aria-label="Modules"></div><div class="sheet" id="modsheet" aria-live="polite"></div></div>
+  </div>
+  <div class="band pane"><h2>Composants</h2><div class="chips" id="partchips"></div></div>
+</section>
+
+<section class="page" id="fonctions" hidden>
+  <div class="band">
+    <h1>Fonctionnalités</h1>
+    <p class="sub">Chaque fonction affiche sa maturité technologique, de 1 (idée) à 9 (éprouvée sur le marché). La maturité est celle de la technologie en général : RIPOSE n’en a encore intégré aucune.</p>
+    <div class="tools"><div class="seg wrap" id="fcat" role="group" aria-label="Catégories"></div><div class="seg wrap" id="ftrl" role="group" aria-label="Maturité"></div><input type="search" id="fsearch" placeholder="Rechercher une fonction ou un public" aria-label="Rechercher"></div>
+    <p class="note" id="fcount" aria-live="polite"></p>
+    <div class="feats" id="feats"></div>
+  </div>
+  <div class="band sky"><h2>Où s’arrête le bien-être, où commence le médical</h2><p class="sub">RIPOSE ne diagnostique pas, ne prescrit pas, n’administre pas. La finalité annoncée d’une fonction détermine son régime.</p><div class="steps" id="frontier"></div></div>
+  <div class="band"><h2>Quatre modes, selon l’âge</h2><div class="gens" id="gens"></div></div>
+</section>
+
+<section class="page" id="configurateur" hidden>
+  <div class="conf">
+    <div class="stage big" id="stage-conf"></div>
+    <div class="form">
+      <h1>Configurateur</h1>
+      <div class="row"><button class="btn small ghost" id="undo">Annuler</button><button class="btn small ghost" id="reset">Revenir au modèle type</button></div>
+      <div id="cform"></div>
+    </div>
+    <aside class="fiche" id="fiche" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="page" id="architecture" hidden>
+  <div class="band">
+    <h1>Architecture technique</h1>
+    <p class="sub">Deux chaînes séparées : l’une décide où aller, l’autre a seule le droit de laisser tourner les moteurs. Choisissez une situation pour suivre le signal.</p>
+    <div class="seg wrap" id="flowbtn" role="group" aria-label="Situations"></div>
+    <figure><div class="scroll"><svg id="flow" viewBox="0 0 1000 470" role="img" aria-label="Schéma fonctionnel : dialogue, perception, navigation et chaîne de sécurité indépendante"></svg></div><figcaption id="flowcap" aria-live="polite"></figcaption></figure>
+  </div>
+  <div class="band pane"><h2>Encombrement</h2><p class="sub">Vues cotées en millimètres, cotes cibles.</p><div class="seg" id="dimbtn" role="group" aria-label="Châssis"></div><div class="scroll"><svg id="dims" viewBox="0 0 900 470" role="img" aria-label="Vues de face et de profil cotées"></svg></div></div>
+  <div class="band"><h2>Fiche technique détaillée</h2><p class="sub">Statut de chaque valeur : <i class="st D">Documenté</i> par une source publique, <i class="st E">Estimé</i> par calcul interne, <i class="st H">Hypothèse</i> de conception.</p><div class="specs" id="specs"></div></div>
+  <div class="band pane"><h2>Ce qui reste à prouver par l’essai</h2><div class="cols3" id="tests"></div></div>
+</section>
+
+<section class="page" id="gamme" hidden>
+  <div class="band"><h1>La gamme RIPOSE</h1><p class="sub">Sept robots, trois châssis. Un seul châssis ne peut pas porter 150 kg à l’usine et circuler entre des tables d’école. Prix hors taxes, hypothèses en petite série.</p></div>
+  <div class="range" id="range"></div>
+  <div class="band"><h2>Trois châssis à la même échelle</h2><div class="scale" id="scale"></div></div>
+</section>
+
+<section class="page" id="industrialisation" hidden>
+  <div class="band">
+    <h1>Industrialisation</h1>
+    <p class="sub">Coût de revient d’un RIPOSE ONE avec écran, sans bras ni module de baie, hors taxes. Tous les montants sont des estimations internes à confirmer par des devis.</p>
+    <div class="seg wrap" id="scenbtn" role="group" aria-label="Scénario"></div>
+    <div class="cost" id="cost"></div>
+  </div>
+  <div class="band pane"><h2>Nomenclature prévisionnelle</h2><p class="sub">Les fournisseurs cités sont des pistes à consulter. Aucun n’a été contacté.</p><div id="bom"></div></div>
+  <div class="band"><h2>De la matière au robot livré</h2><ol class="fab" id="fab"></ol></div>
+  <div class="band sky"><h2>Fabriquer en France, acheter en Europe</h2>
+    <div class="cols3"><div><h3>Ce qui peut être français</h3><p>Conception, tôlerie, carrosserie, cartes, faisceaux, assemblage, étalonnage et reconditionnement. Le site final peut démarrer avec 1 200 m² et une équipe de douze personnes, hypothèse pour 100 robots par an.</p></div><div><h3>Ce qui restera importé</h3><p>Calculateur d’IA, cellules de batterie et une partie des capteurs. L’appellation « fabriqué en France » dépend de règles d’origine précises. Elle ne sera utilisée qu’après vérification.</p></div><div><h3>Les aides à étudier</h3><p>L’appel France 2030 « Défi Flagships » vise les sous-systèmes robotiques et reste ouvert jusqu’au 6 avril 2027. S’y ajoutent crédit d’impôt recherche, régions et Horizon Europe. Éligibilité à confirmer.</p></div></div></div>
+  <div class="band"><h2>Entretenir et réparer pendant dix ans</h2><div class="split even"><div id="maint"></div><div id="repair"></div></div></div>
+</section>
+
+<section class="page" id="business" hidden>
+  <div class="band">
+    <h1>Modèle économique</h1>
+    <p class="sub">Un simulateur, pas une prévision. Le coût de revient suit la courbe entre les scénarios petite série et production. Le programme de R&amp;D est inclus avant la première année de vente.</p>
+    <div class="seg wrap" id="bizpre" role="group" aria-label="Préréglages"></div>
+    <div class="biz"><div class="sliders" id="sliders"></div><div><p class="find" id="bizfind" aria-live="polite"></p><div id="chart"></div></div></div>
+    <div class="scroll" id="biztab"></div>
+  </div>
+  <div class="band deep"><h2>Des marchés mesurés, une part à conquérir</h2><div class="mk" id="markets"></div><p class="note">Ces chiffres décrivent des lieux et des ventes mondiales, pas une demande acquise pour RIPOSE.</p></div>
+  <div class="band"><h2>Où se place le prix</h2><div id="comps"></div></div>
+  <div class="band pane"><h2>Clients professionnels</h2><div id="clients"></div></div>
+  <div class="band"><h2>Six sources de revenus</h2><div class="cols3" id="revs"></div>
+  <h2 class="gap">Entrer par le transport, rester par l’accompagnement</h2><div class="steps" id="strat"></div></div>
+</section>
+
+<section class="page" id="roadmap" hidden>
+  <div class="band">
+    <h1>Feuille de route R&amp;D</h1>
+    <p class="sub">Dix phases sur 60 mois. Budgets indicatifs, à plus ou moins 40 %. Choisissez une phase, déplacez la date de lancement.</p>
+    <label for="t0">Lancement du programme</label> <input type="month" id="t0" value="2027-03">
+    <div class="gantt" id="gantt" role="group" aria-label="Phases"></div>
+    <div class="phase" id="phase" aria-live="polite"></div>
+  </div>
+  <div class="band sky"><h2>Stratégie de prototypage</h2><div class="steps" id="protos"></div></div>
+</section>
+
+<section class="page" id="conformite" hidden>
+  <div class="band">
+    <h1>Sécurité et conformité</h1>
+    <p class="sub">Analyse préliminaire au 22 décembre 2026, à faire valider par un conseil spécialisé. Rien n’est certifié.</p>
+    <h2>Distance d’arrêt</h2>
+    <div class="stop"><div><label for="spd">Vitesse : <b id="spdv"></b></label><input type="range" id="spd" min="1" max="12" value="8"><label for="react">Temps de réaction : <b id="reactv"></b></label><input type="range" id="react" min="10" max="50" step="5" value="25"><p class="note">Décélération supposée de 1 m/s². Calcul de principe, à remplacer par des mesures.</p></div><div id="stopviz" aria-live="polite"></div></div>
+  </div>
+  <div class="band pane"><h2>Dix risques majeurs, avant et après mesures</h2><p class="sub">Gravité × probabilité, sur 25. Cotation initiale de conception.</p><div id="risks"></div></div>
+  <div class="band"><h2>Textes européens et décisions de conception</h2><div class="regs" id="regs"></div></div>
+  <div class="band pane"><h2>Normes de référence</h2><div class="chips static" id="norms"></div></div>
+  <div class="band"><h2>Principes non négociables</h2><div class="cols3">
+    <div><h3>Un humain répond</h3><p>Chaque site désigne un superviseur. Toute alerte exige un accusé de réception, sinon elle passe au contact suivant.</p></div>
+    <div><h3>La vie privée se voit</h3><p>Volets et coupures physiques. Pas de caméra active dans une chambre occupée, une salle de bain ou un vestiaire.</p></div>
+    <div><h3>Chaque accès est tracé</h3><p>Rôles distincts pour l’usager, le soignant, l’exploitant et le technicien. Double authentification pour toute action sensible.</p></div>
+  </div></div>
+  <div class="band"><h2>Sources</h2><ul class="src" id="sources"></ul></div>
+</section>
+</main>
+<footer class="deep"><p><b>RIPOSE — Technology that serves humanity.</b></p><p>Dossier de préconception, version 1. Les valeurs estimées et les hypothèses ne sont ni des mesures, ni des devis, ni une offre commerciale.</p></footer>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="robot.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
