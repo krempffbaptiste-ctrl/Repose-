@@ -1,0 +1,2 @@
+"use client";
+export default function ErrorPage({ reset }: { reset: () => void }) { return <main className="band"><div className="wrap max-w-xl py-16 text-center"><h1 className="h1">Un problème est survenu</h1><p className="mt-4 text-lg">Votre dernière action n’a peut-être pas été enregistrée.</p><button type="button" className="btn btn-primary mt-7" onClick={reset}>Réessayer</button></div></main>; }
