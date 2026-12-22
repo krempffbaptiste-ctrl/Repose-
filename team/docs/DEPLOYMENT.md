@@ -22,8 +22,9 @@ Voir `.env.example`. L’application refuse de démarrer en production sans `DAT
 
 1. Créez un projet **distinct** de la plateforme clients, avec `team` comme répertoire racine et une région européenne.
 2. Créez une base PostgreSQL 16 en Europe. Renseignez la connexion mutualisée dans `DATABASE_URL` et la connexion directe dans `DATABASE_URL_UNPOOLED`.
-3. Ajoutez les variables, puis lancez `npm run db:migrate` depuis un poste autorisé.
-4. Programmez `GET /api/cron/tick` avec `Authorization: Bearer $CRON_SECRET`.
+3. Ajoutez les variables, dont `CLIENT_IP_HEADER=x-real-ip`. Le script `vercel-build` applique les migrations à chaque construction et s’arrête si le compte de base n’a pas les droits nécessaires.
+   Version de test seulement : `SEED_DEMO=true`, `ALLOW_DEMO_ACCOUNTS=true` et un `DEMO_PASSWORD` long et secret chargent les données fictives.
+4. `vercel.json` programme la tâche périodique une fois par jour. Vercel y joint `CRON_SECRET`.
 5. `npm run admin:create`, puis activez le compte et la double vérification.
 
 ## Option B : votre serveur

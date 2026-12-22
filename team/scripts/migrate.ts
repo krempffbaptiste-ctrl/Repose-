@@ -32,6 +32,9 @@ async function main() {
     });
     console.log(`applied ${f}`);
   }
+  // without this right every signed-in request would be refused: stop the deployment here, not in front of users
+  const [r] = await sql<{ ok: boolean }[]>`select pg_has_role(current_user, 'ripose_team_app', 'SET') ok`;
+  if (!r!.ok) throw new Error("This database account cannot act as ripose_team_app. As an administrator, run: grant ripose_team_app to <account> with set true");
   await sql.end();
 }
 main().catch((e) => { console.error(e); process.exit(1); });
