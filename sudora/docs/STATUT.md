@@ -15,14 +15,19 @@
 | SUDORA Media | Contenus fictifs, sans enregistrement audio ni vidéo | Table et droits testés | Contenus réels avec accord écrit des personnes |
 | Témoignages | Aucun inventé ; écrits par les membres, relus avant publication | Table et droits testés | Brancher les écrans |
 | Espace partenaire | Simulé | Droits testés | Brancher les écrans |
+| Services : site, douze pôles, demande, candidature prestataire | Fonctionne, sans faux client ni faux prestataire | **Écrans branchés sur l’API** en mode `live` | Tester avec un vrai projet Supabase et Resend |
+| Services : espaces client et prestataire, back-office, CRM, devis, missions | **Fonctionne pour de vrai dans un navigateur, sur un seul appareil** ; données jamais partagées | Tables, droits et fonctions testés (`0003_agency.sql`) | Authentification, brancher les écrans, stockage de fichiers |
+| Recherche d’entreprises | Réelle dans la version hébergée (Annuaire des entreprises de l’État), absente de l’artefact | Route `/api/services/companies` | Limitation de débit |
+| Accord sur devis, factures de l’agence | Suivi interne, **sans valeur juridique ni comptable** | Fonctions testées | Signature électronique, facturation électronique par plateforme agréée |
+| Contrôle des prestataires | Saisie humaine avec preuve et date ; jamais automatique | Fonction réservée à l’équipe | Dépôt sécurisé des attestations |
 | Carte | Contours officiels, sans fond de rue | Sans objet | Mapbox ou Google Maps si un plan détaillé est souhaité |
 | Réseaux sociaux | Signalé « à venir » | Sans objet | Créer les comptes |
 
 ## Les deux modes
 
 - `demo` (défaut) : tout est fictif, reste dans le navigateur et n’est pas indexé par les moteurs.
-- `live` : les contenus fictifs disparaissent, les formulaires de préinscription et de candidature écrivent dans Supabase. Adhésion, connexion, espaces membre et partenaire, et administration affichent « bientôt » : ils sont fermés tant qu’ils ne sont pas branchés.
+- `live` : les contenus fictifs disparaissent, les formulaires de préinscription et de candidature écrivent dans Supabase. Adhésion, connexion, espaces membre, partenaire, client et prestataire, administration et back-office de l’agence affichent « bientôt » : ils sont fermés tant qu’ils ne sont pas branchés.
 
 ## Hypothèses à confirmer
 
-49 € TTC (régime de TVA), période découverte de 30 jours limitée à la première adhésion, CRM en cinq étapes (« en discussion » regroupe rendez-vous et négociation), durées de conservation, remise d’exemple de 20 % du code MARSEILLE50.
+49 € TTC (régime de TVA), période découverte de 30 jours limitée à la première adhésion, CRM en cinq étapes (« en discussion » regroupe rendez-vous et négociation), durées de conservation, marge visée de 30 %, acompte de 30 % et paiement à 30 jours pour l’agence, remise d’exemple de 20 % du code MARSEILLE50.

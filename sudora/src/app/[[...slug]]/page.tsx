@@ -12,6 +12,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // La démonstration contient des événements et des lieux fictifs : elle ne doit pas être indexée.
   const robots = LIVE && (page || city) ? undefined : { index: false, follow: false };
   if (page) return { title: path === "/" ? { absolute: page[0] } : page[0], description: page[1], alternates: { canonical: path }, openGraph: { title: page[0], description: page[1], locale: "fr_FR", type: "website", images: ["/photos/marseille-fort.jpg"] }, robots };
-  return { title: PRIVATE["/" + path.split("/")[1]] ?? "SUDORA", robots };
+  return { title: PRIVATE[path] ?? PRIVATE["/" + path.split("/")[1]] ?? "SUDORA", robots };
 }
 export default async function Page({ params }: Props) { const path = await pathOf(params); if (!known(path)) notFound(); return <Client />; }

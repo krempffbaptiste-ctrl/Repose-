@@ -1,3 +1,4 @@
+import { DEPTS } from "./agency/labels";
 /** Table des pages publiques : titres et descriptions pour le référencement. */
 export const PAGES: Record<string, [string, string]> = {
   "/": ["SUDORA, le club des entrepreneurs du Sud", "Rencontres, lieux et mises en relation pour entrepreneurs, dirigeants, freelances et porteurs de projet à Marseille et en région PACA."],
@@ -15,7 +16,13 @@ export const PAGES: Record<string, [string, string]> = {
   "/ambassadeurs": ["Ambassadeurs", "Accueillez, invitez et faites grandir la communauté SUDORA dans votre ville."],
   "/mentions-legales": ["Mentions légales", "Mentions légales de SUDORA."], "/confidentialite": ["Confidentialité", "Données personnelles, durées et droits."], "/cgu": ["Conditions d’utilisation", "Conditions générales d’utilisation."], "/cgv": ["Conditions de vente", "Conditions générales de vente."], "/cookies": ["Cookies", "Cookies et stockage local."],
 };
-export const PRIVATE: Record<string, string> = { "/inscription": "Inscription", "/connexion": "Connexion", "/espace-membre": "Espace membre", "/espace-partenaire": "Espace partenaire", "/admin": "Administration" };
+Object.assign(PAGES, {
+  "/services": ["SUDORA Business Services", "Une agence qui qualifie votre besoin, sélectionne les prestataires, négocie le cadre et suit la mission jusqu’à la livraison."],
+  "/services/demande": ["Décrire mon besoin", "Présentez votre situation, votre budget et votre échéance. La demande est gratuite et sans engagement."],
+  "/services/prestataires": ["Devenir prestataire", "Rejoignez le réseau de prestataires SUDORA et recevez des missions déjà cadrées."],
+}, Object.fromEntries(DEPTS.map((d) => [`/services/${d.id}`, [`SUDORA ${d.name}`, d.line]])));
+export const CLIENT_TABS = ["demandes", "propositions", "missions", "messages", "factures"], PROVIDER_TABS = ["profil", "controles", "propositions", "missions", "factures"], AGENCY_TABS = ["relances", "simulateur", "pipeline", "entreprises", "prospection", "rendezvous", "devis", "prestataires", "missions", "finances", "reglages"];
+export const PRIVATE: Record<string, string> = { "/inscription": "Inscription", "/connexion": "Connexion", "/espace-membre": "Espace membre", "/espace-partenaire": "Espace partenaire", "/admin": "Administration", "/services/connexion": "Connexion", "/espace-client": "Espace client", "/espace-prestataire": "Espace prestataire", "/agence": "Back-office" };
 export const MEMBER_TABS = ["reservations", "entreprise", "projets", "accompagnement", "opportunites", "notifications", "temoignage", "connexions", "messages", "avantages", "abonnement", "factures", "parrainage", "profil", "parametres"];
 export const ADMIN_TABS = ["revenus", "statistiques", "adhesions", "temoignages", "projets", "accompagnements", "media", "evenements", "inscriptions", "membres", "abonnements", "lieux", "candidatures", "crm", "villes", "annonces", "marketing", "exports"];
 export const PARTNER_TABS = ["fiche", "evenements", "propositions"];
@@ -27,5 +34,9 @@ export function known(path: string) {
   if (p[0] === "espace-membre") return MEMBER_TABS.includes(p[1]!) && (p.length === 2 || (p.length === 3 && ["messages", "projets", "accompagnement"].includes(p[1]!)));
   if (p[0] === "admin") return ADMIN_TABS.includes(p[1]!) && (p.length === 2 || (p.length === 3 && ["crm", "accompagnements"].includes(p[1]!)));
   if (p[0] === "espace-partenaire") return p.length === 2 && PARTNER_TABS.includes(p[1]!);
+  if (p[0] === "services") return p.length === 3 && p[1] === "demande" && DEPTS.some((d) => d.id === p[2]);
+  if (p[0] === "espace-client") return CLIENT_TABS.includes(p[1]!) && (p.length === 2 || (p.length === 3 && ["demandes", "messages"].includes(p[1]!)));
+  if (p[0] === "espace-prestataire") return PROVIDER_TABS.includes(p[1]!) && (p.length === 2 || (p.length === 3 && p[1] === "propositions"));
+  if (p[0] === "agence") return AGENCY_TABS.includes(p[1]!) && (p.length === 2 || (p.length === 3 && ["pipeline", "entreprises", "devis", "prestataires", "missions"].includes(p[1]!)));
   return false;
 }

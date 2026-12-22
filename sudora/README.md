@@ -26,6 +26,7 @@ BASE=http://localhost:3000 npm run test:e2e                 # parcours complets 
 
 ## Documentation
 
+- [SUDORA Business Services : audit, plan et règles](docs/SERVICES.md)
 - [docs/STATUT.md](docs/STATUT.md) : ce qui fonctionne, ce qui est simulé, ce qui manque
 - [docs/TECHNIQUE.md](docs/TECHNIQUE.md) : architecture, base, sécurité, Stripe
 - [docs/MISE_EN_SERVICE.md](docs/MISE_EN_SERVICE.md) : étapes avant l’ouverture

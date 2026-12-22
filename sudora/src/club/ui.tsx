@@ -9,8 +9,8 @@ export const cx = (...c: (string | false | undefined | null)[]) => c.filter(Bool
 export function Mark({ className = "size-8" }: { className?: string }) {
   return <svg viewBox="0 0 32 32" className={className} aria-hidden="true"><path d="M1 15.4a10.2 10.2 0 0 1 20.4 0Z" fill="var(--mark-a,#0B1530)" /><path d="M10.6 16.6a10.2 10.2 0 0 0 20.4 0Z" fill="var(--mark-b,#2B4A86)" /></svg>;
 }
-export function Logo({ dark, full }: { dark?: boolean; full?: boolean }) {
-  return <span className={cx("inline-flex items-center gap-2.5", dark && "on-dark")}><Mark className="size-9" /><span className="leading-none"><span className="block font-display text-[1.35rem] font-medium tracking-[.02em]">SUDORA</span>{full && <span className="mt-1 block text-[.8rem] opacity-80">The Entrepreneur Club</span>}</span></span>;
+export function Logo({ dark, full, line = "The Entrepreneur Club" }: { dark?: boolean; full?: boolean; line?: string }) {
+  return <span className={cx("inline-flex items-center gap-2.5", dark && "on-dark")}><Mark className="size-9" /><span className="leading-none"><span className="block font-display text-[1.35rem] font-medium tracking-[.02em]">SUDORA</span>{full && <span className="mt-1 block text-[.8rem] opacity-80">{line}</span>}</span></span>;
 }
 
 type Look = "primary" | "ivory" | "line" | "quiet" | "danger";
@@ -41,7 +41,7 @@ interface FieldProps { label: string; name?: string; value: string; onChange: (v
 export function Field({ label, value, onChange, type = "text", required, hint, error, rows, options, name, ...p }: FieldProps) {
   const id = useId(), d = hint || error ? `${id}d` : undefined;
   const c = { id, name, required, value, "aria-invalid": error ? true : undefined, "aria-describedby": d, className: "input", ...p };
-  return <div><label htmlFor={id} className="mb-1.5 block font-medium">{label}{!required && !options && <span className="font-normal text-ink/60"> (facultatif)</span>}</label>
+  return <div><label htmlFor={id} className="mb-1.5 block font-medium">{label}{!required && !options && type !== "search" && <span className="font-normal text-ink/60"> (facultatif)</span>}</label>
     {options ? <select {...c} onChange={(e) => onChange(e.target.value)}>{options.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return <option key={v} value={v}>{l}</option>; })}</select>
       : rows ? <textarea {...c} rows={rows} onChange={(e) => onChange(e.target.value)} /> : <input {...c} type={type} onChange={(e) => onChange(e.target.value)} />}
     {(error || hint) && <p id={d} className={cx("mt-1.5 text-sm", error ? "font-medium text-bad" : "text-ink/65")}>{error || hint}</p>}</div>;
