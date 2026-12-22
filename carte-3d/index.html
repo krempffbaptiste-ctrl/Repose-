@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Carte 3D RIPOSE</title>
+<meta name="claude:search" content="Carte 3D RIPOSE : un globe terrestre avec les emplacements RIPOSE, et le centre de Marseille en 3D avec bâtiments, relief et photo aérienne. On y tourne, zoome, cherche un lieu, règle l'heure du jour et ajoute ses emplacements. Ressemble à un petit Google Earth.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="vue" aria-label="Vue 3D : glisser pour tourner, molette ou pincer pour zoomer"></canvas>
+<div id="reperes"></div>
+
+<header>
+  <h1>RIPOSE</h1>
+  <nav aria-label="Vue">
+    <button id="v-monde" aria-pressed="true">Monde</button>
+    <button id="v-ville" aria-pressed="false">Marseille 3D</button>
+  </nav>
+</header>
+
+<aside id="panneau">
+  <button id="replier" aria-expanded="true" aria-controls="contenu">Emplacements <span id="nb"></span></button>
+  <div id="contenu">
+    <label class="hors" for="cherche">Rechercher</label>
+    <input id="cherche" type="search" placeholder="Rechercher un lieu ou un emplacement" autocomplete="off">
+    <div id="liste"></div>
+    <button id="ajouter" class="plein">Ajouter un emplacement</button>
+    <p id="stock" class="petit"></p>
+  </div>
+</aside>
+
+<section id="fiche" hidden aria-live="polite"></section>
+
+<div id="heure" hidden>
+  <label for="h">Heure <output id="ho">11 h</output></label>
+  <input id="h" type="range" min="5" max="23" step="0.25" value="11">
+</div>
+
+<p id="viseur" hidden><span>Touchez la carte à l'endroit voulu</span><button id="annuler-viseur">Annuler</button></p>
+<p id="attente"><span id="etape">Chargement du globe</span><i><b id="barre"></b></i></p>
+<footer>IGN, BD TOPO, RGE ALTI et BD ORTHO, Licence Ouverte 2.0. Globe : NASA Blue Marble.</footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t"><form id="form" method="dialog">
+  <h2 id="dlg-t">Ajouter un emplacement</h2>
+  <label for="f-nom">Nom</label><input id="f-nom" required maxlength="80" placeholder="RIPOSE Vieux-Port">
+  <label for="f-statut">Avancement</label>
+  <select id="f-statut"><option>Idée</option><option>À visiter</option><option>En négociation</option><option>Signé</option></select>
+  <label for="f-pos">Position</label>
+  <input id="f-pos" placeholder="43.2951, 5.3740 ou lien Google Maps" autocomplete="off">
+  <p class="petit" id="f-aide">Dans Google Maps, faites un clic droit ou un appui long sur le lieu, puis copiez les coordonnées.</p>
+  <button type="button" id="f-carte">Choisir sur la carte</button>
+  <label for="f-note">Notes</label><textarea id="f-note" rows="2" maxlength="500"></textarea>
+  <p id="f-err" role="alert"></p>
+  <div class="rang"><button type="button" id="f-annuler">Annuler</button><button class="plein">Enregistrer</button></div>
+</form></dialog>
+<script type="module" src="carte.js"></script>
+</body></html>
