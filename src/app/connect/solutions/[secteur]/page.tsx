@@ -26,7 +26,7 @@ export default async function SolutionPage({ params }: P) {
     <Container>
       <PageIntro title={t(`connect.solutions.${key}.title`)} lead={t(`connect.solutions.${key}.lead`)}><Link href={`/connect/devis?secteur=${key}`} className={buttonVariants({ size: "lg" })}>{t(`connect.solutions.${key}.cta`)}</Link><Link href="/connect/contact?sujet=demo" className={buttonVariants({ size: "lg", variant: "secondary" })}>{t("connect.cta.demo")}</Link></PageIntro>
       <div className="mt-14 grid gap-12 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-        <figure><Image src={IMG[key]} alt={t("connect.render")} width={1800} height={1200} priority sizes="(min-width: 1024px) 700px, 100vw" className="aspect-[3/2] rounded-[1.5rem] object-cover" /><figcaption className="mt-3 text-xs text-muted">{t("connect.render")}</figcaption></figure>
+        <figure className="min-w-0"><Image src={IMG[key]} alt={t("connect.render")} width={1800} height={1200} priority sizes="(min-width: 1024px) 700px, 100vw" className="aspect-[3/2] w-full min-w-0 rounded-[1.5rem] object-cover" /><figcaption className="mt-3 text-xs text-muted">{t("connect.render")}</figcaption></figure>
         <div className="space-y-8">{([1, 2, 3] as const).map((n) => <section key={n} className="border-l-2 border-sky pl-5"><h2 className="text-xl font-semibold">{t(`connect.solutions.${key}.p${n}t`)}</h2><p className="mt-1.5 text-muted">{t(`connect.solutions.${key}.p${n}b`)}</p></section>)}</div>
       </div>
       <h2 className="mt-24 font-display text-3xl">{t("connect.solutions.models")}</h2>
