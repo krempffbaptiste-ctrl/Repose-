@@ -10,7 +10,7 @@ VIEW = {  # vue : pièces réellement visibles
  "06_vue_arriere": "07 09 11 12 16 17 21 22 23 26 27", "07_vue_eclatee": "01 02 03 04 05 06 07 08 09 10 11 12 13 14 16 17 19 21 22 23 27 28 30 32",
  "08A_clean_surface": "02 04 27 28 07 11 12 01", "08B_clean_storage": "07 08 09 32 28 30 26 22 21 16 04", "08C_wet_storage": "17 18 20 21 16 23 04", "08D_accessory_storage": "11 D1 D2 D3 12 13 14 15 16 01",
  "09A_fixation_sac_humide": "16 20 21", "09B_fixation_fermeture": "01 22 25 27 30", "09C_face_sol": "01 03 22 25 26 27 30"}
-MOVE = {("07_vue_eclatee", "RS-16"): (.714, .380), ("07_vue_eclatee", "RS-10"): (.22, .42), ("07_vue_eclatee", "RS-22"): (.302, .475), ("07_vue_eclatee", "RS-27"): (.199, .62), ("08D_accessory_storage", "RS-16"): (.555, .40), ("08D_accessory_storage", "RS-11"): (.31, .60), ("08D_accessory_storage", "D1"): (.40, .56)}   # corrections d'ancre éventuelles {(vue, ref): (x, y)}
+MOVE = {("07_vue_eclatee", "RS-30"): (.502, .272), ("07_vue_eclatee", "RS-16"): (.714, .380), ("07_vue_eclatee", "RS-10"): (.22, .42), ("07_vue_eclatee", "RS-22"): (.302, .475), ("07_vue_eclatee", "RS-27"): (.199, .62), ("08D_accessory_storage", "RS-16"): (.555, .40), ("08D_accessory_storage", "RS-11"): (.31, .60), ("08D_accessory_storage", "D1"): (.40, .56)}   # corrections d'ancre éventuelles {(vue, ref): (x, y)}
 def run(name):
     im = Image.open(RD/f"{name}.png").convert("RGB"); A = json.loads((RD/f"{name}.json").read_text()); W0, H0 = im.size; k = 2400/W0
     pad = int(W0*.235); fs = int(30/k); ft = ImageFont.truetype(F+"SemiBold.otf", fs); fr_ = ImageFont.truetype(F+"Regular.otf", int(fs*.86)); th = int(H0*.10) if H0 < W0*.5 else 0
