@@ -12,7 +12,7 @@ test("mobile bottom navigation is visible and works", async ({ page }) => {
 
 test("no horizontal scroll on key pages", async ({ page }) => {
   await acceptNecessaryCookies(page);
-  for (const path of ["/", "/explore", "/pass", "/book", "/business"]) {
+  for (const path of ["/", "/explore", "/pass", "/book", "/business", "/store"]) {
     await page.goto(path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, path).toBeLessThanOrEqual(1);

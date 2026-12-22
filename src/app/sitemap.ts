@@ -3,7 +3,7 @@ import { env } from "@/server/env";
 import { listLocations } from "@/server/catalog";
 
 const STATIC = ["", "/explore", "/book", "/pass", "/ai", "/business", "/sleep", "/work", "/wellness", "/health", "/sport", "/access-spaces", "/food", "/bag",
-  "/offers/travelers", "/offers/athletes", "/offers/students", "/franchise", "/investors", "/partners", "/faq", "/support", "/status",
+  "/offers/travelers", "/offers/athletes", "/offers/students", "/store", "/franchise", "/investors", "/partners", "/faq", "/support", "/status",
   "/legal/mentions", "/legal/privacy", "/legal/cookies", "/legal/terms"];
 
 /** Demo (fictitious) locations are excluded from indexing; only real locations get a sitemap entry. */

@@ -15,6 +15,7 @@ This file mirrors `src/lib/features.ts`, which is the single source of truth. Th
 | `partners` | Partner API (availability, locations) — no signed partner | API partenaires (disponibilités, établissements) — aucun partenaire signé |
 | `business` | Company accounts: allowances, budget, prepaid credit, invitations, anonymous insights (k ≥ 5, health excluded) | Comptes entreprise : enveloppes, budget, crédit prépayé, invitations, statistiques anonymes (k ≥ 5, santé exclue) |
 | `command_center` | Command Center, operations (front desk, cleaning, maintenance, incidents, kitchen), audit | Command Center, opérations (accueil, nettoyage, maintenance, incidents, cuisine), audit |
+| `store_concept` | Interactive 3D visit of the RIPOSE Store concept (illustrative model, no store open) | Visite 3D interactive du concept RIPOSE Store (maquette illustrative, aucun magasin ouvert) |
 
 ## Simulated (sandbox / simulation adapter, labelled in the UI)
 

@@ -18,3 +18,9 @@ export function makeT(primary: Dict, fallback: Dict): TFn {
     return s;
   };
 }
+
+/** { a: { b: "x" } } → { "a.b": "x" }. Used to hand one namespace to a client component. */
+export function flatten(dict: Dict | string, prefix = ""): Record<string, string> {
+  if (typeof dict === "string") return { [prefix]: dict };
+  return Object.assign({}, ...Object.entries(dict).map(([k, v]) => flatten(v, prefix ? `${prefix}.${k}` : k)));
+}
