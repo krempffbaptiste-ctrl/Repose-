@@ -75,9 +75,14 @@ export async function fabriquer(tx, ty, outils) {
     const g = new Float32Array(await outils.octets(u)); if (g.length === ND * ND && g.some((v) => v > -50 && v !== 0)) { for (let i = 0; i < g.length; i++) H[i] = g[i] < -50 || g[i] > 5000 ? 0 : g[i]; ign = true; }
   } catch { /* repli mondial ci-dessous */ }
   if (!ign) {
-    const t = []; await parPaquets([[0, 0], [1, 0], [0, 1], [1, 1]], 4, async ([i, j]) => { t[i + 2 * j] = await outils.png(await outils.octets(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${ZT}/${tx + i}/${ty + j}.png`)); });
-    const px = (x, y) => { const i = x > 255 ? 1 : 0, j = y > 255 ? 1 : 0, q = t[i + 2 * j], k = ((y - 256 * j) * 256 + x - 256 * i) * 4; return q.data[k] * 256 + q.data[k + 1] + q.data[k + 2] / 256 - 32768; };
-    for (let j = 0; j < ND; j++) for (let i = 0; i < ND; i++) { let s = 0, n = 0; for (let a = -3; a <= 3; a++) for (let b = -3; b <= 3; b++) { const x = i * 2 + a, y = j * 2 + b; if (x >= 0 && y >= 0) { s += px(x, y); n++; } } H[j * ND + i] = s / n; }
+    const t = []; const V = [-1, 0, 1].flatMap((j) => [-1, 0, 1].map((i) => [i, j])); await parPaquets(V, 5, async ([i, j]) => { t[i + 1 + 3 * (j + 1)] = await outils.png(await outils.octets(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${ZT}/${tx + i}/${ty + j}.png`)); });
+    const px = (x, y) => { const i = x >> 8, j = y >> 8, q = t[i + 1 + 3 * (j + 1)], k = ((y & 255) * 256 + (x & 255)) * 4; return q.data[k] * 256 + q.data[k + 1] + q.data[k + 2] / 256 - 32768; };
+    // Ce relief mondial est un modele de surface : il contient les immeubles. On garde le point bas
+    // sur une soixantaine de metres puis on lisse. La marge vient des tuiles voisines, donc les bords se raccordent.
+    const m0 = 30, L = 257 + 2 * m0; let g = new Float32Array(L * L); for (let y = 0; y < L; y++) for (let x = 0; x < L; x++) g[y * L + x] = Math.max(-2, px(x - m0, y - m0));
+    const passe = (g, r, f) => { for (const [a, b] of [[1, L], [L, 1]]) { const o = new Float32Array(L * L); for (let j = 0; j < L; j++) for (let i = 0; i < L; i++) { let v = f ? 1e9 : 0, n = 0; for (let e = Math.max(0, i - r); e <= Math.min(L - 1, i + r); e++) { const w = g[j * b + e * a]; if (f) { if (w < v) v = w; } else v += w; n++; } o[j * b + i * a] = f ? v : v / n; } g = o; } return g; };
+    g = passe(passe(passe(passe(g, 2), 9, true), 9), 9);
+    for (let j = 0; j < ND; j++) for (let i = 0; i < ND; i++) H[j * ND + i] = g[(j * 2 + m0) * L + i * 2 + m0];
   }
   T.d = Array.from(H, (v) => Math.round(Math.max(v, -2) * 10));
   const sol = (x, y) => H[Math.min(ND - 1, Math.max(0, Math.round(y / U * (ND - 1)))) * ND + Math.min(ND - 1, Math.max(0, Math.round(x / U * (ND - 1))))];

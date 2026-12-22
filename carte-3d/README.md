@@ -31,3 +31,9 @@ Hors de l'artefact claude.ai, qui bloque les requêtes externes, la page charge 
 - Les emplacements ajoutés vont dans la base de l'artefact ou dans `localStorage`, pas dans la table `locations`.
 
 Sources : © contributeurs OpenStreetMap (ODbL), OpenMapTiles, OpenFreeMap ; IGN, Licence Ouverte 2.0 ; Terrain Tiles (AWS) ; NASA Blue Marble.
+
+## Vie de rue et relief
+
+- `vie.js` : passants et circulation, générés au hasard autour du marcheur. Ils ne représentent aucune fréquentation réelle.
+- Voitures garées, cheminées, intérieurs derrière les vitres, fissures et plaques du bitume : décor généré lui aussi.
+- Hors de France, le relief mondial contient les immeubles. `tuiles.js` les retire (point bas sur une soixantaine de mètres, puis lissage) ; les reliefs très fins y sont donc adoucis.
