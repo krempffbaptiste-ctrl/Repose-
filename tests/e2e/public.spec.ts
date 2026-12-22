@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { acceptNecessaryCookies, trackErrors } from "./helpers";
 
-const PAGES = ["/", "/explore", "/sleep", "/work", "/wellness", "/sport", "/access-spaces", "/bag", "/food", "/health", "/pass", "/ai", "/business", "/franchise", "/investors", "/partners", "/support", "/faq", "/status", "/legal/privacy", "/legal/terms", "/legal/cookies", "/legal/mentions", "/book", "/auth/login", "/auth/register"];
+const PAGES = ["/", "/explore", "/sleep", "/work", "/wellness", "/sport", "/access-spaces", "/bag", "/food", "/health", "/pass", "/ai", "/business", "/franchise", "/store", "/investors", "/partners", "/support", "/faq", "/status", "/legal/privacy", "/legal/terms", "/legal/cookies", "/legal/mentions", "/book", "/auth/login", "/auth/register"];
 
 test.describe("public pages", () => {
   for (const path of PAGES) {
@@ -36,7 +36,7 @@ test.describe("public pages", () => {
 });
 
 test.describe("accessibility (WCAG 2.2 AA, automated subset)", () => {
-  for (const path of ["/", "/explore", "/book", "/pass", "/auth/login", "/auth/register", "/support", "/business"]) {
+  for (const path of ["/", "/explore", "/book", "/pass", "/auth/login", "/auth/register", "/support", "/business", "/store"]) {
     test(`${path} has no serious axe violations`, async ({ page }) => {
       await acceptNecessaryCookies(page);
       await page.goto(path);

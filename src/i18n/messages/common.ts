@@ -45,7 +45,7 @@ export default defineMessages({
     footer: {
       tagline: "A global network of spaces to rest, work, move and live better — in airports, stations, campuses and cities.",
       platform: "Platform", company: "Company", legal: "Legal", help: "Help",
-      investors: "Investors", franchise: "Open a RIPOSE", partners: "Partners", faq: "FAQ", support: "Support", mentions: "Legal notice",
+      investors: "Investors", store: "RIPOSE Store (3D concept)", franchise: "Open a RIPOSE", partners: "Partners", faq: "FAQ", support: "Support", mentions: "Legal notice",
       privacy: "Privacy policy", cookies: "Cookies", terms: "Terms of use", status: "Feature status", rights: "All rights reserved.",
       demoNotice: "This platform currently displays fictitious demonstration data. No location is operating yet.",
     },
@@ -96,7 +96,7 @@ export default defineMessages({
     footer: {
       tagline: "Un réseau international d'espaces pour se reposer, travailler, bouger et mieux vivre — dans les aéroports, les gares, les campus et les villes.",
       platform: "Plateforme", company: "Entreprise", legal: "Légal", help: "Aide",
-      investors: "Investisseurs", franchise: "Ouvrir un RIPOSE", partners: "Partenaires", faq: "FAQ", support: "Assistance", mentions: "Mentions légales",
+      investors: "Investisseurs", store: "RIPOSE Store (concept 3D)", franchise: "Ouvrir un RIPOSE", partners: "Partenaires", faq: "FAQ", support: "Assistance", mentions: "Mentions légales",
       privacy: "Politique de confidentialité", cookies: "Cookies", terms: "Conditions d'utilisation", status: "État des fonctionnalités", rights: "Tous droits réservés.",
       demoNotice: "Cette plateforme affiche actuellement des données de démonstration fictives. Aucun établissement n'est encore en exploitation.",
     },

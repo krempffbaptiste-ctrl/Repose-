@@ -25,5 +25,6 @@ export const FEATURES: { key: string; state: FeatureState; fr: string; en: strin
   { key: "corporate_topup", state: "planned", fr: "Rechargement du crédit entreprise (virement / facture)", en: "Company credit top-up (bank transfer / invoice)" },
   { key: "plan_credits", state: "planned", fr: "Utilisation des crédits mensuels inclus dans les formules RIPOSE PASS", en: "Spending the monthly credits included in RIPOSE PASS plans" },
   { key: "command_center", state: "real", fr: "Command Center, opérations (accueil, nettoyage, maintenance, incidents, cuisine), audit", en: "Command Center, operations (front desk, cleaning, maintenance, incidents, kitchen), audit" },
+  { key: "store_concept", state: "real", fr: "Visite 3D interactive du concept RIPOSE Store (maquette illustrative, aucun magasin ouvert)", en: "Interactive 3D visit of the RIPOSE Store concept (illustrative model, no store open)" },
   { key: "locations", state: "simulated", fr: "Établissements : tous fictifs (démonstration)", en: "Locations: all fictitious (demonstration)" },
 ];

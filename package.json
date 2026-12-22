@@ -2,7 +2,7 @@
   "name": "ripose",
   "version": "0.1.0",
   "private": true,
-  "description": "RIPOSE \u2014 global platform for rest, work, wellness, health, sport and access spaces",
+  "description": "RIPOSE — global platform for rest, work, wellness, health, sport and access spaces",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -15,6 +15,8 @@
     "test:unit": "vitest run tests/unit",
     "test:integration": "vitest run tests/integration",
     "test:e2e": "playwright test --trace off",
+    "store:capture": "tsx scripts/capture-store.ts",
+    "store:standalone": "tsx scripts/build-store-standalone.ts",
     "vercel-build": "tsx scripts/migrate.ts && tsx --conditions=react-server scripts/seed.ts && next build"
   },
   "engines": {
@@ -37,6 +39,7 @@
     "server-only": "^0.0.1",
     "stripe": "^23.3.0",
     "tailwind-merge": "^3.7.3",
+    "three": "^0.188.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -48,6 +51,9 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
