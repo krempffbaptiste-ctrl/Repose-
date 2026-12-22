@@ -4,47 +4,47 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* RIPOSE brand tokens */
+/* RIPOSE brand tokens — source of truth: brand/01_Brand_book.pdf */
 :root {
-  --ivory: #F8F7F4;
-  --ink: #101010;
-  --night: #101D30;
-  --sand: #D8CBB8;
-  --sage: #8B9D8A;
-  --mineral: #E7E7E7;
+  --paper: #FFFFFF;        /* Blanc */
+  --ink: #1B2738;          /* Encre */
+  --night: #12284C;        /* Nuit marine */
+  --sky: #BFDDF2;          /* Ciel clair */
+  --oak: #C99F6E;          /* Chêne naturel — decoration, or text on --night only */
+  --mist: #EEF4F9;         /* Brume */
 
-  --background: var(--ivory);
+  --background: var(--paper);
   --foreground: var(--ink);
   --surface: #FFFFFF;
-  --surface-2: #F1EFEA;
-  --muted: #5B5B5B;        /* 6.9:1 on ivory — WCAG AA */
-  --border: #E2DFD8;
+  --surface-2: var(--mist);
+  --muted: #54657A;        /* 6.0:1 on white, 5.4:1 on mist — WCAG AA */
+  --border: #D5E1EC;
   --primary: var(--night);
-  --primary-foreground: var(--ivory);
-  --accent: #526552;       /* darker sage: ≥4.5:1 on white and on --accent-soft */
-  --accent-soft: #E4EAE3;
-  --sand-soft: #EFE8DD;
+  --primary-foreground: var(--paper);
+  --accent: #2A5C97;       /* Azur: ≥4.5:1 on white and on --accent-soft */
+  --accent-soft: #DDECF8;
+  --oak-soft: #F7EFE5;
   --danger: #A12C2C;
   --warning: #8A5A00;
   --success: #2F6B3A;
-  --ring: #101D30;
+  --ring: var(--night);
 }
 .dark {
-  --background: #0B1320;
-  --foreground: #F3F1EC;
-  --surface: #101D30;
-  --surface-2: #16263D;
-  --muted: #B2B6BE;
-  --border: #233650;
-  --primary: var(--sand);
-  --primary-foreground: #101010;
-  --accent: #A9BBA8;
-  --accent-soft: #1C2E2A;
-  --sand-soft: #2A2721;
-  --danger: #F08A8A;
+  --background: #0B1930;
+  --foreground: #EEF4F9;
+  --surface: #12284C;
+  --surface-2: #1B3560;
+  --muted: #B3C3D6;
+  --border: #2C4870;
+  --primary: var(--sky);
+  --primary-foreground: #12284C;
+  --accent: #9CC8EA;
+  --accent-soft: #1F3F6B;
+  --oak-soft: #3A3432;
+  --danger: #F4A0A0;
   --warning: #E9B65C;
   --success: #8FD19E;
-  --ring: #D8CBB8;
+  --ring: var(--sky);
 }
 
 @theme inline {
@@ -58,13 +58,13 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
-  --color-sand: var(--sand);
-  --color-sand-soft: var(--sand-soft);
-  --color-sage: var(--sage);
+  --color-oak: var(--oak);
+  --color-oak-soft: var(--oak-soft);
+  --color-sky: var(--sky);
   --color-night: var(--night);
-  --color-ivory: var(--ivory);
+  --color-paper: var(--paper);
   --color-ink: var(--ink);
-  --color-mineral: var(--mineral);
+  --color-mist: var(--mist);
   --color-danger: var(--danger);
   --color-warning: var(--warning);
   --color-success: var(--success);
@@ -84,6 +84,7 @@ body {
 }
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 6px; }
 .font-display { font-family: var(--font-display); font-optical-sizing: auto; letter-spacing: -0.02em; }
+.dark .leaflet-container .leaflet-control-attribution { background: #FFFFFF; }
 .skip-link { position: absolute; left: -9999px; }
 .skip-link:focus { left: 1rem; top: 1rem; z-index: 100; background: var(--surface); padding: .5rem 1rem; }
 @media (prefers-reduced-motion: reduce) {
@@ -92,11 +93,12 @@ body {
 .skeleton { background: linear-gradient(90deg, var(--surface-2) 25%, var(--border) 50%, var(--surface-2) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; }
 @keyframes shimmer { 0% { background-position: 200% 0 } 100% { background-position: -200% 0 } }
 /* Immersive gradient "photography" placeholder until real photos are provided */
-.ambience-sleep { background: radial-gradient(120% 90% at 20% 10%, #2B3E5C 0%, #101D30 55%, #0A111C 100%); }
-.ambience-work { background: radial-gradient(120% 90% at 80% 20%, #E9E1D3 0%, #D8CBB8 45%, #B9A88F 100%); }
-.ambience-wellness { background: radial-gradient(120% 90% at 30% 30%, #C9D4C7 0%, #8B9D8A 55%, #5F7360 100%); }
-.ambience-health { background: radial-gradient(120% 90% at 70% 20%, #F3F1EC 0%, #DDE5E8 55%, #A9BCC4 100%); }
-.ambience-sport { background: radial-gradient(120% 90% at 20% 80%, #3A3A3A 0%, #1A1A1A 60%, #101010 100%); }
-.ambience-access { background: radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, #E7E7E7 60%, #CFCFCF 100%); }
-.ambience-food { background: radial-gradient(120% 90% at 80% 80%, #EAD9BF 0%, #D8B98E 55%, #A9845A 100%); }
-.ambience-bag { background: radial-gradient(120% 90% at 20% 20%, #4A5568 0%, #2D3748 55%, #1A202C 100%); }
+.ambience-sleep { background: radial-gradient(120% 90% at 20% 10%, #2A4A7D 0%, #12284C 55%, #0B1930 100%); }
+.ambience-work { background: radial-gradient(120% 90% at 80% 20%, #FFFFFF 0%, #EEF4F9 55%, #D3E4F1 100%); }
+.ambience-wellness { background: radial-gradient(120% 90% at 30% 30%, #E6CDAE 0%, #D3AE82 55%, #C99F6E 100%); }
+.ambience-health { background: radial-gradient(120% 90% at 70% 20%, #FFFFFF 0%, #EEF4F9 55%, #DDECF8 100%); }
+.ambience-sport { background: radial-gradient(120% 90% at 20% 80%, #2A5C97 0%, #1D437A 55%, #12284C 100%); }
+.ambience-access { background: radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, #E3EFF8 55%, #BFDDF2 100%); }
+.ambience-food { background: radial-gradient(120% 90% at 80% 80%, #E6F2FB 0%, #BFDDF2 55%, #A9CFEA 100%); }
+.ambience-bag { background: radial-gradient(120% 90% at 20% 20%, #35547F 0%, #1F3A66 55%, #12284C 100%); }
+.ambience-ai { background: radial-gradient(120% 90% at 20% 0%, #E6F2FB 0%, #D2E7F6 55%, #BFDDF2 100%); }

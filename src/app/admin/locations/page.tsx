@@ -20,7 +20,7 @@ export default async function AdminLocations() {
         {locs.map((l) => (
           <Link key={l.id} href={`/admin/locations/${l.id}`} className="flex flex-wrap items-center gap-3 p-4 hover:bg-surface-2">
             <div className="min-w-0 flex-1"><p className="font-medium">{l.name}</p><p className="text-sm text-muted">{l.city} · {l.country_code} · {l.resources} {t("admin.locations.resources").toLowerCase()}</p></div>
-            <Badge tone={l.is_demo ? "sand" : l.status === "open" ? "success" : "neutral"}>{t(`common.locationStatus.${l.status}`)}</Badge>
+            <Badge tone={l.is_demo ? "oak" : l.status === "open" ? "success" : "neutral"}>{t(`common.locationStatus.${l.status}`)}</Badge>
           </Link>
         ))}
       </Card>

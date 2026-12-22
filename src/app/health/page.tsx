@@ -64,8 +64,8 @@ export default async function HealthPage({ searchParams }: { searchParams: Promi
                     </div>
                   </div>
                   <div className="mt-3 flex flex-wrap gap-2">
-                    {p.is_demo ? <Badge tone="sand">{t("health.search.verifiedDemo")}</Badge> : <Badge tone="success">{t("health.search.verified")}</Badge>}
-                    {p.is_demo && <Badge tone="sand">{t("health.search.demo")}</Badge>}
+                    {p.is_demo ? <Badge tone="oak">{t("health.search.verifiedDemo")}</Badge> : <Badge tone="success">{t("health.search.verified")}</Badge>}
+                    {p.is_demo && <Badge tone="oak">{t("health.search.demo")}</Badge>}
                     {p.languages.map((l) => <Badge key={l}>{langName(l)}</Badge>)}
                   </div>
                   <p className="mt-3 line-clamp-3 text-sm text-muted">{tr(p.bio, locale)}</p>

@@ -26,7 +26,7 @@ export default async function BusinessPage() {
   const plan = (await membershipPlans()).find((p) => p.key === "business");
   return (
     <>
-      <section className="ambience-sleep text-ivory"><Container className="py-20">
+      <section className="ambience-sleep text-paper"><Container className="py-20">
         <p className="text-xs font-semibold tracking-[0.25em] opacity-80">{t("business.eyebrow")}</p>
         <h1 className="mt-3 max-w-3xl font-display text-4xl md:text-6xl">{t("business.title")}</h1>
         <p className="mt-5 max-w-2xl text-lg opacity-90">{t("business.lead")}</p>

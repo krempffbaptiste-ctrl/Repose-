@@ -47,7 +47,7 @@ export default async function PractitionerPage({ params, searchParams }: Params)
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">{t(`health.professions.${p.profession}`)}</p>
           <h1 className="mt-2 font-display text-4xl">{p.display_name}</h1>
-          <div className="mt-3 flex flex-wrap gap-2">{p.is_demo ? <Badge tone="sand">{t("health.search.verifiedDemo")}</Badge> : <Badge tone="success">{t("health.search.verified")}</Badge>}{p.is_demo && <Badge tone="sand">{t("health.search.demo")}</Badge>}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{p.is_demo ? <Badge tone="oak">{t("health.search.verifiedDemo")}</Badge> : <Badge tone="success">{t("health.search.verified")}</Badge>}{p.is_demo && <Badge tone="oak">{t("health.search.demo")}</Badge>}</div>
           {p.is_demo && <div className="mt-4"><Alert>{t("health.profile.demoNote")}</Alert></div>}
           <h2 className="mt-8 font-display text-xl">{t("health.profile.about")}</h2>
           <p className="mt-2 whitespace-pre-line text-muted">{tr(p.bio, locale) || "—"}</p>

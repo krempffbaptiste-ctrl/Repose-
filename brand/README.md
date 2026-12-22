@@ -37,7 +37,7 @@ Modèles Canva : les 8 modèles A4 ont été recréés dans le Canva du fondateu
 - **Architecture** : la maquette est une intention. Architecte, bureau de contrôle, accessibilité et sécurité incendie restent à consulter.
 - **Marque** : aucune recherche d'antériorité n'a été faite sur RIPOSE et les noms dérivés (INPI, EUIPO, OMPI).
 - **Impression** : épreuve CMJN avant tout tirage. L'affiche de sécurité s'adapte à chaque site.
-- **Plateforme** : l'application garde sa palette ivoire, nuit et sauge. L'aligner sur le marine et le bleu ciel est une décision séparée.
+- **Plateforme** : l'application utilise la palette de ce brand book depuis décembre 2026 (`src/app/globals.css`).
 
 ## Régénérer
 

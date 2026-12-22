@@ -26,7 +26,7 @@ export async function Footer() {
           {col(t("common.footer.help"), [["/faq", t("common.footer.faq")], ["/support", t("common.footer.support")], ["/status", t("common.footer.status")]])}
           {col(t("common.footer.legal"), [["/legal/mentions", t("common.footer.mentions")], ["/legal/privacy", t("common.footer.privacy")], ["/legal/cookies", t("common.footer.cookies")], ["/legal/terms", t("common.footer.terms")]])}
         </div>
-        <p className="mt-10 rounded-xl bg-sand-soft px-4 py-3 text-xs text-foreground/80">{t("common.footer.demoNotice")}</p>
+        <p className="mt-10 rounded-xl bg-oak-soft px-4 py-3 text-xs text-foreground/80">{t("common.footer.demoNotice")}</p>
         <p className="mt-6 text-xs text-muted">© {new Date().getFullYear()} RIPOSE — {t("common.brand.slogan")} {t("common.footer.rights")}</p>
       </div>
     </footer>

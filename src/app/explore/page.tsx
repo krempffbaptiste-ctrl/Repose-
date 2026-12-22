@@ -41,7 +41,7 @@ export default async function ExplorePage({ searchParams }: { searchParams: Prom
         <div className="lg:sticky lg:top-24 lg:self-start">
           <MapLoader points={points} height={560} ariaLabel={t("explore.title")} />
           <p className="mt-3 flex flex-wrap gap-4 text-xs text-muted" aria-label={t("explore.legend")}>
-            {[["#2F6B3A", "open"], ["#101D30", "partner"], ["#8A5A00", "preparing"], ["#5F7360", "demo"]].map(([c, s]) => (
+            {[["#2F6B3A", "open"], ["#12284C", "partner"], ["#8A5A00", "preparing"], ["#2A5C97", "demo"]].map(([c, s]) => (
               <span key={s} className="inline-flex items-center gap-1.5"><span className="h-3 w-3 rounded-full" style={{ background: c }} />{t(`common.locationStatus.${s}`)}</span>
             ))}
           </p>

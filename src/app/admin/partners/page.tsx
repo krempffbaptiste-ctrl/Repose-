@@ -17,7 +17,7 @@ export default async function PartnersAdmin() {
       {!rows.length ? <EmptyState title="—" /> : <Card className="divide-y divide-border">{rows.map((p) => (
         <div key={p.id} className="flex flex-wrap items-center gap-3 p-4 text-sm">
           <p className="flex-1 font-medium">{p.name} <span className="text-muted">· {p.kind}</span></p>
-          {p.is_demo && <Badge tone="sand">{t("common.simulation.demo")}</Badge>}
+          {p.is_demo && <Badge tone="oak">{t("common.simulation.demo")}</Badge>}
           <Badge tone={p.status === "signed" ? "success" : "warning"}>{t(`admin.partners.statuses.${p.status}`)}</Badge>
           <span>{t("admin.partners.commission")} {p.commission_pct} %</span><span className="text-muted">{p.vouchers} / {p.commissions}</span>
         </div>))}</Card>}

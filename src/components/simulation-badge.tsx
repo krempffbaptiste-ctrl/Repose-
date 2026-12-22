@@ -11,5 +11,5 @@ export function SimulationBadge({ label, className }: { label: string; className
   );
 }
 export function DemoBadge({ label, className }: { label: string; className?: string }) {
-  return <span className={cn("inline-flex items-center rounded-full bg-sand-soft px-2.5 py-0.5 text-xs font-medium text-foreground ring-1 ring-sand", className)}>{label}</span>;
+  return <span className={cn("inline-flex items-center rounded-full bg-oak-soft px-2.5 py-0.5 text-xs font-medium text-foreground ring-1 ring-oak", className)}>{label}</span>;
 }

@@ -31,7 +31,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
             <tr key={r.id} className="border-b border-border last:border-0">
               <td className="p-3">{tr(r.service, locale)}</td><td className="p-3">{r.location ?? <Badge>{t("admin.catalog.network")}</Badge>}</td><td className="p-3">{r.resource_category ?? "—"}</td><td className="p-3">{r.duration_min ?? "—"}</td>
               <td className="p-3 text-xs">{r.days_of_week?.join(",") ?? ""} {r.start_time ? `${r.start_time.slice(0, 5)}–${r.end_time?.slice(0, 5)}` : ""}</td>
-              <td className="p-3 text-right tabular-nums">{formatMoney(r.amount_cents, r.currency, locale)} <span className="text-xs text-muted">{t(`admin.catalog.units.${r.unit}`)}</span>{r.is_hypothesis && <Badge tone="sand" className="ml-1">{t("admin.catalog.hypothesis")}</Badge>}</td>
+              <td className="p-3 text-right tabular-nums">{formatMoney(r.amount_cents, r.currency, locale)} <span className="text-xs text-muted">{t(`admin.catalog.units.${r.unit}`)}</span>{r.is_hypothesis && <Badge tone="oak" className="ml-1">{t("admin.catalog.hypothesis")}</Badge>}</td>
               <td className="p-3">{r.priority}</td>
               <td className="p-3"><form action={deactivatePriceRuleAction}><input type="hidden" name="id" value={r.id} /><SubmitButton variant="secondary">{t("admin.catalog.deactivate")}</SubmitButton></form></td>
             </tr>))}</tbody>

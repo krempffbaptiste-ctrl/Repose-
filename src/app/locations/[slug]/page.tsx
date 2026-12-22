@@ -53,20 +53,20 @@ export default async function LocationPage({ params }: { params: Promise<{ slug:
   return (
     <>
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />}
-      <section className="ambience-sleep text-ivory">
+      <section className="ambience-sleep text-paper">
         <Container className="py-14">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-sand">{t(`common.locationKind.${loc.kind}`)} · {loc.city}</span>
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-oak">{t(`common.locationKind.${loc.kind}`)} · {loc.city}</span>
             <Badge tone={statusTone(loc.status) as never}>{t(`common.locationStatus.${loc.status}`)}</Badge>
           </div>
           <h1 className="mt-3 font-display text-4xl md:text-6xl">{loc.name}</h1>
-          <p className="mt-3 flex items-center gap-1.5 text-ivory/80"><MapPin className="h-4 w-4" aria-hidden /> {loc.address}, {loc.city}</p>
+          <p className="mt-3 flex items-center gap-1.5 text-paper/80"><MapPin className="h-4 w-4" aria-hidden /> {loc.address}, {loc.city}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            {loc.status !== "preparing" && <Link href={`/book?location=${loc.slug}`} className={buttonVariants({ size: "lg", className: "bg-ivory text-ink" })}>{t("explore.location.book")}</Link>}
+            {loc.status !== "preparing" && <Link href={`/book?location=${loc.slug}`} className={buttonVariants({ size: "lg", className: "bg-paper text-ink" })}>{t("explore.location.book")}</Link>}
             {user && (
               <form action={toggleFavoriteAction}>
                 <input type="hidden" name="locationId" value={loc.id} /><input type="hidden" name="slug" value={loc.slug} />
-                <Button type="submit" variant="secondary" size="lg" className="border-ivory/30 bg-transparent text-ivory hover:bg-ivory/10">
+                <Button type="submit" variant="secondary" size="lg" className="border-paper/30 bg-transparent text-paper hover:bg-paper/10">
                   <Heart className={`h-4 w-4 ${fav.length ? "fill-current" : ""}`} aria-hidden /> {fav.length ? t("explore.location.unfavorite") : t("explore.location.favorite")}
                 </Button>
               </form>

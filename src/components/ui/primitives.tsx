@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 import type { HTMLAttributes, InputHTMLAttributes, LabelHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 export function Card({ className, ...p }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-[1.25rem] border border-border bg-surface shadow-[0_1px_2px_rgba(16,16,16,0.04),0_8px_24px_-12px_rgba(16,29,48,0.12)]", className)} {...p} />;
+  return <div className={cn("rounded-[1.25rem] border border-border bg-surface shadow-[0_1px_2px_rgba(18,40,76,0.04),0_8px_24px_-12px_rgba(18,40,76,0.14)]", className)} {...p} />;
 }
 export function Input({ className, ...p }: InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn("h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-[15px] text-foreground placeholder:text-muted/80 focus:border-foreground/40 focus:outline-none focus-visible:outline-2 focus-visible:outline-ring aria-[invalid=true]:border-danger", className)} {...p} />;
@@ -28,9 +28,9 @@ export function Field({ label, htmlFor, error, hint, children }: { label: string
 }
 const badgeTones = {
   neutral: "bg-surface-2 text-foreground",
-  sage: "bg-accent-soft text-accent",
-  sand: "bg-sand-soft text-foreground",
-  night: "bg-night text-ivory",
+  sky: "bg-accent-soft text-accent",
+  oak: "bg-oak-soft text-foreground",
+  night: "bg-night text-paper",
   warning: "bg-warning/15 text-warning",
   danger: "bg-danger/15 text-danger",
   success: "bg-success/15 text-success",

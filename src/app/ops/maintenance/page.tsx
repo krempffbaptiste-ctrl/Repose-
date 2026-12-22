@@ -58,7 +58,7 @@ export default async function MaintenancePage({ searchParams }: { searchParams: 
             </div>))}</Card></section>
         <section aria-labelledby="devices-title"><h2 id="devices-title" className="mb-3 flex items-center gap-2 font-display text-xl">{t("ops.maintenance.devices")} <SimulationBadge label={t("common.simulation.iot")} /></h2>
           <Card className="max-h-96 divide-y divide-border overflow-y-auto focus-visible:outline-2" tabIndex={0} role="region" aria-labelledby="devices-title">{devices.map((d) => (
-            <div key={d.id} className="flex items-center gap-2 p-3 text-sm"><span className="flex-1">{d.label} <span className="text-xs text-muted">{d.kind}</span></span>{d.adapter === "simulation" && <Badge tone="sand">{t("ops.maintenance.simulated")}</Badge>}<Badge tone={d.status === "online" ? "success" : "warning"}>{d.status}</Badge></div>))}</Card></section>
+            <div key={d.id} className="flex items-center gap-2 p-3 text-sm"><span className="flex-1">{d.label} <span className="text-xs text-muted">{d.kind}</span></span>{d.adapter === "simulation" && <Badge tone="oak">{t("ops.maintenance.simulated")}</Badge>}<Badge tone={d.status === "online" ? "success" : "warning"}>{d.status}</Badge></div>))}</Card></section>
       </div>
     </>
   );

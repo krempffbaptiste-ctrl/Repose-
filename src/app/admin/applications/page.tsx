@@ -17,7 +17,7 @@ export default async function ApplicationsPage() {
       {!rows.length ? <EmptyState title={t("admin.applications.empty")} /> : (
         <div className="space-y-3">{rows.map((a) => (
           <Card key={a.id} className="p-4 text-sm">
-            <div className="flex flex-wrap items-center gap-2"><Badge tone="sage">{t(`admin.applications.kinds.${a.kind}`)}</Badge><p className="font-medium">{a.full_name}</p><a className="text-muted underline" href={`mailto:${a.email}`}>{a.email}</a><span className="ml-auto text-xs text-muted">{formatDateTime(a.created_at, locale)}</span></div>
+            <div className="flex flex-wrap items-center gap-2"><Badge tone="sky">{t(`admin.applications.kinds.${a.kind}`)}</Badge><p className="font-medium">{a.full_name}</p><a className="text-muted underline" href={`mailto:${a.email}`}>{a.email}</a><span className="ml-auto text-xs text-muted">{formatDateTime(a.created_at, locale)}</span></div>
             <p className="mt-1 text-muted">{[a.company, a.city, a.country].filter(Boolean).join(" · ")}</p>
             {a.message && <p className="mt-2 whitespace-pre-line">{a.message}</p>}
             <form action={applicationStatusAction} className="mt-3 flex items-center gap-2"><input type="hidden" name="id" value={a.id} />

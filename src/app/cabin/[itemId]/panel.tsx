@@ -25,8 +25,8 @@ export function CabinPanel({ itemId, initial, endsAt, sounds, labels: allLabels,
   const card = "rounded-[1.25rem] border border-border bg-surface p-5";
   return (
     <div className="space-y-4">
-      <div className="rounded-[1.5rem] ambience-sleep p-6 text-ivory">
-        <p className="text-xs uppercase tracking-[0.18em] text-sand">{labels.remaining}</p>
+      <div className="rounded-[1.5rem] ambience-sleep p-6 text-paper">
+        <p className="text-xs uppercase tracking-[0.18em] text-oak">{labels.remaining}</p>
         <p className="mt-1 font-mono text-5xl tabular-nums" aria-live="off">{String(h).padStart(2, "0")}:{String(m).padStart(2, "0")}:{String(s).padStart(2, "0")}</p>
       </div>
       {msg && <p role="status" className="rounded-xl bg-accent-soft p-3 text-sm text-accent">{msg}</p>}
@@ -42,7 +42,7 @@ export function CabinPanel({ itemId, initial, endsAt, sounds, labels: allLabels,
           <h2 id="l-temp" className="flex items-center gap-2 font-semibold"><Thermometer className="h-4 w-4" aria-hidden />{labels.temperature} · {state.temperatureC.toFixed(1)} °C</h2>
           <div className="mt-3 flex items-center gap-3">
             <button type="button" aria-label="-0.5 °C" onClick={() => send({ temperatureC: Math.max(18, state.temperatureC - 0.5) })} className="h-10 w-10 rounded-full border border-border text-lg">−</button>
-            <div className="h-2 flex-1 rounded-full bg-surface-2"><div className="h-2 rounded-full bg-sand" style={{ width: `${((state.temperatureC - 18) / 6) * 100}%` }} /></div>
+            <div className="h-2 flex-1 rounded-full bg-surface-2"><div className="h-2 rounded-full bg-oak" style={{ width: `${((state.temperatureC - 18) / 6) * 100}%` }} /></div>
             <button type="button" aria-label="+0.5 °C" onClick={() => send({ temperatureC: Math.min(24, state.temperatureC + 0.5) })} className="h-10 w-10 rounded-full border border-border text-lg">+</button>
           </div>
           <h3 className="mt-4 flex items-center gap-2 text-sm font-medium"><Fan className="h-4 w-4" aria-hidden />{labels.ventilation}</h3>
