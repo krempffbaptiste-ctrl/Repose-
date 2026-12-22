@@ -58,14 +58,15 @@ def fmea(L): return table(["Domaine", "Défaut possible", "Cause", "S", "O", "D"
 page(f'''<p>Analyse menée avant de figer les plans. Cotation de 1 à 5 avant correction : S gravité, O occurrence, D difficulté de détection. À revoir avec l'atelier.</p>{fmea(FMEA)}'''+'''<div class="note"><b>Limites assumées de la révision A.</b> La zone A n'est pas une barrière à l'eau au droit des piqûres. Le sac humide n'est pas submersible et ne contient pas une combinaison néoprène. L'adhérence sur sol mouillé n'est pas démontrée : aucune mention « antiglisse » ne doit figurer sur le produit avant un essai selon EN 16165.</div>''', "Architecture technique : analyse de fabricabilité")
 
 # ================================================================== 3
-page(f'''<div class="cols c64"><div>{fig(img("07_vue_eclatee", 1900, True), "Vue éclatée. Les pièces RS-15, 18, 20, 24, 25, 26, 29 et 31 sont repérées sur les vues de détail ou les plans.")}</div><div>
+page(f'''<div class="cols c64"><div>{fig(img("07_vue_eclatee", 1500), "Vue 7. Vue éclatée, repérée en page suivante.")}</div><div>
 <p>Toutes les cotes viennent d'un seul fichier de paramètres. La CAO, les patrons, les plans, les rendus et la nomenclature en sont dérivés.</p>
 {table(["Fichier", "Contenu"], [("RESET-STATION_ouverte-garnie.step", "Station ouverte, garnie"), ("RESET-STATION_eclatee.step", "Éclaté, 43 solides"), ("RESET-STATION_pliee.step", "Station pliée"), ("RS-32_tirette", "STEP, STL, 3MF"), ("GAB-01, GAB-02", "Gabarits atelier, STEP, STL, 3MF"), ("ENV_RS-16, ENV_RS-23", "Encombrements des pièces achetées, STEP"), ("dxf/, 17 fichiers", "Patrons 1:1 et placements")], [56, 44])}
 <h2>Contrôle croisé</h2>{table(["Station pliée (mm)", "CAO", "Calcul"], [("Longueur", "290,4", fr(FOLD["X"])), ("Largeur", "170,8", fr(FOLD["Y"])), ("Épaisseur", "31,0", fr(FOLD["T"]))])}
 <p class="s">Les textiles sont modélisés en volumes simplifiés : le STEP sert à vérifier l'encombrement et l'implantation. Pour couper, seuls les DXF et les patrons font foi. Les pièces textiles n'ont pas de STL, ce format n'a d'intérêt que pour les pièces rigides.</p></div></div>''', "Modélisation 3D", 3)
 
+page(fig(img("07_vue_eclatee", 2800, True), "Vue 7. Vue éclatée. Les pièces RS-15, 18, 20, 24, 25, 26, 29 et 31 sont repérées sur les vues de détail ou les plans."), "Modélisation 3D : vue éclatée repérée", cls="full")
 # ================================================================== 4
-R4 = lambda n: img(n, 1900, True)
+R4 = lambda n: img(n, 2400, True)
 page(fig(R4("01_exterieur_ferme"), "Vue 1. Extérieur, station fermée."), "Rendus photoréalistes : station fermée", 4, "full")
 page(fig(R4("02_station_ouverte"), "Vue 2. Station entièrement dépliée."), "Rendus : station ouverte", cls="full")
 page(fig(R4("03_vue_aerienne_90"), "Vue 3. Vue aérienne à 90°, projection orthogonale."), "Rendus : vue aérienne", cls="full")

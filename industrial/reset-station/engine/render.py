@@ -558,7 +558,7 @@ def v_fix1(q):
 def v_fix2(q):
     reset(); folded("V01", .7); studio(c=(.145, .07, 0), k=.6, z=-.0024); camera((-70, -200, 150), (62, 28, 22), 62, fstop=10, focus=(45, 20, 30)); shoot("09B_fixation_fermeture", q=q)
 def v_fix3(q):
-    reset(); underside("V01", 1.3); studio(); camera((400, 395, 3000), (400, 395, 0), ortho=1420, up="top"); shoot("09C_face_sol", q=q)
+    reset(); underside("V01", 1.3); studio(); camera((400, 472, 3000), (400, 472, 0), ortho=1560, up="top"); shoot("09C_face_sol", q=q)
 def v_situ(q):
     reset(); open_station("V01", 1.2, flap_open=False)
     world("pier.hdr", 1.05, math.radians(SITU_ROT))
