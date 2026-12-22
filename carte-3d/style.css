@@ -12,6 +12,7 @@ input::placeholder{color:#929baa}
 header{position:fixed;top:0;left:0;right:0;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none;z-index:4}
 header>*{pointer-events:auto}
 h1{font:500 32px/1 Fraunces,Georgia,serif;letter-spacing:.06em;margin:0;text-shadow:0 1px 12px #0b1320}
+.haut{display:flex;gap:8px;align-items:center}#langue{min-width:46px;padding:8px}
 nav{display:flex;background:var(--panneau);border-radius:10px;padding:3px}
 nav button{border:0;background:none;border-radius:8px}nav button[aria-pressed=true]{background:var(--sable);color:#101010;font-weight:600}
 #panneau{position:fixed;left:18px;top:76px;width:310px;max-height:calc(100% - 130px);background:var(--panneau);border-radius:12px;z-index:3;display:flex;flex-direction:column;overflow:hidden}
@@ -53,11 +54,29 @@ footer{position:fixed;left:18px;right:18px;bottom:10px;font-size:13px;color:#d5d
 dialog{background:var(--panneau);color:var(--clair);border:0;border-radius:14px;width:min(430px,94vw);max-height:92vh;padding:22px}dialog::backdrop{background:#0b1320b0}
 form{display:flex;flex-direction:column;gap:6px}form label{font-weight:600;font-size:14px;margin-top:8px}#f-err{color:#f7a3a3;margin:4px 0 0;font-size:14px}
 .hors{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#reglages{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:center;font-size:14px}#reglages select{padding:6px 8px}#plein-ecran{grid-column:1/-1}.ville #portee{display:none}
+.prix{font-weight:600;color:var(--sable)}
+.liens{display:flex;gap:4px 16px;flex-wrap:wrap;margin-top:8px}.liens a{color:var(--clair);font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+@media(min-width:761px){#fiche{max-height:calc(100% - 340px)}}@media(min-width:761px) and (max-height:760px){body:has(#fiche:not([hidden])) #marche canvas{display:none}#fiche{max-height:calc(100% - 190px)}}
+#visite{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+#promo{position:fixed;right:24px;bottom:48px;width:400px;background:var(--panneau);border-radius:14px;padding:22px;z-index:3}#promo h2{font:500 30px/1.12 Fraunces,Georgia,serif;margin:0 0 10px;text-wrap:balance}#promo p{margin:0 0 6px}#promo #p-prix{color:var(--sable);font-weight:600;font-size:14px}
+body:not([data-vue=monde]) #promo,body:has(#fiche:not([hidden])) #promo,.vise #promo{display:none}
+#vitrine{margin:0 0 0 auto;width:min(620px,100vw);max-width:none;height:100%;max-height:none;border-radius:0;padding:0;overflow-y:auto}
+#vitrine .ferme{position:sticky;top:12px;float:right;margin:12px 12px -56px 0;width:44px;padding:0;font-size:22px;z-index:2}#vitrine img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#d9d2c4}
+#vitrine .corps{padding:22px 28px 36px}#vitrine h2{font-size:34px;margin:0 0 8px}#vitrine h3{font:500 23px/1.2 Fraunces,Georgia,serif;margin:30px 0 10px}#vitrine p{margin:0 0 10px;max-width:60ch}#vitrine figure{margin:0}#vitrine figcaption{font-size:13px;color:var(--doux);padding:6px 28px 0}
+#vitrine ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 22px}#vitrine li{padding-left:18px;position:relative}#vitrine li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--sauge)}
+#vitrine table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#vitrine th,#vitrine td{text-align:right;padding:11px 0;border-bottom:1px solid var(--trait)}#vitrine :is(th,td):first-child{text-align:left}#vitrine thead th{font-weight:500;color:var(--doux);font-size:14px}#vitrine td{font-size:20px;font-weight:600}#vitrine tbody th{font-weight:500}
+#vitrine dl{margin:0}#vitrine dt{font-weight:600;margin-top:10px}#vitrine dd{margin:0;color:var(--doux)}#vitrine .etat{background:#16263d;border-radius:10px;padding:12px 14px}#vitrine .kiosque{margin:26px -28px 0}
+@media(min-width:1600px){#panneau{width:350px}#marche,#marche canvas{width:200px}#marche canvas{height:200px}#promo{width:460px;padding:28px}#promo h2{font-size:36px}}
+@media(max-height:560px){#promo p:not(#p-prix){display:none}#promo h2{font-size:22px}}
 @media(max-width:760px){
  header{padding:10px 12px}h1{font-size:22px;letter-spacing:.02em}nav button{padding:8px;font-size:14px}
  #panneau{left:12px;top:66px;width:min(300px,calc(100vw - 24px));max-height:calc(100% - 130px)}#panneau:has([aria-expanded=false]){width:auto}
  #fiche{left:12px;right:12px;width:auto;bottom:56px;max-height:48%}
  #marche{right:12px;top:66px;width:110px}#marche canvas{width:104px;height:104px}#rue{max-width:46vw;font-size:13px}
+ h1{font-size:19px}.haut{gap:5px}#v-cabines,nav button{padding:7px;font-size:13.5px;white-space:nowrap}#v-ciel{display:none}#langue{min-width:40px}
+ #promo{left:12px;right:12px;width:auto;bottom:46px;padding:16px}#promo h2{font-size:23px;margin-bottom:6px}#promo p{font-size:15px}#visite{bottom:204px;width:max-content}
+ #vitrine .corps{padding:18px 18px 30px}#vitrine figcaption{padding:6px 18px 0}#vitrine .kiosque{margin:26px -18px 0}#vitrine ul{grid-template-columns:1fr}
  #dire{bottom:200px}#pres{left:auto;right:12px;transform:none;bottom:64px}footer{left:12px;right:12px;bottom:6px;line-height:1.25}
 }
 @media(max-width:760px){[data-vue=marche] footer{padding-left:0}}

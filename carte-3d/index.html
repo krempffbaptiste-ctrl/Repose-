@@ -2,6 +2,8 @@
 <html lang="fr"><head><meta charset="utf-8">
 <title>Carte 3D RIPOSE</title>
 <meta name="claude:search" content="Carte 3D RIPOSE : un globe, puis des villes en 3D où l'on marche avec un personnage entre de vrais bâtiments, rues et arbres. On y voit des cabines RIPOSE d'exemple, on choisit l'heure du jour et on ajoute ses emplacements. Ressemble à un petit Google Earth avec un mode piéton.">
+<meta name="description" content="RIPOSE en 3D : promenez-vous dans les villes, visitez les cabines de repos et découvrez les tarifs envisagés.">
+<meta property="og:title" content="RIPOSE, la carte 3D"><meta property="og:description" content="Promenez-vous dans les villes et visitez les cabines de repos en 3D."><meta name="theme-color" content="#0b1320">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -11,7 +13,7 @@
 <div id="reperes"></div>
 <header>
   <h1>RIPOSE</h1>
-  <nav aria-label="Vue"><button id="v-monde">Monde</button><button id="v-ciel" disabled title="Choisissez d'abord une ville">Vue du ciel</button><button id="v-marche" disabled title="Choisissez d'abord une ville">Marcher</button></nav>
+  <div class="haut"><button id="v-cabines">Nos cabines</button><nav aria-label="Vue"><button id="v-monde">Monde</button><button id="v-ciel" disabled title="Choisissez d'abord une ville">Vue du ciel</button><button id="v-marche" disabled title="Choisissez d'abord une ville">Marcher</button></nav><button id="langue">EN</button></div>
 </header>
 <aside id="panneau">
   <button id="replier" aria-expanded="true" aria-controls="contenu">Villes et cabines</button>
@@ -21,6 +23,7 @@
     <p id="portee" class="petit"></p>
     <div id="liste"></div>
     <div id="heure"><label for="h">Heure <output id="ho">15 h</output></label><input id="h" type="range" min="5" max="23" step="0.25" value="15"></div>
+    <div id="reglages"><label for="nettete">Netteté</label><select id="nettete"><option value="auto">Automatique</option><option value="fluide">Priorité fluidité</option><option value="nette">Netteté maximale</option></select><button id="plein-ecran">Plein écran</button></div>
     <button id="ajouter" class="plein">Ajouter un emplacement</button>
     <p id="stock" class="petit"></p>
     <details class="petit"><summary>Sources des données</summary>© contributeurs OpenStreetMap, OpenMapTiles, OpenFreeMap. IGN (BD TOPO, BD ORTHO, RGE ALTI, LiDAR HD), Licence Ouverte 2.0. Relief : Terrain Tiles. Globe : NASA.</details>
@@ -30,6 +33,9 @@
 <div id="marche"><p id="rue"></p><canvas id="plan" width="300" height="300" aria-label="Plan du quartier"></canvas></div>
 <div id="manche" aria-hidden="true"><i></i></div>
 <button id="pres" class="plein" hidden>Voir la cabine</button>
+<div id="visite" hidden><button id="v-siege" class="plein">S'asseoir</button><button id="v-sortir">Sortir</button></div>
+<section id="promo" aria-label="RIPOSE"><h2 lang="en">EXPERIENCE YOUR BEST SLEEP!</h2><p>Une cabine privée pour dormir, souffler ou s'isoler, là où vous passez.</p><p id="p-prix" class="petit"></p><div class="rang"><button id="p-cabines" class="plein">Découvrir les cabines</button><button id="p-kiosque">Visiter le kiosque de Nice</button></div></section>
+<dialog id="vitrine" aria-labelledby="vit-t"></dialog>
 <p id="dire" role="status" hidden></p>
 <p id="viseur" hidden><span>Touchez l'endroit voulu</span><button id="annuler-viseur">Annuler</button></p>
 <p id="attente"><span id="etape">Chargement du globe</span><i><b id="barre"></b></i></p>

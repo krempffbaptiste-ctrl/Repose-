@@ -4,19 +4,27 @@ Page autonome, indépendante de l'application Next.js : un globe, puis des ville
 
 - `tuiles.js` fabrique une tuile de ville (zoom 14) à partir de sources ouvertes, dans Node ou dans le navigateur.
 - `ville.js` affiche les quartiers en flux autour du personnage : sol, bâtiments, arbres, ponts, collisions.
-- `carte.js` contient le globe, la marche, les cabines, les fiches et la sauvegarde. `lieux.js` liste les villes et les cabines d'exemple.
+- `carte.js` contient le globe, la marche, les fiches et la sauvegarde. `cabine.js` modélise la cabine RIPOSE ONE et le kiosque, `vitrine.js` les présente, `qualite.js` adapte la résolution à l'appareil, `textes.js` porte le français et l'anglais. `lieux.js` liste les villes et les cabines d'exemple.
 
 ## Lancer
 Les tuiles et photos (environ 130 Mo) ne sont pas dans git. Pour les régénérer :
 
     node outils/villes.mjs            # toutes les villes, ou : node outils/villes.mjs nice paris
     python3 outils/photos.py marseille nice paris bordeaux lyon
+    python3 outils/compresser.py      # data/t (JSON) -> data/b (gzip), seul dossier lu par la page
     python3 outils/inventaire.py
+    node outils/verifier-offres.mjs   # prix identiques à scripts/seed.ts
     python3 -m http.server 8000
 
 Hors de l'artefact claude.ai, qui bloque les requêtes externes, la page charge aussi en direct n'importe quel endroit du monde.
 
+## Adresses utiles
+`#kiosque-nice`, `#cabines`, `#marseille` (ou une autre ville) ouvrent directement l'endroit. `?lang=en` force l'anglais. `?gestion` affiche l'ajout d'emplacements, caché aux visiteurs.
+
 ## Honnêteté
+- Les prix de `data/offres.json` sont des hypothèses reprises de la base et affichés « tarifs envisagés ».
+- Le kiosque de Nice est une représentation provisoire : adresse, date et aménagement ne sont pas connus.
+- Les atouts de la cabine sont des objectifs du cahier des charges, pas des performances mesurées.
 - Toutes les cabines de `lieux.js` sont des **démos fictives**, affichées comme telles.
 - Emprises, rues, relief : données réelles. Hauteurs : IGN en France, OpenStreetMap ailleurs, estimées quand elles manquent.
 - Façades, lampadaires, passages piétons et arbres hors de France sont générés.

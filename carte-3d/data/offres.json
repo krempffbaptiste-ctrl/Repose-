@@ -1,0 +1,10 @@
+{
+  "source": "Tarifs repris de scripts/seed.ts (table price_rules, is_hypothesis = true) ; caracteristiques reprises de industrial/docs_src/PDF01_cdc.md. Verifier avec : node outils/verifier-offres.mjs",
+  "hypothese": true,
+  "devise": "EUR",
+  "tarifs": [
+    { "duree_min": 60, "standard": 1500, "premium": 1900 },
+    { "duree_min": 90, "standard": 2300, "premium": 2900 },
+    { "duree_min": 480, "standard": 8500, "premium": 10500 }
+  ]
+}
