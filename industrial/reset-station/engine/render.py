@@ -509,7 +509,7 @@ def shoot(name, res=(2400, 1600), spp=56, q="final", exposure=-0.34):
     sc = bpy.context.scene; r = sc.render; r.engine = "CYCLES"; sc.cycles.device = "CPU"; r.threads_mode = "FIXED"; r.threads = os.cpu_count()
     k = 1 if q == "final" else .4; r.resolution_x, r.resolution_y = int(res[0]*k), int(res[1]*k); sc.cycles.samples = spp if q == "final" else 24
     sc.cycles.use_denoising = True; sc.cycles.denoiser = "OPENIMAGEDENOISE"; sc.cycles.max_bounces = 6; sc.cycles.use_adaptive_sampling = True; sc.cycles.adaptive_threshold = .02
-    sc.view_settings.view_transform = "Khronos PBR Neutral"; sc.view_settings.exposure = exposure; r.image_settings.file_format = "PNG"
+    sc.view_settings.view_transform = "Khronos PBR Neutral"; sc.view_settings.exposure = exposure; r.image_settings.file_format = "PNG"; r.image_settings.color_mode = "RGB"
     d = RD if q == "final" else RD.parent / "_draft"; d.mkdir(parents=True, exist_ok=True); r.filepath = str(d/f"{name}.png")
     from bpy_extras.object_utils import world_to_camera_view as w2c
     bpy.context.view_layer.update(); cam = sc.camera; an = {}
