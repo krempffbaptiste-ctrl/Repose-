@@ -14,6 +14,14 @@ import * as msg from "@/server/messages";
 import * as org from "@/server/org";
 import * as plan from "@/server/planning";
 import * as wf from "@/server/workflows";
+import * as academy from "@/server/academy";
+import * as chat from "@/server/chat";
+import * as exp from "@/server/expenses";
+import * as rec from "@/server/recruiting";
+import * as sales from "@/server/sales";
+import { rateLimit } from "@/server/rate-limit";
+import { sendTestEmail } from "@/server/email";
+import { importEmployees, type ImportReport } from "@/server/import";
 import { sql } from "@/server/db";
 import { env } from "@/server/env";
 import { isLocale, LOCALE_COOKIE } from "@/i18n";
@@ -165,3 +173,71 @@ export const workflowAction = async (_: S, fd: FormData) => act(fd, z.looseObjec
 export const cancelRunAction = async (_: S, fd: FormData) => act(fd, z.object({ id }), async (u, v) => wf.cancelRun(u, v.id));
 export const createKioskAction = async (_: S, fd: FormData) => act(fd, z.object({ name: text(80), unitId: id }), async (u, v) => ({ key: "ui.saved", secret: await admin.createKiosk(u, v.name, v.unitId), secretLabel: "kiosk.key_once" }));
 export const revokeKioskAction = async (_: S, fd: FormData) => act(fd, z.object({ id }), async (u, v) => admin.revokeKiosk(u, v.id));
+
+export const accrualRuleAction = async (_: S, fd: FormData) => act(fd, z.object({ unitId: id, type: text(20), monthlyDays: z.coerce.number().min(0).max(5), startsOn: date }), async (u, v) => leave.saveAccrualRule(u, v));
+export const deleteAccrualRuleAction = async (_: S, fd: FormData) => act(fd, z.object({ id }), async (u, v) => leave.deleteAccrualRule(u, v.id));
+export const testEmailAction = async (_: S, fd: FormData) => act(fd, z.object({}), async (u) => {
+  if (!u.perms.has("settings.manage")) throw new DomainError("forbidden");
+  if (!(await rateLimit(`mailtest:${u.id}`, 5, 3600))) throw new DomainError("rate_limited");
+  const r = await sendTestEmail(u); if (r.failed) throw new DomainError("email_failed");
+  return r.sent ? { key: "mailbox.test_sent", params: { email: u.email } } : "mailbox.test_simulated";
+});
+
+// ------------------------------------------------------------------ import of employees
+export type ImportState = { report?: ImportReport; error?: string } | null;
+export async function importAction(_: ImportState, fd: FormData): Promise<ImportState> {
+  const u = await auth.requireUser();
+  try {
+    const f = fd.get("file"); if (!(f instanceof File) || !f.size) throw new DomainError("file_required"); if (f.size > 1_000_000) throw new DomainError("file_too_large");
+    const bytes = Buffer.from(await f.arrayBuffer()); if (bytes.includes(0)) throw new DomainError("file_csv");
+    const utf8 = bytes.toString("utf8"); // Excel often saves CSV as Windows-1252
+    const report = await importEmployees(u, utf8.includes("\uFFFD") ? new TextDecoder("windows-1252").decode(bytes) : utf8, { commit: fd.get("mode") === "import", accounts: fd.get("accounts") === "on" });
+    if (report.imported) revalidatePath("/", "layout");
+    return { report };
+  } catch (e) { return { error: (await errorState(e))?.error }; }
+}
+
+// ------------------------------------------------------------------ expenses
+const money = z.string().trim().regex(/^\d{1,9}([.,]\d{1,2})?$/).transform((v) => Math.round(Number(v.replace(",", ".")) * 100));
+export const expenseAction = async (_: S, fd: FormData) => act(fd, z.object({ category: z.enum(exp.EXPENSE_CATEGORIES), spentOn: date, amount: money.pipe(z.number().min(1).max(10_000_000)), description: text(300), file: z.instanceof(File) }), async (u, v) => {
+  if (!v.file.size) throw new DomainError("file_required"); if (v.file.size > docs.MAX_FILE) throw new DomainError("file_too_large");
+  await exp.submitExpense(u, { category: v.category, spentOn: v.spentOn, amountCents: v.amount, description: v.description, file: { name: v.file.name, bytes: Buffer.from(await v.file.arrayBuffer()) } });
+  return "exp.sent";
+});
+export const cancelExpenseAction = async (_: S, fd: FormData) => act(fd, z.object({ id }), async (u, v) => exp.cancelExpense(u, v.id));
+export const decideExpenseAction = async (_: S, fd: FormData) => act(fd, z.object({ id, decision: z.enum(["approve", "reject"]), comment: optText(500) }), async (u, v) => exp.decideExpense(u, v.id, v.decision === "approve", v.comment));
+export const reimburseAction = async (_: S, fd: FormData) => act(fd, z.object({ id }), async (u, v) => exp.markReimbursed(u, v.id));
+
+// ------------------------------------------------------------------ academy
+export const submitCourseAction = async (_: S, fd: FormData) => act(fd, z.looseObject({ courseId: id, count: int(0, 50) }), async (u, v) => {
+  const answers = Array.from({ length: v.count }, (_, i) => Number(fd.get(`q${i}`) ?? -1)); if (answers.some((a) => !Number.isInteger(a) || a < 0 || a > 10)) throw new DomainError("answers_missing");
+  const score = await academy.submitCourse(u, v.courseId, answers); if (score < 80) throw new DomainError("quiz_failed");
+  return { key: "aca.passed", params: { score } };
+});
+export const createCourseAction = async (_: S, fd: FormData) => act(fd, z.object({ unitId: id, title: text(160), body: text(20000), required: bool, validityMonths: z.union([int(1, 120), z.literal("")]).optional().transform((v) => v || null), quiz: optText(20000) }), async (u, v) => academy.createCourse(u, v));
+export const closeCourseAction = async (_: S, fd: FormData) => act(fd, z.object({ id }), async (u, v) => academy.closeCourse(u, v.id));
+export const attestAction = async (_: S, fd: FormData) => act(fd, z.object({ courseId: id, number: text(40), on: date }), async (u, v) => { if (v.on > new Date().toISOString().slice(0, 10)) throw new DomainError("in_future"); await academy.attestCourse(u, v.courseId, v.number, v.on); });
+export const certificationAction = async (_: S, fd: FormData) => act(fd, z.object({ number: text(40), title: text(160), reference: optText(80), issuedOn: optDate, expiresOn: optDate }), async (u, v) => academy.addCertification(u, v));
+export const revokeCertificationAction = async (_: S, fd: FormData) => act(fd, z.object({ id }), async (u, v) => academy.revokeCertification(u, v.id));
+
+// ------------------------------------------------------------------ recruiting
+export const createJobAction = async (_: S, fd: FormData) => act(fd, z.object({ unitId: id, title: text(160), description: optText(5000), contractType }), async (u, v) => rec.createJob(u, v));
+export const jobStatusAction = async (_: S, fd: FormData) => act(fd, z.object({ id, open: bool }), async (u, v) => rec.setJobStatus(u, v.id, v.open));
+export const applicantAction = async (_: S, fd: FormData) => act(fd, z.object({ jobId: id, firstName: text(80), lastName: text(80), email: optEmail, phone: optText(40), source: optText(120), keepMonths: int(1, 24) }), async (u, v) => rec.addApplicant(u, v));
+export const moveApplicantAction = async (_: S, fd: FormData) => act(fd, z.object({ id, stage: z.enum(rec.STAGES), note: optText(2000) }), async (u, v) => rec.moveApplicant(u, v.id, v.stage, v.note));
+export const eraseApplicantAction = async (_: S, fd: FormData) => act(fd, z.object({ id }), async (u, v) => rec.eraseApplicant(u, v.id));
+
+// ------------------------------------------------------------------ sales
+export const createClientAction = async (_: S, fd: FormData) => act(fd, z.object({ unitId: id, name: text(160), registrationNumber: optText(40), contactName: optText(120), contactEmail: optEmail, contactPhone: optText(40) }), async (u, v) => sales.createClient(u, v));
+export const createDealAction = async (_: S, fd: FormData) => act(fd, z.object({ clientId: id, title: text(160), amount: money, expectedOn: optDate }), async (u, v) => sales.createDeal(u, { ...v, amountCents: v.amount }));
+export const moveDealAction = async (_: S, fd: FormData) => act(fd, z.object({ id, stage: z.enum(sales.DEAL_STAGES) }), async (u, v) => sales.moveDeal(u, v.id, v.stage));
+
+// ------------------------------------------------------------------ chat
+export async function startChatAction(_: S, fd: FormData): Promise<S> {
+  let to = "";
+  const r = await act(fd, z.looseObject({ title: optText(120) }), async (u, v, f) => { const people = z.array(id).min(1).max(50).parse(f.getAll("user")); to = await chat.startConversation(u, people, v.title); });
+  if (to) redirect(`/chat/${to}`);
+  return r;
+}
+export const sendChatAction = async (_: S, fd: FormData) => act(fd, z.object({ id, body: text(4000) }), async (u, v) => { if (!(await rateLimit(`chat:${u.id}`, 60, 60))) throw new DomainError("rate_limited"); await chat.sendMessage(u, v.id, v.body); return "chat.sent"; });
+export const deleteChatAction = async (_: S, fd: FormData) => act(fd, z.object({ id: z.string().regex(/^\d+$/) }), async (u, v) => chat.deleteMessage(u, v.id));

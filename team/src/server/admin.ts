@@ -99,6 +99,10 @@ export async function exportMyData(u: CurrentUser) {
     leave: await tx`select leave_type, start_date, end_date, days, note, status from leave_requests where employee_id = app.eid()`,
     leaveLedger: await tx`select leave_type, delta, reason, at from leave_ledger where employee_id = app.eid()`,
     documents: await tx`select category, title, filename, size, sha256, created_at from documents where employee_id = app.eid()`,
+    expenses: await tx`select category, spent_on, amount_cents, currency, description, status, comment from expenses where employee_id = app.eid()`,
+    training: await tx`select c.title, p.completed_on, p.expires_on, p.score, p.source from course_completions p left join courses c on c.id = p.course_id where p.employee_id = app.eid()`,
+    certifications: await tx`select title, number, issued_on, expires_on, revoked_at from certifications where employee_id = app.eid()`,
+    chatMessages: await tx`select conversation_id, body, at from chat_messages where author_id = app.uid() and deleted_at is null`,
     notifications: await tx`select kind, params, created_at, read_at from notifications where user_id = app.uid()`,
   }));
   const access = await sql`select kind, user_agent, at from auth_events where user_id = ${u.id} order by at desc limit 1000`;

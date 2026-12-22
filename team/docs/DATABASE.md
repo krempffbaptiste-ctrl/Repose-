@@ -56,3 +56,11 @@ erDiagram
 - **Audit** : modifier, supprimer ou vider `audit_logs` est refusé, même au propriétaire de la base, sauf purge de conservation explicite.
 - **Accès par ligne** activé sur toutes les tables. Un test le vérifie.
 - **Colonnes interdites** au rôle de l’application : mots de passe, secrets de double vérification, sessions.
+
+## Migration 0005
+
+`leave_accrual_rules`, `job_runs`, `expenses`, `courses`, `course_completions`, `certifications`, `jobs`, `candidates`, `candidate_events`, `clients`, `deals`, `conversations`, `conversation_members`, `chat_messages`. RLS sur toutes. Points à connaître :
+- `leave_ledger.accrual_month` et son index unique empêchent de créditer deux fois un mois ;
+- `courses.answer_key` n’est pas lisible par le rôle applicatif, la correction se fait dans `app.submit_course()` ;
+- `candidates` est purgée chaque jour selon `delete_after` ;
+- les conversations se créent uniquement par `app.start_conversation()`, qui vérifie chaque destinataire.

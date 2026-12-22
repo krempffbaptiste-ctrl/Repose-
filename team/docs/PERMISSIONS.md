@@ -56,3 +56,17 @@ Un rôle est donné à une personne **sur une unité**. Il vaut pour cette unit�
 | Coordonnées bancaires | non collectées |
 
 **Le fondateur n’a volontairement pas accès à ces données.** Il pourrait attribuer le rôle RH à quelqu’un, et cette action serait inscrite au journal d’audit. Toute lecture d’un document personnel par un tiers y est aussi inscrite.
+
+## Permissions ajoutées par la migration 0005
+
+| Permission | Rôles |
+|---|---|
+| `expenses.approve` | founder, ceo, subsidiary_director, branch_director, regional_director, site_director, department_head |
+| `expenses.pay` | payroll_manager, accountant |
+| `training.read` | founder, ceo, directeurs, department_head, operations_manager, hr_manager |
+| `training.manage` | founder, hr_manager |
+| `recruiting.manage` | founder, hr_manager, site_director |
+| `sales.read` | founder, ceo, subsidiary_director, branch_director, sales_manager |
+| `sales.manage` | founder, sales_manager |
+
+Conversations : aucune permission n’y donne accès, seuls les membres lisent. Une personne ayant un accès direct à la base de données pourrait toutefois les lire : elles ne sont pas chiffrées de bout en bout.

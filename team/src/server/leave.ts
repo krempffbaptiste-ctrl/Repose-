@@ -4,7 +4,7 @@ import type { CurrentUser } from "./auth";
 import { DomainError } from "./errors";
 import { approversOf, notify, userOf } from "./notify";
 import { leaveDays } from "@/lib/leave";
-import { addDays, today, zoned } from "@/lib/time";
+import { addDays, monthStart, today, zoned } from "@/lib/time";
 
 export type LeaveRow = { id: string; employee_id: string; name: string; leave_type: string; start_date: string; end_date: string; half_day: boolean; days: string; note: string | null; steps: string[]; step: number; status: string; created_at: Date };
 const cols = (tx: Tx) => tx`select l.id, l.employee_id, coalesce(e.first_name || ' ' || e.last_name, '') "name", l.leave_type, l.start_date, l.end_date, l.half_day, l.days, l.note, l.steps, l.step, l.status, l.created_at from leave_requests l left join employees e on e.id = l.employee_id`;
@@ -126,3 +126,41 @@ export async function savePolicy(u: CurrentUser, unitId: string, type: string, s
     await tx`select app.audit('leave_policy.save', 'org_unit', ${unitId}, ${unitId}, ${tx.json({ type, steps, dayCount })})`;
   });
 }
+
+// ------------------------------------------------------------------ automatic accrual
+export type AccrualRule = { id: string; unit_name: string; leave_type: string; monthly_days: number; starts_on: string };
+export const accrualRules = (u: CurrentUser) => withUser(u.id, (tx) => tx<AccrualRule[]>`select r.id, o.name unit_name, r.leave_type, r.monthly_days::float8 monthly_days, r.starts_on from leave_accrual_rules r join org_units o on o.id = r.org_unit_id order by o.path, r.leave_type`);
+export async function saveAccrualRule(u: CurrentUser, i: { unitId: string; type: string; monthlyDays: number; startsOn: string }) {
+  await withUser(u.id, async (tx) => {
+    const [t] = await tx<{ uses_balance: boolean }[]>`select uses_balance from leave_types where key = ${i.type}`;
+    if (!t?.uses_balance) throw new DomainError("invalid");
+    await tx`insert into leave_accrual_rules (org_unit_id, leave_type, monthly_days, starts_on, created_by) values (${i.unitId}, ${i.type}, ${i.monthlyDays}, ${monthStart(i.startsOn)}, ${u.id})
+      on conflict (org_unit_id, leave_type) do update set monthly_days = excluded.monthly_days, starts_on = excluded.starts_on, updated_at = now()`;
+    await tx`select app.audit('leave_accrual.save', 'org_unit', ${i.unitId}, ${i.unitId}, ${tx.json(i)})`;
+  });
+}
+export async function deleteAccrualRule(u: CurrentUser, id: string) {
+  await withUser(u.id, async (tx) => {
+    const [r] = await tx<{ org_unit_id: string; leave_type: string }[]>`delete from leave_accrual_rules where id = ${id} returning org_unit_id, leave_type`;
+    if (!r) throw new DomainError("forbidden");
+    await tx`select app.audit('leave_accrual.delete', 'org_unit', ${r.org_unit_id}, ${r.org_unit_id}, ${tx.json({ type: r.leave_type })})`;
+  });
+}
+/**
+ * Credits every completed month exactly once (unique index), whenever the job runs; missed months are caught up.
+ * Arrival or departure during the month: pro rata of calendar days. A later change of rule never rewrites past credits.
+ * `tx` privileged. Absences that would reduce the entitlement are NOT deducted: HR adjusts.
+ */
+export async function accrueLeave(tx: Tx, unitId: string | null = null): Promise<number> {
+  const r = await tx`insert into leave_ledger (employee_id, leave_type, delta, reason, accrual_month)
+    select x.id, x.leave_type, x.delta, 'accrual', x.m from (
+      select e.id, r.leave_type, m::date m, round(r.monthly_days * (least(coalesce(e.end_date, 'infinity'::date), (m + interval '1 month - 1 day')::date) - greatest(e.hire_date, m::date) + 1) / extract(day from m + interval '1 month - 1 day'), 2) delta
+      from employees e join org_units u on u.id = e.org_unit_id
+      cross join lateral (select distinct on (r.leave_type) r.leave_type, r.monthly_days, r.starts_on from leave_accrual_rules r join org_units a on a.id = r.org_unit_id where u.path <@ a.path order by r.leave_type, nlevel(a.path) desc) r
+      cross join lateral generate_series(greatest(r.starts_on, date_trunc('month', e.hire_date)::date)::timestamp, date_trunc('month', now() at time zone u.timezone) - interval '1 month', interval '1 month') m
+      where (e.end_date is null or e.end_date >= m::date) and (${unitId}::uuid is null or e.org_unit_id = ${unitId})) x
+    where x.delta > 0 and not exists (select 1 from leave_ledger l where l.employee_id = x.id and l.leave_type = x.leave_type and l.accrual_month = x.m)
+    on conflict do nothing`;
+  return r.count;
+}
+export const myLedger = (u: CurrentUser) => withUser(u.id, (tx) => tx<{ id: string; leave_type: string; delta: number; reason: string; accrual_month: string | null; at: Date }[]>`select id, leave_type, delta::float8 delta, reason, accrual_month, at from leave_ledger where employee_id = app.eid() order by at desc, id desc limit 12`);

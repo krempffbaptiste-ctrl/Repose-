@@ -3,7 +3,7 @@
 Plateforme interne des collaborateurs de RIPOSE GROUP : planning, pointage, congés, documents, dossiers RH et administration.
 Application autonome : **sa base de données est séparée** de la plateforme clients.
 
-> État : MVP fonctionnel (phases 1 et 2). La liste exacte de ce qui marche, de ce qui est simulé et de ce qui n’existe pas encore est dans [FEATURES_STATUS](docs/FEATURES_STATUS.md). **Pas de mise en production avec de vraies données avant l’audit indépendant et les validations juridiques** décrits dans [SECURITY_GDPR](docs/SECURITY_GDPR.md).
+> État : MVP fonctionnel (phases 1 et 2) et premiers modules de la phase 3. La liste exacte de ce qui marche, de ce qui est simulé et de ce qui n’existe pas encore est dans [FEATURES_STATUS](docs/FEATURES_STATUS.md). **Pas de mise en production avec de vraies données avant l’audit indépendant et les validations juridiques** décrits dans [SECURITY_GDPR](docs/SECURITY_GDPR.md).
 
 | | |
 |---|---|

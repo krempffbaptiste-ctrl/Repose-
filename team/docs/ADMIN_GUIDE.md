@@ -30,3 +30,25 @@
 - Les droits à congés ne s’acquièrent pas automatiquement : les RH ajustent les soldes.
 - Une automatisation annulée ferme les tâches restantes. Elle ne supprime ni le dossier ni le contrat.
 - Les vérifications ne couvrent ni la moyenne sur 12 semaines, ni le travail de nuit, ni les mineurs.
+
+## Importer des salariés
+
+**Ressources humaines > Importer des salariés.** Téléchargez le modèle, remplissez-le, vérifiez le fichier puis importez. Une seule erreur bloque tout l’import : corrigez et renvoyez le même fichier.
+L’import crée des dossiers, il ne met pas à jour ceux qui existent. Le parcours d’arrivée ne démarre que pour les embauches à venir. Les comptes ne sont créés que si un service d’e-mail est connecté.
+
+## Acquisition automatique des congés
+
+**Réglages > Circuits de congés.** Choisissez une unité, un nombre de jours par mois et le premier mois à créditer. La tâche quotidienne crédite chaque mois terminé une seule fois, au prorata des arrivées et des départs. Changer le taux ne modifie pas le passé.
+**À valider :** le taux, la convention collective et les absences qui réduisent les droits (non déduites automatiquement).
+
+## E-mails
+
+**Réglages > E-mails** indique si un fournisseur est connecté et permet de s’envoyer un essai. Pour connecter Resend : créez un compte, vérifiez le domaine d’expédition, puis renseignez `RESEND_API_KEY` et `EMAIL_FROM` sur le serveur.
+
+## Variables de paie, frais, formations, recrutement, ventes
+
+- **Variables de paie** : corrigez les pointages incomplets et validez les semaines avant l’export. Aucun salaire n’est calculé.
+- **Notes de frais** : le responsable valide, la paie ou la comptabilité rembourse hors de la plateforme puis marque la dépense.
+- **Formations** : la bonne réponse d’un questionnaire est marquée `*`. Les habilitations alertent 60 jours avant leur expiration.
+- **Recrutement** : un refus exige une raison écrite. Chaque candidature est effacée à la date affichée.
+- **Clients et affaires** : visible des directeurs, modifiable par le responsable commercial et le fondateur.

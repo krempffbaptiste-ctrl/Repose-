@@ -6,7 +6,7 @@ async function main() {
   const { asSystem, sql } = await import("../src/server/db");
   const { hashPassword } = await import("../src/server/crypto");
   const { seal } = await import("../src/server/documents");
-  const { addDays, isoWeekday, shiftInterval, today, weekStart } = await import("../src/lib/time");
+  const { addDays, addMonths, isoWeekday, monthStart, shiftInterval, today, weekStart } = await import("../src/lib/time");
   if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEMO_ACCOUNTS !== "true") throw new Error("Demo seed refused in production (set ALLOW_DEMO_ACCOUNTS=true for a demo deployment)");
   const [n] = await sql<{ n: number }[]>`select count(*)::int n from users`;
   if (n!.n > 0) { console.log("Database already populated: seed skipped."); return sql.end(); }
@@ -107,6 +107,24 @@ async function main() {
     const news = async (who: string, u: string, channel: string, title: string, body: string, ack: boolean) => tx`insert into announcements (org_unit_id, channel, title, body, requires_ack, author_id) values (${u}, ${channel}, ${title}, ${body}, ${ack}, ${demoEmails.get(who)!})`;
     await news("dg", group, "direction", "Bienvenue sur RIPOSE TEAM", "Votre planning, vos heures, vos congés et vos documents sont maintenant au même endroit.\nCeci est un message de démonstration.", false);
     await news("rh", france, "hr", "Règlement intérieur à lire", "Merci d’en prendre connaissance dans Documents, puis de confirmer votre lecture.\nCeci est un message de démonstration.", true);
+    // modules added after the MVP (all fictitious)
+    const rh = demoEmails.get("rh")!, month = monthStart(monday);
+    await tx`insert into leave_accrual_rules (org_unit_id, leave_type, monthly_days, starts_on, created_by) values (${france}, 'paid', 2.08, ${addMonths(month, -2)}, ${rh})`;
+    await tx`insert into courses (org_unit_id, title, body, is_required, validity_months, questions, answer_key, created_by) values
+      (${group}, 'Consignes d’évacuation (exemple fictif)', ${"En cas d’alarme, guidez calmement les visiteurs vers la sortie la plus proche.\nN’utilisez jamais les ascenseurs.\nRejoignez le point de rassemblement et signalez toute personne manquante."}, true, 12,
+        ${tx.json([{ q: "Que faire en cas d’alarme ?", options: ["Attendre une confirmation", "Guider les visiteurs vers la sortie"] }, { q: "Peut-on prendre l’ascenseur ?", options: ["Oui", "Non"] }])}, array[1,1], ${rh}),
+      (${group}, 'Accueillir un client (exemple fictif)', 'Saluez, écoutez, reformulez la demande, puis proposez une solution.', false, null, '[]', '{}', ${rh})`;
+    await tx`insert into course_completions (course_id, employee_id, expires_on, score) select c.id, ${agents[1]!}, current_date + 365, 100 from courses c where c.is_required`;
+    await tx`insert into certifications (employee_id, title, number, issued_on, expires_on, created_by) values (${agents[0]!}, 'Carte professionnelle (exemple fictif)', 'DEMO-0001', current_date - 1780, current_date + 45, ${rh}), (${agents[1]!}, 'Secourisme (exemple fictif)', 'DEMO-0002', current_date - 200, current_date + 530, ${rh})`;
+    const [job] = await tx<{ id: string }[]>`insert into jobs (org_unit_id, title, description, contract_type, created_by) values (${surv}, 'Agent de sécurité de nuit (exemple fictif)', 'Poste fictif de démonstration.', 'permanent', ${rh}) returning id`;
+    for (const [first, last, stage] of [["Exemple", "Candidat A", "new"], ["Exemple", "Candidat B", "interview"]] as const) {
+      const [c] = await tx<{ id: string }[]>`insert into candidates (job_id, org_unit_id, first_name, last_name, email, source, stage, delete_after, created_by) values (${job!.id}, ${surv}, ${first}, ${last}, ${last.slice(-1).toLowerCase() + "@demo.example"}, 'Cooptation', ${stage}, current_date + 700, ${rh}) returning id`;
+      await tx`insert into candidate_events (candidate_id, stage, actor_id) values (${c!.id}, 'new', ${rh})`;
+    }
+    for (const [name, title, stage, amount] of [["Client fictif Alpha", "Surveillance d’un salon", "negotiation", 1_850_000], ["Client fictif Bêta", "Gardiennage annuel", "quote", 9_600_000], ["Client fictif Gamma", "Médiation d’été", "won", 2_400_000]] as const) {
+      const [c] = await tx<{ id: string }[]>`insert into clients (org_unit_id, name, contact_name) values (${france}, ${name}, 'Contact fictif') returning id`;
+      await tx`insert into deals (client_id, org_unit_id, currency, title, stage, amount_cents, expected_on, closed_at) values (${c!.id}, ${france}, 'EUR', ${title}, ${stage}, ${amount}, ${addDays(monday, 30)}, ${stage === "won" ? new Date() : null})`;
+    }
     await tx`insert into notifications (user_id, kind, params, link) values (${demoEmails.get("agent")!}, 'planning_published', ${tx.json({ week: monday })}, ${"/planning?date=" + monday})`;
   });
   await sql.end();

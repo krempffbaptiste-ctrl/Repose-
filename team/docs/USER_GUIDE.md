@@ -38,3 +38,10 @@ L’application n’enregistre **jamais votre position**. Le pointage demande un
 - **Mot de passe oublié** : lien sur la page de connexion. Tant qu’aucun service d’e-mail n’est branché, adressez-vous à l’administrateur.
 - **Téléphone perdu** : prévenez l’administrateur, qui réinitialise la double vérification et ferme vos sessions.
 - **« Trop de tentatives »** : attendez 15 minutes.
+
+## Notes de frais, formations et conversations
+
+- **Notes de frais** : indiquez le montant et le motif, joignez le justificatif. Vous êtes prévenu de la décision.
+- **Mes formations** : lisez le contenu puis répondez au questionnaire. Il faut 80 % de bonnes réponses, et vous pouvez recommencer.
+- **Conversations** : écrivez aux collègues de votre site, à votre responsable ou à votre équipe. Seuls les participants peuvent lire les messages dans l’application.
+- **Congés** : « Détail des mouvements » explique votre solde.

@@ -41,13 +41,18 @@ export const myDocuments = (u: CurrentUser) => withUser(u.id, async (tx) => ({
 }));
 export const employeeDocuments = (u: CurrentUser, id: string) => withUser(u.id, (tx) => tx<Doc[]>`${cols(tx)} where d.employee_id = ${id} and d.archived_at is null order by d.created_at desc limit 200`);
 
-export async function uploadDocument(u: CurrentUser, i: { employeeId: string | null; unitId: string | null; category: string; title: string; requiresAck: boolean; expiresOn: string | null; file: { name: string; bytes: Buffer } }) {
+type Upload = { employeeId: string | null; unitId: string | null; category: string; title: string; requiresAck: boolean; expiresOn: string | null; file: { name: string; bytes: Buffer } };
+/** `within` runs in the same transaction as the file: an expense never exists without its receipt, nor the reverse. */
+export async function uploadDocument(u: CurrentUser, i: Upload, within?: (tx: Tx, documentId: string) => Promise<void>) {
   if (i.file.bytes.length === 0) throw new DomainError("file_required");
   if (i.file.bytes.length > MAX_FILE) throw new DomainError("file_too_large");
   const mime = sniff(i.file.bytes);
   if (!mime) throw new DomainError("file_type");
   const filename = i.file.name.replace(/[^\p{L}\p{N}._ -]/gu, "_").slice(-120) || "document";
-  return withUser(u.id, async (tx) => {
+  return withUser(u.id, async (tx) => { const doc = await storeDocument(tx, u, { ...i, filename, mime }); await within?.(tx, doc); return doc; });
+}
+async function storeDocument(tx: Tx, u: CurrentUser, i: Upload & { filename: string; mime: string }) {
+    const { filename, mime } = i;
     const unit = i.employeeId ? (await tx<{ o: string }[]>`select org_unit_id o from employees where id = ${i.employeeId}`)[0]?.o : i.unitId;
     if (!unit) throw new DomainError("not_found");
     const [d] = await tx<{ id: string }[]>`insert into documents (employee_id, org_unit_id, category, title, filename, mime, size, sha256, requires_ack, expires_on, uploaded_by)
@@ -56,7 +61,6 @@ export async function uploadDocument(u: CurrentUser, i: { employeeId: string | n
     await tx`select app.audit('document.upload', 'document', ${d!.id}, ${unit}, ${tx.json({ category: i.category })})`;
     if (i.employeeId && i.employeeId !== u.employeeId) await elevated(tx, async (s) => notify(s, await userOf(s, i.employeeId!), "document_added", { title: i.title }, "/documents"));
     return d!.id;
-  });
 }
 /** RLS decides access; every download of somebody else's document is audited. */
 export async function readDocument(u: CurrentUser, id: string) {

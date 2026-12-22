@@ -4,7 +4,7 @@ import { auditLog } from "@/server/admin";
 import { getI18n } from "@/i18n/server";
 import { btn, Card, Empty, Field, PageHeader, Table, Td } from "@/components/ui";
 import { fmtInstant } from "@/lib/time";
-const ACTIONS = ["account", "announcement", "contract", "document", "employee", "gdpr", "kiosk", "labor_rules", "leave", "mfa", "planning", "role", "task", "time", "unit", "workflow"];
+const ACTIONS = ["account", "announcement", "contract", "document", "employee", "gdpr", "kiosk", "labor_rules", "leave", "mfa", "planning", "role", "task", "time", "unit", "workflow", "employees.import", "leave_accrual.save", "leave_accrual.delete", "payroll.export", "expense.approved", "expense.rejected", "expense.reimbursed", "course.create", "course.close", "course.attest", "certification.add", "certification.remove", "job.open", "job.close", "candidate.stage", "candidate.erase", "client.create", "deal.stage"];
 export default async function Audit({ searchParams }: { searchParams: Promise<{ action?: string; before?: string }> }) {
   const u = await requirePerm("audit.read"); const { t, locale } = await getI18n(); const sp = await searchParams; const action = ACTIONS.includes(sp.action ?? "") ? sp.action! : ""; const rows = await auditLog(u, { action, before: /^\d{1,15}$/.test(sp.before ?? "") ? Number(sp.before) : null });
   return <><PageHeader title={t("nav.audit")} sub={t("audit.text")} /><form className="mb-4 flex items-end gap-3"><Field label={t("audit.action")}><select name="action" className="field" defaultValue={action}><option value="">{t("ui.all")}</option>{ACTIONS.map((a) => <option key={a}>{a}</option>)}</select></Field><button className={btn("ghost")}>{t("ui.show")}</button></form>

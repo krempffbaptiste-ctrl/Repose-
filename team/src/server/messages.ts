@@ -34,5 +34,6 @@ export async function deleteAnnouncement(u: CurrentUser, id: string) {
 export const listNotifications = (u: CurrentUser, limit = 60) => withUser(u.id, (tx) => tx<{ id: string; kind: string; params: Record<string, string | number>; link: string | null; created_at: Date; read_at: Date | null }[]>`select id, kind, params, link, created_at, read_at from notifications order by created_at desc limit ${limit}`);
 export const markAllRead = (u: CurrentUser) => withUser(u.id, async (tx) => { await tx`update notifications set read_at = now() where user_id = ${u.id} and read_at is null`; });
 /** Counters of the navigation, in one round trip. */
-export const badges = (u: CurrentUser) => withUser(u.id, async (tx) => (await tx<{ notifications: number; tasks: number }[]>`
-  select (select count(*)::int from notifications where user_id = app.uid() and read_at is null) notifications, (select count(*)::int from tasks where status = 'open') tasks`)[0]!);
+export const badges = (u: CurrentUser) => withUser(u.id, async (tx) => (await tx<{ notifications: number; tasks: number; chats: number }[]>`
+  select (select count(*)::int from notifications where user_id = app.uid() and read_at is null) notifications, (select count(*)::int from tasks where status = 'open') tasks,
+    (select count(*)::int from conversation_members m join conversations c on c.id = m.conversation_id where m.user_id = app.uid() and c.last_at > m.last_read_at) chats`)[0]!);

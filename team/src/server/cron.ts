@@ -3,6 +3,8 @@ import { asSystem, sql } from "./db";
 import { processDepartures, processExpiringContracts } from "./employees";
 import { deliverEmails } from "./email";
 import { notify } from "./notify";
+import { accrueLeave } from "./leave";
+import { alertCertifications } from "./academy";
 
 /** Idempotent maintenance: safe to run every few minutes and to retry. */
 export async function tick() {
@@ -20,7 +22,11 @@ export async function tick() {
     await tx`delete from rate_limits where window_start < now() - interval '1 day'`;
     await tx`delete from auth_events where at < now() - interval '12 months'`;
     await tx`delete from notifications where created_at < now() - interval '12 months'`;
-    return { departures, contracts, staleSessions: stale.length };
+    const erasedCandidates = (await tx`delete from candidates where delete_after < current_date`).count;
+    const daily = (await tx`insert into job_runs (key, ran_on) values ('daily', current_date) on conflict (key) do update set ran_on = excluded.ran_on where job_runs.ran_on < excluded.ran_on`).count === 1;
+    const accruals = daily ? await accrueLeave(tx) : 0;
+    const certifications = daily ? await alertCertifications(tx) : 0;
+    return { departures, contracts, staleSessions: stale.length, erasedCandidates, accruals, certifications };
   }).then(async (r) => ({ ...r, email: await deliverEmails() }));
 }
 export const dbReady = async () => Boolean((await sql`select 1 from schema_migrations limit 1`).length);

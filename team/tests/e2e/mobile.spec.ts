@@ -24,7 +24,7 @@ test("a document is sent, downloaded and acknowledged", async ({ page }) => {
 });
 test("employee pages are accessible and never overflow", async ({ page }) => {
   await signedIn(page, "agent");
-  for (const p of ["/", "/planning", "/planning?view=month", "/clock", "/messages", "/documents", "/profile", "/profile/security", "/leave", "/tasks", "/more", "/status"]) { await page.goto(p); await expect(page.getByRole("heading").first()).toBeVisible(); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0); await accessible(page); }
+  for (const p of ["/", "/planning", "/planning?view=month", "/clock", "/messages", "/documents", "/profile", "/profile/security", "/leave", "/tasks", "/more", "/status", "/expenses", "/academy", "/chat"]) { await page.goto(p); await expect(page.getByRole("heading").first()).toBeVisible(); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0); await accessible(page); }
 });
 test("management pages are refused to an employee, by the page and by the API", async ({ page }) => {
   await signedIn(page, "agent"); for (const p of ["/admin/accounts", "/admin/audit", "/hr/employees", "/manage/planning", "/hr/employees/new"]) { await page.goto(p); await expect(page).toHaveURL(/forbidden/); }

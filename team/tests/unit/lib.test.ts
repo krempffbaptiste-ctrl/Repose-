@@ -46,7 +46,8 @@ describe("i18n", () => {
     const src = (f: string) => readFileSync(f, "utf8"); const server = ["action", "admin", "analytics", "auth", "clock", "documents", "employees", "errors", "leave", "messages", "org", "planning", "workflows"].map((f) => src(`src/server/${f}.ts`)).join("\n") + src("src/app/actions.ts"); const db = src("db/migrations/0003_rbac_rls.sql") + src("db/migrations/0001_core.sql");
     const codes = [...server.matchAll(/DomainError\("(\w+)"\)/g), ...db.matchAll(/exception '([a-z_]+)' using/g)].map((m) => m[1]!); expect(codes.length).toBeGreaterThan(40);
     for (const c of new Set(codes)) expect(hasKey(`err.${c}`), c).toBe(true);
-    const roleSeed = src("db/migrations/0003_rbac_rls.sql").split("insert into role_permissions")[1]!.split(";")[0]!;
+    const seedOf = (f: string) => src(f).split("insert into role_permissions")[1]!.split(";")[0]!;
+    const roleSeed = seedOf("db/migrations/0003_rbac_rls.sql") + seedOf("db/migrations/0005_modules.sql");
     const perms = new Set([...roleSeed.matchAll(/'([a-z]+\.[a-z_]+)'/g)].map((m) => m[1]!));
     expect(perms.size).toBeGreaterThan(15);
     for (const perm of perms) expect(hasKey(`perm.${perm}`), perm).toBe(true);

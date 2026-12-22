@@ -29,3 +29,13 @@ export async function deliverEmails(limit = 50) {
   });
   return { simulated: 0, sent, failed };
 }
+
+export const emailStatus = async () => ({
+  connected: integrations.email, from: env.EMAIL_FROM,
+  counts: await sql<{ status: string; n: number }[]>`select status, count(*)::int n from email_outbox where created_at > now() - interval '30 days' group by status order by status`,
+});
+/** Lets an administrator prove the whole chain works. Only ever to their own address. */
+export async function sendTestEmail(u: { email: string; locale: string }) {
+  await asSystem((tx) => queueEmail(tx, u.email, "notice", u.locale, { url: env.APP_URL }));
+  return deliverEmails();
+}

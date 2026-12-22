@@ -32,6 +32,6 @@ export default async function Messages() {
           return <li key={n.id} className="py-2.5">{n.link ? <Link href={n.link} className="block hover:underline">{body}</Link> : body}</li>;
         })}</ul> : <Empty>{t("msg.no_notifications")}</Empty>}</Card>
     </div>
-    <p className="mt-6 text-xs text-muted">{t("msg.chat_soon")}</p>
+    <p className="mt-6 text-sm"><Link href="/chat" className="inline-flex min-h-11 items-center text-sky underline">{t("nav.chat")}</Link></p>
   </>;
 }

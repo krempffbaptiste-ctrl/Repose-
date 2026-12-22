@@ -46,24 +46,26 @@ export async function employeeFile(u: CurrentUser, id: string) {
   }));
 }
 
-export type HireInput = { firstName: string; lastName: string; workEmail: string | null; jobTitle: string; jobFamily: string; unitId: string; managerId: string | null; hireDate: string; contractType: string; contractEnd: string | null; trialEnd: string | null; weeklyMinutes: number };
+export type HireInput = { firstName: string; lastName: string; workEmail: string | null; jobTitle: string; jobFamily: string; unitId: string; managerId: string | null; hireDate: string; contractType: string; contractEnd: string | null; trialEnd: string | null; weeklyMinutes: number; number?: string | null };
 /** Hiring = file + contract + number + account + first role + onboarding, in ONE transaction. The hiring decision itself is human. */
 export async function hire(u: CurrentUser, i: HireInput): Promise<{ id: string; inviteUrl: string | null }> {
-  return withUser(u.id, async (tx) => {
-    const [e] = await tx<{ id: string; employee_number: string }[]>`insert into employees (first_name, last_name, job_title, job_family, org_unit_id, manager_id, work_email, hire_date, end_date, is_demo)
-      values (${i.firstName}, ${i.lastName}, ${i.jobTitle}, ${i.jobFamily}, ${i.unitId}, ${i.managerId}, ${i.workEmail?.toLowerCase() ?? null}, ${i.hireDate}, ${i.contractType === "permanent" ? null : i.contractEnd}, ${u.isDemo}) returning id, employee_number`;
+  return withUser(u.id, async (tx) => { const r = await hireTx(tx, u, i); return { id: r.id, inviteUrl: integrations.email ? null : r.inviteUrl }; });
+}
+/** `account`: create the login and send the invitation. `onboarding`: start the arrival workflow (not for staff already in post). */
+export async function hireTx(tx: Tx, u: CurrentUser, i: HireInput, o = { account: true, onboarding: true }): Promise<{ id: string; inviteUrl: string | null }> {
+    const [e] = await tx<{ id: string; employee_number: string }[]>`insert into employees (employee_number, first_name, last_name, job_title, job_family, org_unit_id, manager_id, work_email, hire_date, end_date, is_demo)
+      values (coalesce(${i.number ?? null}, 'RT-' || lpad(nextval('employee_number_seq')::text, 6, '0')), ${i.firstName}, ${i.lastName}, ${i.jobTitle}, ${i.jobFamily}, ${i.unitId}, ${i.managerId}, ${i.workEmail?.toLowerCase() ?? null}, ${i.hireDate}, ${i.contractType === "permanent" ? null : i.contractEnd}, ${u.isDemo}) returning id, employee_number`;
     await tx`insert into contracts (employee_id, type, job_title, weekly_minutes, start_date, end_date, trial_end_date, created_by) values (${e!.id}, ${i.contractType}, ${i.jobTitle}, ${i.weeklyMinutes}, ${i.hireDate}, ${i.contractType === "permanent" ? null : i.contractEnd}, ${i.trialEnd}, ${u.id})`;
     await event(tx, u, e!.id, "hired", i.hireDate, { job: i.jobTitle });
     await tx`select app.audit('employee.hire', 'employee', ${e!.id}, ${i.unitId}, ${tx.json({ number: e!.employee_number })})`;
     const inviteUrl = await elevated(tx, async (s) => {
-      const url = i.workEmail ? await createAccount(s, e!.id, i.workEmail, u.locale, u.id) : null;
-      await runWorkflow(s, "hired", e!.id, { dedupeKey: `hired:${e!.id}`, baseDate: i.hireDate, actorId: u.id });
+      const url = i.workEmail && o.account ? await createAccount(s, e!.id, i.workEmail, u.locale, u.id) : null;
+      if (o.onboarding) await runWorkflow(s, "hired", e!.id, { dedupeKey: `hired:${e!.id}`, baseDate: i.hireDate, actorId: u.id });
       return url;
     });
-    return { id: e!.id, inviteUrl: integrations.email ? null : inviteUrl };
-  });
+    return { id: e!.id, inviteUrl };
 }
-const event = (tx: Tx, u: CurrentUser, employeeId: string, kind: string, on: string, data: Record<string, string | null>) =>
+export const event = (tx: Tx, u: CurrentUser, employeeId: string, kind: string, on: string, data: Record<string, string | null>) =>
   tx`insert into employee_events (employee_id, kind, effective_on, data, actor_id) values (${employeeId}, ${kind}, ${on}, ${tx.json(data)}, ${u.id})`;
 
 /** Creates the account and its basic role. `tx` must be privileged. Returns the single-use activation link. */
