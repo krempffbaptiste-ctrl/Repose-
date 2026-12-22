@@ -1,0 +1,244 @@
+{
+  "projet": {
+    "name": "RIPOSE Airport Kiosk",
+    "site": "Aéroport Nice Côte d'Azur",
+    "rev": "A",
+    "date": "22/12/2026",
+    "status": "CONCEPT — NON VALIDÉ POUR FABRICATION",
+    "L": 5000,
+    "P": 4000,
+    "H": 2900
+  },
+  "avertissement": "Hypothèses de conception",
+  "produits": [
+    {
+      "id": "sandwich",
+      "name": "Sandwich classique",
+      "ttc": 7.9,
+      "ht": 2.35,
+      "vat": 10,
+      "stock": 24
+    },
+    {
+      "id": "premium",
+      "name": "Sandwich premium",
+      "ttc": 9.9,
+      "ht": 3.2,
+      "vat": 10,
+      "stock": 16
+    },
+    {
+      "id": "salade",
+      "name": "Salade fraîche",
+      "ttc": 9.9,
+      "ht": 3.1,
+      "vat": 10,
+      "stock": 14
+    },
+    {
+      "id": "wrap",
+      "name": "Wrap",
+      "ttc": 8.9,
+      "ht": 2.6,
+      "vat": 10,
+      "stock": 16
+    },
+    {
+      "id": "croissant",
+      "name": "Croissant",
+      "ttc": 2.2,
+      "ht": 0.55,
+      "vat": 10,
+      "stock": 40
+    },
+    {
+      "id": "painchoc",
+      "name": "Pain au chocolat",
+      "ttc": 2.4,
+      "ht": 0.62,
+      "vat": 10,
+      "stock": 36
+    },
+    {
+      "id": "cookie",
+      "name": "Cookie",
+      "ttc": 3,
+      "ht": 0.75,
+      "vat": 10,
+      "stock": 30
+    },
+    {
+      "id": "fruits",
+      "name": "Salade de fruits",
+      "ttc": 4.9,
+      "ht": 1.6,
+      "vat": 10,
+      "stock": 18
+    },
+    {
+      "id": "snack",
+      "name": "Snack sain",
+      "ttc": 3.9,
+      "ht": 1.35,
+      "vat": 5.5,
+      "stock": 32
+    },
+    {
+      "id": "espresso",
+      "name": "Espresso",
+      "ttc": 2.5,
+      "ht": 0.38,
+      "vat": 10,
+      "stock": 200
+    },
+    {
+      "id": "cappuccino",
+      "name": "Cappuccino",
+      "ttc": 4.2,
+      "ht": 0.78,
+      "vat": 10,
+      "stock": 150
+    },
+    {
+      "id": "latte",
+      "name": "Latte",
+      "ttc": 4.5,
+      "ht": 0.88,
+      "vat": 10,
+      "stock": 150
+    },
+    {
+      "id": "the",
+      "name": "Thé",
+      "ttc": 3.5,
+      "ht": 0.35,
+      "vat": 10,
+      "stock": 120
+    },
+    {
+      "id": "eau",
+      "name": "Eau",
+      "ttc": 2.5,
+      "ht": 0.32,
+      "vat": 5.5,
+      "stock": 96
+    },
+    {
+      "id": "jus",
+      "name": "Jus frais",
+      "ttc": 5.5,
+      "ht": 1.75,
+      "vat": 5.5,
+      "stock": 48
+    },
+    {
+      "id": "soda",
+      "name": "Boisson fraîche",
+      "ttc": 3.9,
+      "ht": 0.85,
+      "vat": 5.5,
+      "stock": 96
+    },
+    {
+      "id": "tshirt",
+      "name": "T-shirt RIPOSE",
+      "ttc": 29.9,
+      "ht": 8.2,
+      "vat": 20,
+      "stock": 45
+    },
+    {
+      "id": "hoodie",
+      "name": "Hoodie RIPOSE",
+      "ttc": 69.9,
+      "ht": 21.5,
+      "vat": 20,
+      "stock": 30
+    },
+    {
+      "id": "sweat",
+      "name": "Sweat-shirt",
+      "ttc": 59.9,
+      "ht": 17.9,
+      "vat": 20,
+      "stock": 26
+    },
+    {
+      "id": "casquette",
+      "name": "Casquette",
+      "ttc": 24.9,
+      "ht": 6.1,
+      "vat": 20,
+      "stock": 28
+    },
+    {
+      "id": "tote",
+      "name": "Tote bag",
+      "ttc": 14.9,
+      "ht": 3.2,
+      "vat": 20,
+      "stock": 40
+    },
+    {
+      "id": "coussin",
+      "name": "Coussin de voyage",
+      "ttc": 24.9,
+      "ht": 7.4,
+      "vat": 20,
+      "stock": 30
+    },
+    {
+      "id": "masque",
+      "name": "Masque de sommeil",
+      "ttc": 14.9,
+      "ht": 3.1,
+      "vat": 20,
+      "stock": 50
+    },
+    {
+      "id": "plaid",
+      "name": "Plaid de voyage",
+      "ttc": 39.9,
+      "ht": 12.2,
+      "vat": 20,
+      "stock": 20
+    },
+    {
+      "id": "gourde",
+      "name": "Gourde RIPOSE",
+      "ttc": 19.9,
+      "ht": 5.6,
+      "vat": 20,
+      "stock": 36
+    },
+    {
+      "id": "mug",
+      "name": "Mug RIPOSE",
+      "ttc": 16.9,
+      "ht": 4.1,
+      "vat": 20,
+      "stock": 32
+    },
+    {
+      "id": "kit",
+      "name": "Kit confort voyage",
+      "ttc": 34.9,
+      "ht": 10.4,
+      "vat": 20,
+      "stock": 24
+    }
+  ],
+  "rentabilite": {
+    "name": "Central",
+    "clients": 290,
+    "basket": 9.6,
+    "days": 363,
+    "vat": 11.5,
+    "cogs": 32,
+    "staff": 295000,
+    "rentPct": 22,
+    "rentFix": 12000,
+    "charges": 25000,
+    "opex": 30000
+  }
+}

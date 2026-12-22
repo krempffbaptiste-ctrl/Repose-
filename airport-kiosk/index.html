@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>RIPOSE Airport Kiosk</title>
+<meta name="claude:search" content="Showroom 3D interactif d'un kiosque commercial RIPOSE de 20 m² imaginé pour l'aéroport Nice Côte d'Azur. On s'y déplace, on clique sur les produits, meubles et machines pour ouvrir leur fiche, on consulte plans cotés, façades, matériaux, budget et rentabilité, puis on exporte en PDF, DXF ou 3D. Interface bleu nuit, bleu méditerranéen et chêne clair. Aussi : maquette virtuelle, configurateur, dossier d'architecture.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <a class="brand" href="#showroom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 2.6A9.6 9.6 0 1 0 21.4 17 8.6 8.6 0 0 1 15.5 2.6Z"/></svg><span>RIPOSE<small>Airport Kiosk</small></span></a>
+    <form id="find" role="search"><label class="sr" for="q">Rechercher un produit ou un équipement</label><input id="q" type="search" placeholder="Rechercher un produit" autocomplete="off"><div id="hits" hidden></div></form>
+    <nav id="nav" aria-label="Sections"></nav>
+    <p class="fine">Projet au stade du concept. Aucun plan n'est validé pour fabrication, aucun partenaire n'est engagé.</p>
+  </aside>
+  <main id="main">
+    <section id="stage" aria-label="Showroom 3D">
+      <div id="view3d"></div>
+      <div id="load"><p><b>Montage du kiosque</b><span id="loadmsg">Chargement du moteur 3D</span></p><progress id="loadbar" max="5" value="0"></progress></div>
+      <header id="hud"><h1>Kiosque RIPOSE, 20 m²</h1><p id="hudsub">Aéroport Nice Côte d'Azur. Terminal fictif, prix indicatifs.</p></header>
+      <div id="tools">
+        <button id="bTour" class="pri">Visite guidée</button><button id="bWalk" aria-pressed="false">Marcher</button><button id="bOpt" aria-expanded="false" aria-controls="opt">Affichage</button><button id="bFull">Plein écran</button>
+      </div>
+      <div id="opt" hidden></div>
+      <div id="views" class="scroll" role="group" aria-label="Points de vue"></div>
+      <div id="zoom"><button id="zIn" aria-label="Zoom avant">+</button><button id="zOut" aria-label="Zoom arrière">−</button></div>
+      <div id="joy" hidden aria-label="Manette de déplacement"><i></i></div>
+      <div id="tip" hidden></div>
+      <div id="tour" hidden></div>
+      <p id="hint">Cliquez sur un produit ou un meuble. Glissez pour tourner, clic droit ou deux doigts pour vous déplacer.</p>
+      <aside id="card" hidden aria-live="polite"></aside>
+    </section>
+    <section id="page" hidden></section>
+  </main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+{ "name": "ripose-airport-kiosk", "private": true, "type": "module", "scripts": { "check": "node tools/check.js", "build": "node tools/build-out.cjs" } }
