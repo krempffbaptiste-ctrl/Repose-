@@ -4,6 +4,7 @@ Page statique autonome (hors plateforme Next.js). Concept visuel et préconcepti
 
 - `data.js` : toutes les données et leur statut (documenté, estimé, hypothèse)
 - `robot.js` : modèle 3D paramétrique (Three.js r128 depuis cdnjs)
+- `humanoid.js` : étude d'humanoïde RIPOSE HUMA (coques, 53 axes, cinématique inverse, animations)
 - `app.js` : pages, configurateur, coûts, simulateur financier
 - `index.html`, `style.css` : structure et présentation
 

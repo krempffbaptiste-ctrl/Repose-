@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RIPOSE Robotics</title>
-<meta name="claude:search" content="Showroom et dossier de conception du robot modulaire RIPOSE ONE. On y fait tourner un modèle 3D, on explore ses composants et ses dix modules, on configure un robot avec masse, autonomie, coût et réglementation calculés, puis on parcourt architecture, gamme, coûts, simulateur financier, feuille de route, phase 1 détaillée et conformité. Interface blanche, bleu clair et bleu profond. Autres noms : configurateur de robot, dossier de préconception, robotics product configurator.">
+<meta name="claude:search" content="Showroom et dossier de conception du robot modulaire RIPOSE ONE. On y fait tourner un modèle 3D, on explore ses composants et ses dix modules, on anime l’humanoïde RIPOSE HUMA (marche, port, respiration, vue éclatée), on configure un robot avec masse, autonomie, coût et réglementation calculés, puis on parcourt architecture, gamme, coûts, simulateur financier, feuille de route, phase 1 détaillée et conformité. Interface blanche, bleu clair et bleu profond. Autres noms : configurateur de robot, dossier de préconception, robotics product configurator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..750&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -68,6 +68,52 @@
     <div class="split"><div class="list" id="modlist" role="group" aria-label="Modules"></div><div class="sheet" id="modsheet" aria-live="polite"></div></div>
   </div>
   <div class="band pane"><h2>Composants</h2><div class="chips" id="partchips"></div></div>
+</section>
+
+<section class="page" id="humanoide" hidden>
+  <div class="lab">
+    <div class="stage big hu" id="stage-hu"><div class="tag" id="htag" hidden></div>
+      <div class="pad" id="hpad" role="group" aria-label="Vues"><button data-v=".55,.06">3/4</button><button data-v="0,.03">Avant</button><button data-v="3.1416,.03">Arrière</button><button data-v="1.5708,.03">Profil</button><button data-v="2.5,.12">Dos 3/4</button><button data-z="1.25" aria-label="Zoom avant">+</button><button data-z=".8" aria-label="Zoom arrière">−</button></div>
+    </div>
+    <div class="side">
+      <h1>RIPOSE HUMA</h1>
+      <p class="note">Étude d’un robot de forme humaine. C’est un modèle 3D : aucun prototype n’existe et il ne fait pas partie de la phase 1.</p>
+      <span class="lab-l" id="hp-l">Mouvement</span>
+      <div class="seg wrap" id="hpose" role="group" aria-labelledby="hp-l"></div>
+      <p class="fine" id="hposet" aria-live="polite">Posture de repos, genoux presque tendus pour économiser la batterie.</p>
+      <button class="btn ghost small" id="hplay" disabled>Pause</button>
+      <span class="lab-l" id="hf-l">Gros plan</span>
+      <div class="seg wrap" id="hfoc" role="group" aria-labelledby="hf-l"></div>
+      <span class="lab-l" id="hm-l">Rendu</span>
+      <div class="seg" id="hmode" role="group" aria-labelledby="hm-l"></div>
+      <label for="hex">Vue éclatée</label><input type="range" id="hex" min="0" max="100" value="0">
+      <span class="lab-l" id="hc-l">Finition</span>
+      <div class="seg wrap" id="hfin" role="group" aria-labelledby="hc-l"></div>
+      <label for="hpart">Pièce</label><select id="hpart"></select>
+      <div class="info" id="hinfo" aria-live="polite"></div>
+    </div>
+  </div>
+  <dl class="keys band deep four" id="hkeys"></dl>
+  <div class="band">
+    <h2>Face aux humanoïdes chinois</h2>
+    <p class="sub">Unitree vend déjà ses robots. RIPOSE HUMA n’en est qu’au dessin, et ses valeurs sont des objectifs.</p>
+    <div class="scroll" id="hcmp"></div>
+    <p class="note">Données relevées sur les pages officielles d’Unitree le 22 décembre 2026. Le dessin de RIPOSE HUMA est original et ne reprend aucune pièce de ces robots.</p>
+  </div>
+  <div class="band pane">
+    <div class="split even"><div><h2>53 axes pour bouger</h2><div id="hdof"></div></div>
+    <div class="specs one"><div><h2>Objectifs</h2><dl id="hspec"></dl></div></div></div>
+  </div>
+  <div class="band">
+    <h2>Ce que la forme humaine complique</h2>
+    <div class="cols3">
+      <div><h3>Il peut tomber</h3><p>Une chute libère environ 550 J. Près d’une personne âgée, ce risque suffit à l’exclure tant qu’il n’est pas maîtrisé.</p></div>
+      <div><h3>L’arrêt ne suffit pas</h3><p>RIPOSE ONE s’arrête et reste debout. Un bipède privé de courant s’effondre : il doit d’abord s’accroupir, même en panne.</p></div>
+      <div><h3>La norme n’est pas prête</h3><p>Le texte sur les robots à équilibre actif, <a href="https://www.iso.org/standard/91469.html">ISO 25785-1</a>, est encore en projet. Il vise des lieux industriels fermés au public, pas un EHPAD.</p></div>
+    </div>
+    <p class="gap"><b>Recommandation : garder RIPOSE ONE pour les premiers établissements.</b> Sa base roulante stable couvre les trois usages de la phase 1. HUMA sert à montrer une vision et à préparer la suite.</p>
+  </div>
+  <div class="band sky"><h2>Quatre étapes avant toute rencontre avec le public</h2><div class="steps" id="hsteps"></div></div>
 </section>
 
 <section class="page" id="fonctions" hidden>
@@ -186,11 +232,12 @@
   <div class="band"><h2>Sources</h2><ul class="src" id="sources"></ul></div>
 </section>
 </main>
-<footer class="deep"><p><b>RIPOSE — Technology that serves humanity.</b></p><p>Dossier de préconception, version 2. Les valeurs estimées et les hypothèses ne sont ni des mesures, ni des devis, ni une offre commerciale.</p></footer>
+<footer class="deep"><p><b>RIPOSE — Technology that serves humanity.</b></p><p>Dossier de préconception, version 3. Les valeurs estimées et les hypothèses ne sont ni des mesures, ni des devis, ni une offre commerciale.</p></footer>
 <div id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="data.js"></script>
 <script src="robot.js"></script>
+<script src="humanoid.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

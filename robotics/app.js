@@ -7,7 +7,7 @@ const seg = (id, items, cur, fn) => { html(id, items, ([v, l]) => `<button data-
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
 const meter = (n, of, exp) => `<span class="meter${exp ? ' exp' : ''}" role="img" aria-label="${n} sur ${of}">${'<i class="on"></i>'.repeat(n)}${'<i></i>'.repeat(of - n)}</span>`;
 const mod = id => D.modules.find(m => m[0] === id);
-const table = (head, rows, right = [], cls = 'stack') => `<table class="${cls}"><thead><tr>${head.map((h, i) => `<th class="${right.includes(i) ? 'r' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}" class="${right.includes(i) ? 'r' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+const table = (head, rows, right = [], cls = 'stack') => `<table class="${cls}"><thead><tr>${head.map((h, i) => `<th class="${right.includes(i) ? 'r' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i].replace(/<[^>]*>/g, '')}" class="${right.includes(i) ? 'r' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
 /* ---------- état ---------- */
 const typeCfg = id => { const r = D.range.find(x => x.id === id); return { type: id, plat: r.plat, env: r.env, mods: [...r.mods], equip: id === 'sport' ? ['bat2'] : [], ai: ['nav', 'voice', ...(id === 'sport' ? ['pose'] : []), ...(['care', 'senior'].includes(id) ? ['alert'] : []), ...(id === 'indus' ? ['fleet', 'obj'] : []), ...(id === 'one' ? ['obj'] : [])], safe: id === 'edu' ? ['slow', 'shut', 'cliff'] : ['cliff', 'shut', ...(id === 'indus' ? ['s3d', 'remote'] : [])], net: id === 'edu' ? 'local' : ['care', 'senior'].includes(id) ? '5g' : 'site', shell: r.shell }; };
@@ -17,7 +17,7 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch
 const valid = s => s && s.c && D.range.some(r => r.id === s.c.type) && ['mods', 'equip', 'ai', 'safe'].every(a => Array.isArray(s.c[a])) && D.net.some(n => n[0] === s.c.net) && ['P1', 'P2', 'P3'].includes(s.c.plat);
 
 /* ---------- navigation ---------- */
-const pages = [['showroom', 'Showroom'], ['modele', 'Modèle 3D'], ['fonctions', 'Fonctionnalités'], ['configurateur', 'Configurateur'], ['architecture', 'Architecture'], ['gamme', 'Gamme'], ['industrialisation', 'Industrialisation'], ['business', 'Business'], ['roadmap', 'Roadmap'], ['phase1', 'Phase 1'], ['conformite', 'Conformité']];
+const pages = [['showroom', 'Showroom'], ['modele', 'Modèle 3D'], ['humanoide', 'Humanoïde'], ['fonctions', 'Fonctionnalités'], ['configurateur', 'Configurateur'], ['architecture', 'Architecture'], ['gamme', 'Gamme'], ['industrialisation', 'Industrialisation'], ['business', 'Business'], ['roadmap', 'Roadmap'], ['phase1', 'Phase 1'], ['conformite', 'Conformité']];
 html('nav', pages, ([i, l]) => `<a href="#${i}">${l}</a>`);
 const lab = { plat: 'P1', mods: ['m1', 'm4'], sel: null, shell: '#f3f6f9' };
 const cfg3 = c => ({ plat: c.plat, mods: c.mods, shell: c.shell });
@@ -32,6 +32,7 @@ function route(first) {
   else if (id === 'configurateur') { RB.host($('stage-conf')); RB.show(cfg3(S.c)); RB.view('trois'); }
   else RB.host(null);
   if (id === 'gamme') drawRange();
+  huma(id === 'humanoide');
 }
 
 /* ---------- repli sans WebGL ---------- */
@@ -254,6 +255,28 @@ $('risks').className = 'rk'; html('risks', D.risks, ([n, g, p, m, g2, p2]) => `<
 html('regs', D.regs, ([a, b, d, t, c]) => `<article><div><h3>${a}</h3><small>${b}</small><small>${d}</small></div><p>${t}</p><p>${c.replace('Décision : ', '').replace(/^./, x => x.toUpperCase())}</p></article>`);
 html('norms', D.norms, ([a, b]) => `<span><b>${a}</b>${b}</span>`);
 html('sources', D.sources, ([a, u]) => `<li><a href="${u}">${a}</a></li>`);
+
+/* ---------- humanoïde ---------- */
+const HM = D.huma, HU = window.HU; let hsel = null, hfin = '0';
+function hpart(id) { hsel = id; HU.hi(id); const p = HM.parts.find(x => x[0] === id); $('htag').textContent = p ? p[1] : ''; $('hpart').value = p ? id : ''; $('hinfo').innerHTML = p ? `<h3>${p[1]}</h3><small>${p[2]}</small><p>${p[3]}</p>` : '<h3>Aucune pièce sélectionnée</h3><p>Touchez le robot ou choisissez une pièce dans la liste.</p>'; }
+function huma(show) {
+  if (!show) { HU.host(null); return; }
+  if (!HU.host($('stage-hu'), { pick: hpart, tag: $('htag') })) { if (!$('stage-hu').querySelector('.nogl')) $('stage-hu').insertAdjacentHTML('afterbegin', '<div class="nogl"><p>La 3D n’est pas disponible sur cet appareil. Les caractéristiques restent lisibles plus bas.</p></div>'); return; }
+  HU.finish(...HM.fin[hfin].slice(1)); hpart(hsel);
+}
+seg('hpose', HM.poses.map(p => [p[0], p[1]]), 'debout', v => { HU.pose(v); $('hposet').textContent = HM.poses.find(p => p[0] === v)[2]; $('hplay').disabled = v === 'debout'; });
+seg('hmode', [['ext', 'Extérieur'], ['xray', 'Écorché']], 'ext', v => HU.mode(v));
+seg('hfoc', [['corps', 'Entier'], ['tete', 'Tête'], ['torse', 'Torse'], ['main', 'Main'], ['genou', 'Genou'], ['pied', 'Pied']], 'corps', v => { HU.focus(v); if (v !== 'corps') HU.view(v === 'main' ? 1.3 : .7, .1); });
+seg('hfin', HM.fin.map((x, i) => [String(i), x[0]]), '0', v => { hfin = v; HU.finish(...HM.fin[v].slice(1)); });
+$('hplay').onclick = e => { const on = e.target.textContent === 'Reprendre'; HU.play(on); e.target.textContent = on ? 'Pause' : 'Reprendre'; };
+$('hex').oninput = e => HU.explode(e.target.value / 100);
+$('hpart').innerHTML = '<option value="">Choisir une pièce</option>' + HM.parts.map(p => `<option value="${p[0]}">${p[1]}</option>`).join(''); $('hpart').onchange = e => hpart(e.target.value || null);
+$('hpad').onclick = e => { const b = e.target.closest('button'); if (!b) return; b.dataset.z ? HU.zoom(+b.dataset.z) : HU.view(...b.dataset.v.split(',').map(Number)); };
+html('hkeys', HM.keys, ([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`);
+{ const n = HM.dof.reduce((s, d) => s + d[1] * d[2], 0); $('hdof').innerHTML = table(['Zone', 'Axes actifs', 'Mouvements'], [...HM.dof.map(d => [d[0], d[2] > 1 ? `${d[1]} × ${d[2]}` : d[1], d[3]]), ['<b>Total</b>', `<b>${n}</b>`, 'Orteils et dernières phalanges passifs ou couplés']], [1]); }
+$('hcmp').innerHTML = table(HM.cmp[0], HM.cmp.slice(1), []);
+html('hspec', HM.spec, r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd><i class="st ${r[2]}">${{ E: 'Estimé', H: 'Hypothèse' }[r[2]]}</i></div>`);
+html('hsteps', HM.steps, s => `<div><h3>${s[0]}</h3>${s[1]}<small>${s[2]}</small></div>`);
 
 /* ---------- démarrage ---------- */
 function start(d) {
