@@ -17,7 +17,7 @@ export function translate(locale: string, key: Key, params?: Params): string {
   const m = M[key];
   if (!m) return key;
   const s = EXTRA[locale]?.[key] ?? (locale === "fr" ? m[0] : m[1]);
-  return params ? s.replace(/\{(\w+)\}/g, (_, k: string) => String(params[k] ?? "")) : s;
+  return params ? s.replace(/\{(\w+)\}/g, (_, k: string) => { const v = params[k]; return typeof v === "number" ? v.toLocaleString(locale, { maximumFractionDigits: 2 }) : v ?? ""; }) : s;
 }
 export const isLocale = (l: unknown): l is Locale => LOCALES.includes(l as Locale);
 export const hasKey = (k: string): k is Key => k in M;

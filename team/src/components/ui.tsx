@@ -14,7 +14,7 @@ export function PageHeader({ title, sub, children }: { title: string; sub?: Reac
   </header>;
 }
 export function Card({ title, action, children, className, id }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; id?: string }) {
-  return <section id={id} className={cx("rounded-xl border border-line bg-white p-4 sm:p-5", className)}>
+  return <section id={id} className={cx("min-w-0 rounded-xl border border-line bg-white p-4 sm:p-5", className)}>
     {title && <div className="mb-3 flex items-center justify-between gap-3"><h2 className="font-semibold">{title}</h2>{action}</div>}
     {children}
   </section>;

@@ -30,3 +30,8 @@ test("management pages are refused to an employee, by the page and by the API", 
   await signedIn(page, "agent"); for (const p of ["/admin/accounts", "/admin/audit", "/hr/employees", "/manage/planning", "/hr/employees/new"]) { await page.goto(p); await expect(page).toHaveURL(/forbidden/); }
   expect((await page.request.get("/api/export/employees")).status()).toBeGreaterThanOrEqual(400); const mine = await (await page.request.get("/api/export/my-data")).json(); expect(mine.employee).toHaveLength(1);
 });
+test("a long chat message never widens the conversation list", async ({ page }) => {
+  await signedIn(page, "agent"); await page.goto("/chat"); await page.locator("input[name=user]").first().check(); await page.getByRole("button", { name: "Ouvrir la conversation" }).click(); await page.waitForURL(/\/chat\/.+/);
+  await page.getByLabel("Votre message").fill("Un message volontairement long pour vérifier que la liste ne déborde pas ".repeat(3)); await page.getByRole("button", { name: "Envoyer" }).click(); await expect(page.getByText(/volontairement long/).first()).toBeVisible();
+  for (const p of [page.url(), "/chat"]) { await page.goto(p); await expect(page.getByText(/volontairement long/).first()).toBeVisible(); expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), p).toBeLessThanOrEqual(0); }
+});

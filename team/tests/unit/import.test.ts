@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseCsv, toIso } from "@/lib/csv";
 import { IMPORT_TEMPLATE_HEAD, readImport } from "@/lib/import";
+import { translate } from "@/i18n";
 import { parseQuiz } from "@/lib/quiz";
 
 describe("csv", () => {
@@ -21,6 +22,7 @@ describe("import file", () => {
   });
   it("explains missing or unknown columns", () => expect(readImport("Prénom;Truc\na;b").issues.map((i) => i.code)).toEqual(expect.arrayContaining(["unknown_column", "missing_column"])));
 });
+it("writes numbers the way each language does", () => { expect(translate("fr", "leave.days", { days: 29.16 })).toContain("29,16"); expect(translate("en", "leave.days", { days: 29.16 })).toContain("29.16"); });
 it("reads a quiz and refuses ambiguous ones", () => {
   expect(parseQuiz("Q1 ?\n- non\n* oui\n\nQ2 ?\n* a\n- b")).toEqual({ questions: [{ q: "Q1 ?", options: ["non", "oui"] }, { q: "Q2 ?", options: ["a", "b"] }], key: [1, 0] });
   expect(parseQuiz("")).toEqual({ questions: [], key: [] }); for (const bad of ["Q\n* a\n* b", "Q\n- a\n- b", "Q\n* a", "* a\n- b"]) expect(parseQuiz(bad), bad).toBeNull();
