@@ -189,7 +189,8 @@ def zB(x, y, fill=1.0):
     t = np.clip((y-B["y0"])/B["face_h"], 0, 1)
     for s in (-1, 1):       # plis de tête, estompés vers l'avant
         xc = B["x"]+B["w"]/2+s*58; z = z-env*6.0*np.exp(-((x-xc-6*s*(1-t))/7)**2)*t**1.5
-    z = z+env*(3.6*fbm(x*1.3, y*.6, 115, 11)+1.9*fbm(x*1.2, y*.8, 46, 12, 3)+2.2*np.abs(fbm(x*.8, y*1.5, 90, 13, 2)))
+    lisse = 1-.93*np.exp(-((x-LOGO_POCKET[0])/50)**4-((y-LOGO_POCKET[1])/24)**4)      # le transfert raidit le tissu
+    z = z+env*lisse*(3.6*fbm(x*1.3, y*.6, 115, 11)+1.9*fbm(x*1.2, y*.8, 46, 12, 3)+2.2*np.abs(fbm(x*.8, y*1.5, 90, 13, 2)))
     z = np.minimum(z*(.9+.1*np.cos((x-400)/62)), d+3)
     return np.maximum(z, 0)*fill
 DH = D["depth"]
@@ -226,7 +227,7 @@ def mats(v, pitch):
     thr = {"V01": "#5C6670", "V02": "#4A4F55", "V03": "#5B7088"}[v]
     return dict(
         M1=material("M1", c("M1"), pitch=pitch, rough=.62, bump=.35, spec=.35), M1i=material("M1tpu", c("M1"), "plain", rough=.38, bump=.1),
-        M2=material("M2", c("M2"), "suede", rough=.95, bump=.8, sheen=.25, spec=.12),
+        M2=material("M2", c("M2"), "suede", rough=.95, bump=.8, sheen=.25, spec=.5),
         B=material("M3B", c("B"), pitch=pitch*.7, rough=.55, bump=.2), D=material("M3D", c("D"), pitch=pitch*.7, rough=.55, bump=.2), C=material("M3C", c("C"), pitch=pitch*.7, rough=.5, bump=.2),
         T=material("trim", c("trim"), "rib", pitch=1.5, rough=.75, bump=.6), P=material("plast", c("trim"), "plain", rough=.42, bump=.08),
         G=material("M4", c("M4"), "dots", rough=.6), H=material("hook", c("trim"), "suede", rough=.95, bump=1.0), Z=material("zip", c("trim"), "plain", rough=.33, bump=.05),
@@ -292,7 +293,7 @@ def open_station(v="V01", pitch=.9, wet=True, flap_open=False, phone=False, lv=l
     imp(cad.zip_pull(), m["P"], "RS-32", (sx+20, B["zip_c"]-1, zy+2.4+(z(6.6)-z(5.2) if lv(1) else 0)), (tilt, 0, 0)); A["RS-32"] = (sx+32, B["zip_c"], zy+5+(z(6.6)-z(5.2) if lv(1) else 0))
     zb = lambda x, y: gz(x, y)+1.5+(z(4.4) if lv(1) else 0)
     Q = ubind("RS-28", bx0, by0, bx0+bw, W-BIND, zb, m); stitches("s28", [Q], m["S"]); A["RS-28"] = (bx0+bw-6, by0+40, z(4.4)+3)
-    lc = LOGO_POCKET; logo(lc[2], m["LI"], lambda x, y: (lc[0]+x, lc[1]+y, float(hB(np.array(lc[0]+x), np.array(lc[1]+y)))+1.5+dz)); A["RS-30"] = (lc[0]+30, lc[1], dz+52*fill)
+    lc = LOGO_POCKET; logo(lc[2], m["LI"], lambda x, y: (lc[0]+x, lc[1]+y, float(hB(np.array(lc[0]+x), np.array(lc[1]+y)))+.6+dz)); A["RS-30"] = (lc[0]+30, lc[1], dz+52*fill)
     # --- accessoires
     dx0, dy0, dw = D["x"], D["y"], D["w"]; hD = lambda x, y: gz(x, y)+1.1+zD(x, y, max(fill, .15) if fill < 1 else 1)
     if lv(1): sheet("RS-10", dx0, dy0, dw, W-dy0, z(3), m["D"], 60, 60, thick=.4); A["RS-10"] = (dx0+dw-20, dy0+90, z(3)+2)
@@ -535,7 +536,7 @@ def v_ferme(q, v="V01", name="01_exterieur_ferme"):
 def v_ouvert(q, v="V01", name="02_station_ouverte", fill=1):
     reset(); open_station(v, 1.3); studio(bg="#D9DDE0" if v != "V03" else "#B9C5CE"); camera((-330, -1210, 1040), (418, 396, 0), 63, fstop=22); shoot(name, q=q)
 def v_dessus(q):
-    reset(); open_station("V01", 1.4); studio(); camera((400, 395, 3000), (400, 395, 0), ortho=1420, up="top"); shoot("03_vue_aerienne_90", q=q)
+    reset(); open_station("V01", 1.4); studio(); camera((400, 472, 3000), (400, 472, 0), ortho=1560, up="top"); shoot("03_vue_aerienne_90", q=q)
 def v_profil(q):
     reset(); open_station("V01", 1.3); studio(); camera((3000, 440, 60), (400, 440, 60), ortho=1120); shoot("04_vue_profil", (2400, 1000), q=q)
 def v_face(q):
@@ -545,7 +546,7 @@ def v_arriere(q):
 def v_eclate(q):
     reset(); open_station("V01", 1.4, lv=lambda k: 420+k*100); studio(bg="#D9DDE0"); camera((-1000, -2500, 2050), (395, 400, 625), 106); shoot("07_vue_eclatee", (2400, 2400), q=q)
 def v_zA(q):
-    reset(); open_station("V01", .9); studio(); camera((-60, -330, 330), (190, 215, 0), 50, fstop=9, focus=(150, 170, 0)); shoot("08A_clean_surface", q=q)
+    reset(); open_station("V01", .9); studio(); camera((-60, -330, 330), (205, 262, 0), 46, fstop=9, focus=(150, 170, 0)); shoot("08A_clean_surface", q=q)
 def v_zB(q):
     reset(); open_station("V01", .9); studio(); camera((190, 190, 560), (402, 530, 14), 52, fstop=13, focus=(380, 540, 40)); shoot("08B_clean_storage", q=q)
 def v_zC(q):
