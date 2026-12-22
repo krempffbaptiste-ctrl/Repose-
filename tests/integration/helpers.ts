@@ -17,7 +17,7 @@ export async function userByEmail(email: string) {
   return u!.id;
 }
 /** a future start time aligned to the hour, far enough to avoid seed collisions */
-const RUN_OFFSET = 30 + Math.floor(Math.random() * 2000); // unique days per test run
+const RUN_OFFSET = 30 + Math.floor(Math.random() * 30_000); // rows stay in the database: a wide range keeps repeated runs on distinct days
 export function futureSlot(daysAhead: number, hourUtc: number) {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() + daysAhead + (daysAhead > 0 ? RUN_OFFSET : 0));
