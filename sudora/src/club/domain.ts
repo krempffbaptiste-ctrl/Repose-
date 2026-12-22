@@ -1,5 +1,5 @@
 /** Règles métier pures : elles modifient le brouillon d’état reçu. Aucune dépendance à React ni au navigateur. */
-import { addMonths } from "./format";
+import { addDays, addMonths } from "./format";
 import type { Booking, Member, State, Subscription } from "./types";
 
 let n = 0;
@@ -15,7 +15,10 @@ export const hasAccess = (s: State, id: string | null) => {
   return m.role === "admin" || ["trialing", "active", "past_due"].includes(subOf(s, id)?.status ?? "");
 };
 
-export function notify(s: State, memberId: string, title: string, body: string) { s.notices.unshift({ id: uid("n"), memberId, title, body, at: s.today, read: false }); }
+/** Annuaire et messagerie s’ouvrent après validation de la candidature par l’équipe. */
+export const validated = (s: State, id: string | null) => { const m = id ? member(s, id) : undefined; return !!m && (m.role === "admin" || (m.approval === "approved" && hasAccess(s, id))); };
+
+export function notify(s: State, memberId: string, title: string, body: string, to?: string) { s.notices.unshift({ id: uid("n"), memberId, title, body, at: s.today, read: false, ...(to ? { to } : {}) }); }
 export function audit(s: State, action: string) { s.audit.unshift({ id: uid("j"), at: stamp(s), action }); }
 const hook = (s: State, action: string) => { s.webhooks.unshift({ id: uid("w"), at: stamp(s), action }); };
 
@@ -56,17 +59,17 @@ export function cancelEvent(s: State, id: string) {
 }
 
 /* ——— Abonnement ——— */
-export const firstCharge = (today: string, trialMonths: number) => addMonths(today, trialMonths);
+export const firstCharge = (today: string, trialDays: number) => addDays(today, trialDays);
 export function priceFor(s: State, code?: string) {
   const p = code ? s.promos.find((x) => x.code === code.trim().toUpperCase() && x.active) : undefined;
   return { promo: p, cents: p ? Math.round(s.plan.priceCents * (100 - p.discountPct) / 100) : s.plan.priceCents };
 }
 export function startTrial(s: State, memberId: string, code?: string) {
-  const trialEnd = firstCharge(s.today, s.plan.trialMonths); const { promo } = priceFor(s, code);
+  const trialEnd = firstCharge(s.today, s.plan.trialDays); const { promo } = priceFor(s, code);
   const old = subOf(s, memberId);
   // Un seul mois offert par personne : une réinscription démarre directement en abonnement payant.
   if (old && old.status !== "incomplete") {
-    Object.assign(old, { status: "active", periodEnd: addMonths(s.today, 1), cancelAtPeriodEnd: false, canceledAt: undefined }); charge(s, old, "paid"); hook(s, "customer.subscription.created"); return old;
+    Object.assign(old, { status: "active", trialEnd: s.today, periodEnd: addMonths(s.today, 1), cancelAtPeriodEnd: false, canceledAt: undefined }); charge(s, old, "paid"); hook(s, "customer.subscription.created"); return old;
   }
   const sub: Subscription = { memberId, status: "trialing", startedAt: s.today, trialEnd, periodEnd: trialEnd, cancelAtPeriodEnd: false, ...(promo ? { promo: promo.code } : {}) };
   s.subs = [...s.subs.filter((x) => x.memberId !== memberId), sub]; if (promo) promo.uses++;
@@ -84,10 +87,10 @@ export function advance(s: State, memberId: string, outcome: "paid" | "failed") 
   if (sub.cancelAtPeriodEnd) { sub.status = "canceled"; sub.canceledAt = sub.periodEnd; hook(s, "customer.subscription.deleted"); notify(s, memberId, "Abonnement terminé", "Votre accès au club est clos."); return; }
   charge(s, sub, outcome, sub.periodEnd);
   if (outcome === "failed") { sub.status = "past_due"; hook(s, "invoice.payment_failed"); notify(s, memberId, "Paiement refusé", "Mettez à jour votre moyen de paiement pour conserver votre accès."); return; }
-  // Échéances ancrées sur la date de départ, pour qu’un 31 janvier ne dérive pas au 28 de chaque mois.
-  const [y0, m0] = sub.startedAt.split("-").map(Number), [y1, m1] = sub.periodEnd.split("-").map(Number);
+  // Échéances ancrées sur la fin de la période découverte, comme chez Stripe, pour qu’un 31 janvier ne dérive pas au 28 de chaque mois.
+  const [y0, m0] = sub.trialEnd.split("-").map(Number), [y1, m1] = sub.periodEnd.split("-").map(Number);
   const k = (y1! - y0!) * 12 + (m1! - m0!) + 1;
-  sub.status = "active"; sub.periodEnd = addMonths(sub.startedAt, k); hook(s, "invoice.paid");
+  sub.status = "active"; sub.periodEnd = addMonths(sub.trialEnd, k); hook(s, "invoice.paid");
 }
 export function cancelSub(s: State, memberId: string) { const x = subOf(s, memberId); if (x && x.status !== "canceled") { x.cancelAtPeriodEnd = true; hook(s, "customer.subscription.updated"); notify(s, memberId, "Résiliation enregistrée", "Votre accès reste ouvert jusqu’à la fin de la période en cours."); } }
 export function resumeSub(s: State, memberId: string) { const x = subOf(s, memberId); if (x && x.status !== "canceled") { x.cancelAtPeriodEnd = false; hook(s, "customer.subscription.updated"); } }
@@ -97,7 +100,7 @@ export function refund(s: State, paymentId: string) { const p = s.payments.find(
 export const link = (s: State, a: string, b: string) => s.connections.find((c) => c.status !== "declined" && ((c.from === a && c.to === b) || (c.from === b && c.to === a)));
 export function canSee(s: State, viewer: string, m: Member) {
   if (viewer === m.id) return true;
-  if (m.role === "admin" || m.suspended || !hasAccess(s, m.id)) return false;
+  if (m.role !== "member" || !validated(s, viewer) || !validated(s, m.id)) return false;
   return m.visibility === "members" || (m.visibility === "connections" && link(s, viewer, m.id)?.status === "accepted");
 }
 export function suggestions(s: State, me: Member) {
@@ -113,6 +116,10 @@ export function eraseMember(s: State, id: string) {
   for (const b of s.bookings.filter((x) => x.memberId === id)) cancelBooking(s, b.id);
   s.members = s.members.filter((m) => m.id !== id); s.subs = s.subs.filter((x) => x.memberId !== id); s.bookings = s.bookings.filter((b) => b.memberId !== id);
   s.connections = s.connections.filter((c) => c.from !== id && c.to !== id); s.messages = s.messages.filter((m) => m.from !== id && m.to !== id); s.notices = s.notices.filter((x) => x.memberId !== id);
+  s.projects = s.projects.filter((x) => x.memberId !== id); s.testimonials = s.testimonials.filter((x) => x.memberId !== id);
+  const mine = new Set(s.opportunities.filter((x) => x.memberId === id).map((x) => x.id)); s.opportunities = s.opportunities.filter((x) => !mine.has(x.id)); s.replies = s.replies.filter((x) => x.memberId !== id && !mine.has(x.oppId));
+  // Un contrat signé est une pièce à conserver : on garde les montants, sans identité ni texte libre.
+  s.supports = s.supports.filter((x) => x.memberId !== id || (x.contract?.memberSignedAt && x.contract.clubSignedAt)).map((x) => x.memberId === id ? { ...x, memberId: "supprime", projectId: null, need: "", goal: "", log: [], steps: [], results: x.results.map((r) => ({ ...r, label: "Résultat" })) } : x);
   if (s.me === id) s.me = null;
 }
 
@@ -122,7 +129,7 @@ export function kpis(s: State) {
   const active = st("active"), churned = s.subs.filter((x) => x.status === "canceled" && (x.canceledAt ?? "") >= month).length;
   const done = s.bookings.filter((b) => ["attended", "noshow"].includes(b.status));
   return {
-    members: s.members.filter((m) => m.role === "member").length, paying: active, trialing: st("trialing"), pastDue: st("past_due"),
+    members: s.members.filter((m) => m.role === "member").length, pending: s.members.filter((m) => m.role === "member" && m.approval === "pending" && hasAccess(s, m.id)).length, paying: active, trialing: st("trialing"), pastDue: st("past_due"),
     fresh: s.subs.filter((x) => x.status !== "incomplete" && x.startedAt >= month).length, mrr: active * s.plan.priceCents,
     churn: active + churned ? churned / (active + churned) : 0, events: s.events.filter((e) => e.date >= s.today && e.status === "ouvert").length,
     attendance: done.length ? done.filter((b) => b.status === "attended").length / done.length : 0, partners: s.venues.filter((v) => v.stage === "confirme").length,

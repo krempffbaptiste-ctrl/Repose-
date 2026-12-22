@@ -4,6 +4,8 @@
 
 Sous-projet autonome du dépôt : il ne partage ni code, ni base, ni règles métier avec RIPOSE. L’interface est en français uniquement.
 
+Version 2.0, six divisions : Network, Events, Academy, Business, Media, Partners.
+
 ## Démarrer
 
 ```bash
@@ -12,7 +14,7 @@ npm run dev              # http://localhost:3000, mode démonstration, aucune cl
 npm run build:artifact   # version autonome dans dist-artifact/
 ```
 
-Accès de démonstration : page Connexion, puis « Entrer comme membre » ou « Entrer comme administrateur ».
+Accès de démonstration : page Connexion, puis « Entrer comme membre », « Entrer comme partenaire » ou « Entrer comme administrateur ».
 
 ## Vérifier
 

@@ -6,7 +6,7 @@ import { seed as demo, VERSION } from "./seed";
 import type { State } from "./types";
 
 /** En mode réel, aucun contenu de démonstration n’est affiché : les listes sont vides tant que Supabase n’est pas lu. */
-const seed = (today: string): State => { const s = demo(today); return LIVE ? { ...s, events: [], venues: [], masterclasses: [], bookings: [], members: [], subs: [], payments: [], companies: [], leads: [], announcements: [] } : s; };
+const seed = (today: string): State => { const s = demo(today); return LIVE ? { ...s, events: [], venues: [], masterclasses: [], bookings: [], members: [], subs: [], payments: [], companies: [], leads: [], announcements: [], projects: [], opportunities: [], replies: [], supports: [], articles: [], testimonials: [], proposals: [] } : s; };
 const KEY = "sudora-demo";
 const server = seed("2027-01-04"); // rendu serveur déterministe ; remplacé par la date du jour après hydratation
 let state: State = server;

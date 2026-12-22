@@ -7,5 +7,5 @@ psql "$URL" -q -v ON_ERROR_STOP=1 <<'SQL'
 do $$ begin create role anon; exception when duplicate_object then null; end $$; do $$ begin create role authenticated; exception when duplicate_object then null; end $$;
 create schema auth; create table auth.users (id uuid primary key, email text); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('app.uid', true), '')::uuid $$; grant usage on schema auth to anon, authenticated;
 SQL
-psql "$URL" -q -v ON_ERROR_STOP=1 -f supabase/migrations/0001_sudora.sql
-psql "$URL" -qAt -f tests/rls.sql 2>&1 | sed 's/^.*NOTICE:  //' | grep -v '^$'
+for m in supabase/migrations/*.sql; do psql "$URL" -q -v ON_ERROR_STOP=1 -f "$m"; done
+for f in tests/rls.sql tests/rls-divisions.sql; do psql "$URL" -qAt -v ON_ERROR_STOP=1 -f "$f" 2>&1 | sed 's/^.*NOTICE:  //' | grep "^ok\|ERROR\|ÉCHEC"; done

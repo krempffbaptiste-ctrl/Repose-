@@ -8,6 +8,7 @@ insert into auth.users (id, email) select ('00000000-0000-0000-0000-00000000000'
 \set c '00000000-0000-0000-0000-000000000003'
 insert into member_profiles (user_id, first_name, last_name, city_id, visibility) select id, 'P', email, 'marseille', case right(id::text,1) when '3' then 'hidden' when '4' then 'connections' else 'members' end::profile_visibility from users;
 insert into subscriptions (user_id, plan_id, status) select id, 'membership', case right(id::text,1) when '5' then 'canceled' else 'active' end::sub_status from users where right(id::text,1) <> '6';
+update users set approval = 'approved';
 insert into admin_users values ('00000000-0000-0000-0000-000000000006','owner');
 insert into payments (user_id, stripe_invoice_id, amount_cents, currency, status) values (:'b','in_b',4900,'EUR','paid');
 insert into events (id, slug, title, category, city_id, starts_at, ends_at, address, seats, status) values ('10000000-0000-0000-0000-000000000001','e','E','breakfast','marseille',now()+interval '3 day',now()+interval '3 day 2 hour','x',1,'open');
