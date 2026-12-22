@@ -127,3 +127,10 @@ The demo partner API key is `demo-partner-key`. It only works against seeded dat
 [`iris/`](iris/README.md) hosts IRIS VISION AI, a self-contained photo-analysis platform (FastAPI +
 Next.js, local computer-vision engines, optional Claude integration). It shares no code or database
 with RIPOSE; see [`iris/README.md`](iris/README.md) to run it.
+
+## RIPOSE TEAM (internal workforce platform)
+
+[`team/`](team/README.md) hosts RIPOSE TEAM, the internal platform for employees, managers and HR: scheduling, time clock,
+leave, documents and administration. It is a self-contained application with **its own database**; employee data never
+mixes with customer data. See [`team/README.md`](team/README.md) and
+[`team/docs/FEATURES_STATUS.md`](team/docs/FEATURES_STATUS.md) for what is real, simulated or planned.
