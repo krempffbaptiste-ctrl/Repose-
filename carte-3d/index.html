@@ -1,44 +1,39 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <title>Carte 3D RIPOSE</title>
-<meta name="claude:search" content="Carte 3D RIPOSE : un globe terrestre avec les emplacements RIPOSE, et le centre de Marseille en 3D avec bâtiments, relief et photo aérienne. On y tourne, zoome, cherche un lieu, règle l'heure du jour et ajoute ses emplacements. Ressemble à un petit Google Earth.">
+<meta name="claude:search" content="Carte 3D RIPOSE : un globe, puis des villes en 3D où l'on marche avec un personnage entre de vrais bâtiments, rues et arbres. On y voit des cabines RIPOSE d'exemple, on choisit l'heure du jour et on ajoute ses emplacements. Ressemble à un petit Google Earth avec un mode piéton.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head><body>
-<canvas id="vue" aria-label="Vue 3D : glisser pour tourner, molette ou pincer pour zoomer"></canvas>
+<canvas id="vue" aria-label="Vue 3D"></canvas>
 <div id="reperes"></div>
-
 <header>
   <h1>RIPOSE</h1>
-  <nav aria-label="Vue">
-    <button id="v-monde" aria-pressed="true">Monde</button>
-    <button id="v-ville" aria-pressed="false">Marseille 3D</button>
-  </nav>
+  <nav aria-label="Vue"><button id="v-monde">Monde</button><button id="v-ciel" disabled title="Choisissez d'abord une ville">Vue du ciel</button><button id="v-marche" disabled title="Choisissez d'abord une ville">Marcher</button></nav>
 </header>
-
 <aside id="panneau">
-  <button id="replier" aria-expanded="true" aria-controls="contenu">Emplacements <span id="nb"></span></button>
+  <button id="replier" aria-expanded="true" aria-controls="contenu">Villes et cabines</button>
   <div id="contenu">
     <label class="hors" for="cherche">Rechercher</label>
-    <input id="cherche" type="search" placeholder="Rechercher un lieu ou un emplacement" autocomplete="off">
+    <input id="cherche" type="search" placeholder="Ville, cabine ou lieu" autocomplete="off">
+    <p id="portee" class="petit"></p>
     <div id="liste"></div>
+    <div id="heure"><label for="h">Heure <output id="ho">15 h</output></label><input id="h" type="range" min="5" max="23" step="0.25" value="15"></div>
     <button id="ajouter" class="plein">Ajouter un emplacement</button>
     <p id="stock" class="petit"></p>
+    <details class="petit"><summary>Sources des données</summary>© contributeurs OpenStreetMap, OpenMapTiles, OpenFreeMap. IGN (BD TOPO, BD ORTHO, RGE ALTI, LiDAR HD), Licence Ouverte 2.0. Relief : Terrain Tiles. Globe : NASA.</details>
   </div>
 </aside>
-
 <section id="fiche" hidden aria-live="polite"></section>
-
-<div id="heure" hidden>
-  <label for="h">Heure <output id="ho">11 h</output></label>
-  <input id="h" type="range" min="5" max="23" step="0.25" value="11">
-</div>
-
-<p id="viseur" hidden><span>Touchez la carte à l'endroit voulu</span><button id="annuler-viseur">Annuler</button></p>
+<div id="marche"><p id="rue"></p><canvas id="plan" width="300" height="300" aria-label="Plan du quartier"></canvas></div>
+<div id="manche" aria-hidden="true"><i></i></div>
+<button id="pres" class="plein" hidden>Voir la cabine</button>
+<p id="dire" role="status" hidden></p>
+<p id="viseur" hidden><span>Touchez l'endroit voulu</span><button id="annuler-viseur">Annuler</button></p>
 <p id="attente"><span id="etape">Chargement du globe</span><i><b id="barre"></b></i></p>
-<footer>IGN, BD TOPO, RGE ALTI et BD ORTHO, Licence Ouverte 2.0. Globe : NASA Blue Marble.</footer>
+<footer>© OpenStreetMap, IGN, NASA</footer>
 
 <dialog id="dlg" aria-labelledby="dlg-t"><form id="form" method="dialog">
   <h2 id="dlg-t">Ajouter un emplacement</h2>

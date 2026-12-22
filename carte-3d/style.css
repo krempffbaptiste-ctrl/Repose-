@@ -23,13 +23,21 @@ nav button{border:0;background:none;border-radius:8px}nav button[aria-pressed=tr
 #liste small{display:block;color:var(--doux);font-size:13px}#liste h2{font-size:14px;margin:10px 8px 2px;color:var(--sable);font-weight:600}#liste p{margin:6px 8px;color:var(--doux);font-size:14px}
 .pt{flex:none;width:12px;height:12px;border-radius:50%;background:var(--sable)}.pt.demo{background:none;border:2px dashed var(--sauge)}.pt.lieu{background:#6f86a6;border-radius:3px}
 .petit{font-size:13px;color:var(--doux);margin:0}
+#panneau:has([aria-expanded=false]){width:auto}
 #fiche{position:fixed;right:18px;bottom:52px;width:330px;max-height:60%;overflow:auto;background:var(--panneau);border-radius:12px;padding:18px;z-index:5}
 #fiche h2,dialog h2{font:500 25px/1.15 Fraunces,Georgia,serif;margin:0 36px 8px 0;overflow-wrap:anywhere}#fiche p{margin:6px 0;overflow-wrap:anywhere}
 #fiche .ferme{position:absolute;top:8px;right:8px;border:0;background:none;font-size:22px;width:44px;padding:0}
 .badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;background:#1c2e2a;color:var(--sauge);border:1px dashed var(--sauge)}.badge.moi{background:var(--sable);color:#101010;border:0}
 .rang{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.rang>*{flex:1 1 auto}
-#heure{position:fixed;left:50%;transform:translateX(-50%);bottom:52px;width:270px;background:var(--panneau);border-radius:12px;padding:8px 16px;z-index:2}
-#heure label{display:flex;justify-content:space-between;font-size:14px}#heure input{padding:0;min-height:32px;accent-color:var(--sable);background:none;border:0}
+#heure label{display:flex;justify-content:space-between;font-size:14px}#heure input{padding:0;min-height:32px;accent-color:var(--sable);background:none;border:0}[data-vue=monde] #heure{display:none}
+#marche{position:fixed;right:18px;top:76px;width:150px;text-align:center;z-index:2;pointer-events:none}#marche canvas{width:150px;height:150px;border-radius:50%;border:3px solid var(--panneau);background:#ddd6c8}
+#rue{margin:0 0 8px;font-size:14px;font-weight:600;background:#0b1320d9;border-radius:8px;padding:6px 10px;width:max-content;max-width:min(420px,60vw);position:relative;float:right;overflow-wrap:anywhere}#marche canvas{clear:both;float:right}
+#manche{position:fixed;left:26px;bottom:64px;width:120px;height:120px;border-radius:50%;background:#101d3080;border:2px solid #f3f1ec70;z-index:3;touch-action:none;display:none}#manche i{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:var(--sable)}
+#pres{position:fixed;left:50%;bottom:64px;transform:translateX(-50%);z-index:4}
+#dire{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);margin:0;background:var(--panneau);border-radius:10px;padding:12px 18px;z-index:6;width:max-content;max-width:min(560px,92vw);text-align:center}
+body:not([data-vue=marche]) :is(#marche,#manche,#pres){display:none!important}
+@media(pointer:coarse){#manche{display:block}}
+button:disabled{opacity:.5;cursor:not-allowed}
 #reperes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
 .rep{position:absolute;left:0;top:0;border:0;background:none;padding:0;min-height:0;width:28px;height:28px;margin:-14px 0 0 -14px;pointer-events:auto;will-change:transform}
 .rep:hover{background:none}.rep .pt{width:16px;height:16px;box-shadow:0 0 0 4px #0b132099}
@@ -46,8 +54,10 @@ dialog{background:var(--panneau);color:var(--clair);border:0;border-radius:14px;
 form{display:flex;flex-direction:column;gap:6px}form label{font-weight:600;font-size:14px;margin-top:8px}#f-err{color:#f7a3a3;margin:4px 0 0;font-size:14px}
 .hors{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:760px){
- header{padding:10px 12px}h1{font-size:25px}nav button{padding:8px 10px;font-size:14px}
- #panneau{left:12px;right:12px;top:66px;width:auto;max-height:52%}
- #fiche{left:12px;right:12px;width:auto;bottom:56px;max-height:46%}
- #heure{bottom:56px}footer{left:12px;right:12px;bottom:6px;font-size:13px;line-height:1.25}
+ header{padding:10px 12px}h1{font-size:22px;letter-spacing:.02em}nav button{padding:8px;font-size:14px}
+ #panneau{left:12px;top:66px;width:min(300px,calc(100vw - 24px));max-height:calc(100% - 130px)}#panneau:has([aria-expanded=false]){width:auto}
+ #fiche{left:12px;right:12px;width:auto;bottom:56px;max-height:48%}
+ #marche{right:12px;top:66px;width:110px}#marche canvas{width:104px;height:104px}#rue{max-width:46vw;font-size:13px}
+ #dire{bottom:200px}#pres{left:auto;right:12px;transform:none;bottom:64px}footer{left:12px;right:12px;bottom:6px;line-height:1.25}
 }
+@media(max-width:760px){[data-vue=marche] footer{padding-left:0}}

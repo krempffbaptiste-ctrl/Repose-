@@ -1,9 +1,25 @@
 # Carte 3D RIPOSE
 
-Page autonome, indépendante de l'application Next.js : un globe avec les emplacements et le centre de Marseille en 3D.
+Page autonome, indépendante de l'application Next.js : un globe, puis des villes en 3D où l'on marche avec un personnage.
 
-- Lancer : `python3 -m http.server 8000` dans ce dossier, puis ouvrir http://localhost:8000
-- Données : `outils/preparer.py` les régénère à partir de l'IGN (BD TOPO, RGE ALTI, BD ORTHO, Licence Ouverte 2.0). Globe : NASA Blue Marble, domaine public.
-- Les 8 emplacements de démonstration sont recopiés de `scripts/seed.ts`. Ils sont **fictifs** et affichés comme tels.
-- Les emplacements ajoutés vont dans la base de l'artefact publié, ou dans `localStorage` ailleurs. Ils ne sont **pas** reliés à la table `locations`.
-- Notre-Dame de la Garde : clocher, coupole et statue sont des volumes simplifiés, aux hauteurs approximatives. Fenêtres et couleurs de façades sont générées.
+- `tuiles.js` fabrique une tuile de ville (zoom 14) à partir de sources ouvertes, dans Node ou dans le navigateur.
+- `ville.js` affiche les quartiers en flux autour du personnage : sol, bâtiments, arbres, ponts, collisions.
+- `carte.js` contient le globe, la marche, les cabines, les fiches et la sauvegarde. `lieux.js` liste les villes et les cabines d'exemple.
+
+## Lancer
+Les tuiles et photos (environ 130 Mo) ne sont pas dans git. Pour les régénérer :
+
+    node outils/villes.mjs            # toutes les villes, ou : node outils/villes.mjs nice paris
+    python3 outils/photos.py marseille nice paris bordeaux lyon
+    python3 outils/inventaire.py
+    python3 -m http.server 8000
+
+Hors de l'artefact claude.ai, qui bloque les requêtes externes, la page charge aussi en direct n'importe quel endroit du monde.
+
+## Honnêteté
+- Toutes les cabines de `lieux.js` sont des **démos fictives**, affichées comme telles.
+- Emprises, rues, relief : données réelles. Hauteurs : IGN en France, OpenStreetMap ailleurs, estimées quand elles manquent.
+- Façades, lampadaires, passages piétons et arbres hors de France sont générés.
+- Les emplacements ajoutés vont dans la base de l'artefact ou dans `localStorage`, pas dans la table `locations`.
+
+Sources : © contributeurs OpenStreetMap (ODbL), OpenMapTiles, OpenFreeMap ; IGN, Licence Ouverte 2.0 ; Terrain Tiles (AWS) ; NASA Blue Marble.
