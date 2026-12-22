@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RIPOSE HUMA</title>
+<meta name="claude:search" content="Présentation 3D interactive du concept d’humanoïde RIPOSE HUMA. Le robot blanc et bleu, debout dans une arche lumineuse, change de geste et de cadrage au fil de la lecture : descente à genou, mains, regard, intérieur. On peut l’animer, le tourner, l’ouvrir, puis comparer ses objectifs aux chiffres publiés par d’autres fabricants. Autres noms : robot humanoïde, showroom robot, humanoid robot concept.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..750&display=swap">
+<style>
+:root{color-scheme:dark;--night:#071a45;--deep:#0c2c6e;--sky:#b4daf6;--ink:#0a1f44;--led:#8fd0ff;--soft:#c3d9f0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--night);color:#f1f7fd;font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ol,ul{margin:0}h1,h2{font-stretch:112%;font-weight:640;line-height:1.05;letter-spacing:-.018em;text-wrap:balance}
+h1{font-size:clamp(38px,4.9vw,68px)}h2{font-size:clamp(30px,3.5vw,48px)}h3{font-size:20px;line-height:1.25}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+.story{display:grid;grid-template-columns:minmax(0,1fr)}
+.stage,.chaps{grid-area:1/1}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#0b2a69,#071a45 78%)}
+.gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.gl:active{cursor:grabbing}
+.stage::after{content:"";position:absolute;inset:0 48% 0 0;background:linear-gradient(90deg,#071a45 50%,#071a45d9 72%,transparent);pointer-events:none}
+.chaps{position:relative;pointer-events:none}
+.chaps section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;gap:18px;width:min(44%,560px);margin-left:max(20px,5vw);padding:60px 0 130px}
+.chaps p{max-width:46ch;color:var(--soft)}.chaps a,.chaps button{pointer-events:auto}.lead{font-size:clamp(18px,1.5vw,21px);line-height:1.45}
+.small{font-size:15px}
+.fig{display:flex;gap:32px;flex-wrap:wrap}.fig div{font-size:15px;color:var(--soft);max-width:19ch;line-height:1.35}.fig b{display:block;font-size:clamp(34px,3.6vw,50px);font-stretch:112%;font-weight:640;line-height:1.05;color:#fff;margin-bottom:4px;white-space:nowrap}
+.btn{align-self:flex-start;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#fff;color:var(--ink);font-weight:640}
+.bar{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:12px max(16px,5vw) 16px;display:flex;gap:10px;align-items:center;overflow-x:auto;scrollbar-width:none;background:linear-gradient(transparent,#061536 55%)}.bar::-webkit-scrollbar{display:none}
+.seg{display:flex;flex:none;gap:2px;background:#133a86;border-radius:24px;padding:3px}.seg button{flex:none;border:0;background:none;min-height:44px;padding:0 15px;border-radius:22px;font-size:15px}.seg [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.seg label{display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15px;min-height:44px}
+input[type=range]{appearance:none;width:110px;height:44px;background:none;margin:0}input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:#8fb4e6}input::-moz-range-track{height:4px;border-radius:2px;background:#8fb4e6}input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;margin-top:-10px}input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px}
+.band{padding:clamp(52px,7vw,110px) max(20px,5vw,calc((100% - 1240px)/2))}
+.sky{background:var(--sky);color:var(--ink)}.sky .in{margin:16px 0 44px;max-width:62ch;font-size:19px}
+.rec{border-top:2px solid var(--ink);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.15fr);gap:10px 40px;align-items:start}
+.rec em{font-style:normal;display:inline-block;margin-top:8px;padding:3px 12px;border-radius:14px;font-size:14px;font-weight:600;background:#fff}.rec em.go{background:var(--ink);color:#fff}.rec em.no{background:none;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.rec .b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px;margin-bottom:10px}.rec .b i{grid-column:1/-1;display:block;height:16px;background:#6fa9dc}.rec .b.me{font-weight:660}.rec .b.me i{background:var(--ink)}
+.rec p{font-size:15px;line-height:1.45}
+.last{background:#fff;color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px 72px}.score{font-size:clamp(72px,11vw,150px);font-stretch:112%;font-weight:680;line-height:.95;letter-spacing:-.04em;margin-top:26px;white-space:nowrap}
+.last ol{padding:0;list-style:none}.last li{padding:18px 0;border-top:1px solid #b9cbdd}.last li:last-child{border-bottom:1px solid #b9cbdd}.last li p{color:#3d5270;margin-top:4px;font-size:16px}
+footer{background:var(--night);font-size:15px;color:var(--soft)}footer.band{padding-block:40px}footer p{max-width:80ch}footer p+p{margin-top:12px}
+@media(max-width:820px){
+.stage::after{content:none}.stage{grid-area:auto;height:56vh;height:56svh;z-index:2}.chaps{grid-area:auto;background:var(--night)}
+.chaps section{width:auto;margin:0 20px;padding:34px 0 60px;min-height:62vh;justify-content:flex-start}.bar{padding:8px 16px 10px}
+.rec{grid-template-columns:minmax(0,1fr)}.last{grid-template-columns:minmax(0,1fr)}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<main>
+<div class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="bar" role="group" aria-label="Commandes du robot">
+      <div class="seg" id="moves" role="group" aria-label="Mouvement"></div>
+      <div class="seg"><button id="xray" aria-pressed="false">Voir l’intérieur</button><button id="turn">Tourner</button><button id="in" aria-label="Zoom avant">+</button><button id="out" aria-label="Zoom arrière">−</button></div>
+      <div class="seg"><label for="ex">Éclater <input type="range" id="ex" min="0" max="100" value="0"></label></div>
+      <div class="seg" id="cols" role="group" aria-label="Finition"></div>
+    </div>
+  </div>
+  <div class="chaps" id="chaps">
+    <section>
+      <h1>Le meilleur humanoïde du monde sera le plus doux</h1>
+      <p class="lead">D’autres courent plus vite et soulèvent plus lourd. RIPOSE HUMA vise la première place ailleurs : travailler près d’une personne fragile sans la mettre en danger.</p>
+      <p class="small">Concept 3D, version 2. Il n’existe aucun prototype et aucun record n’est battu à ce jour. Les valeurs de HUMA sont des objectifs.</p>
+    </section>
+    <section>
+      <h2>Sans courant, il s’agenouille</h2>
+      <p>Un bipède ordinaire s’effondre quand on coupe son alimentation. Les genoux de HUMA freinent seuls la descente : leurs moteurs, mis en court-circuit, résistent sans batterie. Le pied arrière recule, le buste reste droit.</p>
+      <div class="fig"><div><b>0,9 s</b>pour passer de debout à genou</div><div><b>≈ 230 J</b>à absorber, pour 62 kg descendus de 38 cm</div></div>
+      <button class="btn" data-pose="descente">Couper le courant</button>
+    </section>
+    <section>
+      <h2>Une main qui sent deux grammes</h2>
+      <p>Chaque doigt plie, s’écarte et s’oppose au pouce. La pulpe souple mesure la pression avant que la prise se referme : assez finement pour tenir une main sans la serrer.</p>
+      <div class="fig"><div><b>22</b>axes par main</div><div><b>2 g</b>de pression détectés</div></div>
+      <button class="btn" data-pose="compter">Compter jusqu’à cinq</button>
+    </section>
+    <section>
+      <h2>Un regard, pas un faux visage</h2>
+      <p>Deux traits de lumière suivent votre pointeur. Ils s’arrondissent pour saluer, se ferment pour respirer et s’ouvrent en grand quand il descend. Personne ne peut le prendre pour un humain.</p>
+      <p class="small">Trois objectifs sont logés sous le verre. Dans une chambre occupée, ils restent coupés.</p>
+      <button class="btn" data-pose="salut">Le saluer</button>
+    </section>
+    <section>
+      <h2>Rien où se pincer les doigts</h2>
+      <p>Une maille lavable gaine le cou, les coudes, la taille et les genoux. Les coques sont d’un seul tenant, sans arête vive au contact des personnes.</p>
+      <div class="fig"><div><b>22 dB</b>visés, moins qu’un chuchotement</div><div><b>62 kg</b>visés, batterie comprise</div></div>
+    </section>
+    <section>
+      <h2>Cinq heures, puis il change sa batterie</h2>
+      <p>La batterie occupe le dos, près de l’axe du corps, pour garder l’équilibre. Un second pack l’attend sur son socle.</p>
+      <div class="fig"><div><b>5 h</b>= 1,4 kWh, 90 % utilisables, 250 W en moyenne</div><div><b>76</b>axes : bras 14, mains 44, jambes 12, cou 3, taille 3</div></div>
+    </section>
+  </div>
+</div>
+
+<div class="band sky">
+  <h2>Huit critères, trois renoncements</h2>
+  <p class="in">Aucun robot n’est le meilleur en tout. Voici ce que d’autres fabricants publient, et ce que HUMA vise. Il laisse la force, la vitesse et l’immersion à d’autres : elles n’aident pas à prendre soin.</p>
+  <div id="recs"></div>
+</div>
+
+<div class="band last">
+  <div><h2>Le titre se gagne par la preuve</h2><p class="score" aria-label="0 épreuve réussie sur 5">0 / 5</p><p>épreuves réussies aujourd’hui. HUMA pourra se dire le meilleur dans son domaine le jour où ce chiffre sera 5.</p></div>
+  <ol>
+    <li><h3>Prouver la descente sur une seule jambe</h3><p>Un banc coupe le courant mille fois. Sans freinage fiable, le projet s’arrête ici.</p></li>
+    <li><h3>Construire un robot complet sous harnais</h3><p>Il marche, s’agenouille et se relève en laboratoire, sans public.</p></li>
+    <li><h3>Faire mesurer les cinq valeurs par un laboratoire indépendant</h3><p>Toucher, descente, autonomie, bruit et axes, avec un protocole publié.</p></li>
+    <li><h3>Inviter les autres fabricants à refaire les épreuves</h3><p>Un record qui ne se répète pas ne compte pas.</p></li>
+  </ol>
+</div>
+</main>
+<footer class="band">
+  <p>Chiffres des fabricants relevés le 22 décembre 2026 : <a href="https://www.figure.ai/news/introducing-figure-03">Figure 03</a>, <a href="https://www.1x.tech/neo">1X NEO</a>, <a href="https://bostondynamics.com/products/atlas/">Boston Dynamics Atlas</a>. Course de Pékin : <a href="https://www.npr.org/2026/04/20/g-s1-118086/humanoid-robot-half-marathon">NPR</a> et <a href="https://www.irunfar.com/2026-beijing-e-town-half-marathon-humanoid-robot-beats-human-world-record">iRunFar</a>. Les fabricants ne mesurent pas tous de la même façon : la comparaison reste indicative et ne couvre pas tous les robots.</p>
+  <p>Dessin original RIPOSE. Pour les premiers établissements, RIPOSE recommande toujours son robot à roues : <a href="https://claude.ai/artifact/1Vdr1JH1gic1no6F6q7KGW">dossier RIPOSE Robotics</a>.</p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="huma.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), narrow = matchMedia('(max-width:820px)');
+const moves = [['debout', 'Veiller'], ['marche', 'Marcher'], ['salut', 'Saluer'], ['compter', 'Compter'], ['respirer', 'Respirer'], ['porter', 'Porter'], ['equilibre', 'Équilibre'], ['descente', 'S’agenouiller']];
+const cols = [['Craie', '#f1f4f7', '#0b2a63', .02, '#7da3c9'], ['Nuit', '#17397c', '#8cc4ee', .1, '#5f86b5'], ['Métal', '#b3bcc6', '#0b2a63', .7, '#39465a']];
+// [critère, sens, verdict, classe, autre, valeur, texte, HUMA valeur, texte, épreuve]
+const recs = [
+  ['Toucher', 'Moins, c’est mieux', 'Dépasser', 'go', 'Figure 03', 3, '3 g', 2, '2 g', 'Poser des masses étalons sur chaque pulpe, cent fois par doigt.'],
+  ['Arrêt sans chute', 'Sur courant coupé', 'Établir', 'go', 'Aucun chiffre trouvé sur les pages consultées', 0, '', .9, '0,9 s', 'Couper l’alimentation à un instant tiré au sort, en marche comme à l’arrêt.'],
+  ['Autonomie', 'Plus, c’est mieux', 'Dépasser', 'go', 'Atlas et 1X NEO', 4, '4 h', 5, '5 h', 'Enchaîner marche, port et attente jusqu’à la batterie vide.'],
+  ['Bruit', 'Moins, c’est mieux', 'Égaler', '', '1X NEO', 22, '22 dB', 22, '22 dB', 'Mesurer à un mètre dans une chambre calme, robot en mouvement.'],
+  ['Mobilité', 'Axes, mains comprises', 'Égaler', '', '1X NEO, somme des axes publiés', 75, '75', 76, '76', 'Compter les axes réellement motorisés.'],
+  ['Force', 'Charge soulevée', 'Renoncer', 'no', '1X NEO', 70, '70 kg', 15, '15 kg', 'Un bac de linge suffit. HUMA ne soulève jamais une personne.'],
+  ['Vitesse', 'Moyenne sur un semi-marathon', 'Renoncer', 'no', 'Lightning, de Honor : 50 min 26 s', 6.97, '7 m/s', .8, '0,8 m/s', 'Il va au pas de la personne qu’il accompagne.'],
+  ['Immersion', 'Indice de protection du corps', 'Renoncer', 'no', 'Atlas', 67, 'IP67', 54, 'IP54', 'Il se nettoie à la lingette, pas au jet.']];
+$('recs').innerHTML = recs.map(([n, s, v, c, a, x, xt, y, yt, e]) => { const m = Math.max(x, y); return `<div class="rec"><div><h3>${n}</h3><p>${s}</p><em class="${c}">${v}</em></div><div><div class="b"><span>${a}</span><span>${xt}</span>${x ? `<i style="width:${x / m * 100}%"></i>` : ''}</div><div class="b me"><span>HUMA, objectif</span><span>${yt}</span><i style="width:${y / m * 100}%"></i></div></div><p>${c === 'no' ? '' : '<b>Épreuve.</b> '}${e}</p></div>`; }).join('');
+$('moves').innerHTML = moves.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join('');
+$('cols').innerHTML = cols.map((c, i) => `<button data-i="${i}" aria-pressed="${!i}">${c[0]}</button>`).join('');
+const HU = window.HU, ok = HU.host($('stage'));
+if (!ok) $('stage').insertAdjacentHTML('afterbegin', '<div class="nogl"><p>La 3D n’est pas disponible sur cet appareil. Le texte et les comparaisons restent lisibles plus bas.</p></div>');
+else {
+  let xr = false, turn = .5, pose = '';
+  const setPose = k => { if (k !== pose || k === 'descente' || k === 'compter') HU.pose(k); pose = k; for (const b of $('moves').children) b.setAttribute('aria-pressed', b.dataset.k === k); };
+  const setX = v => { xr = v; HU.mode(v ? 'xray' : 'ext'); $('xray').setAttribute('aria-pressed', v); };
+  const setE = v => { $('ex').value = v * 100; HU.explode(v); };
+  const off = () => HU.offset(narrow.matches ? 0 : -.2, narrow.matches ? .035 : .02);
+  // Un cadrage par chapitre : geste, plan, angle, hauteur, intérieur, éclaté
+  const shots = [['debout', 'corps', .42, .05], ['descente', 'corps', .95, .08], ['compter', 'main', .1, .04], ['salut', 'visage', .3, .03], ['debout', 'torse', .85, .06], ['debout', 'torse', 2.55, .08, 1, .35]];
+  let now = -1;
+  const go = i => { if (i === now) return; now = i; const s = shots[i]; setPose(s[0]); HU.focus(s[1]); turn = s[2]; HU.view(s[2], s[3]); setX(!!s[4]); setE(s[5] || 0); };
+  const secs = [...$('chaps').children];
+  const scan = () => { const line = innerHeight * (narrow.matches ? .74 : .5); let i = 0; secs.forEach((s, k) => { if (s.getBoundingClientRect().top < line) i = k; }); go(i); };
+  addEventListener('scroll', scan, { passive: true }); addEventListener('resize', () => { off(); scan(); });
+  off(); HU.finish(...cols[0].slice(1)); scan();
+  $('moves').onclick = e => { const b = e.target.closest('button'); if (b) { setPose(b.dataset.k); HU.focus('corps'); } };
+  $('chaps').onclick = e => { const b = e.target.closest('button'); if (b) { const k = b.dataset.pose; HU.focus(k === 'compter' ? 'main' : 'corps'); setPose(k); } };
+  $('cols').onclick = e => { const b = e.target.closest('button'); if (!b) return; for (const x of $('cols').children) x.setAttribute('aria-pressed', x === b); HU.finish(...cols[b.dataset.i].slice(1)); };
+  $('xray').onclick = () => setX(!xr); $('turn').onclick = () => { turn += Math.PI / 4; HU.view(turn, .06); }; $('in').onclick = () => HU.zoom(1.25); $('out').onclick = () => HU.zoom(.8); $('ex').oninput = e => HU.explode(e.target.value / 100);
+  addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = $('stage').getBoundingClientRect(), c = narrow.matches ? .5 : .7; HU.gaze(Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - c) * 2)), Math.max(-1, Math.min(1, (.32 - (e.clientY - r.top) / r.height) * 2))); }, { passive: true });
+  // Hors de l’écran, la 3D s’arrête
+  new IntersectionObserver(([e]) => { e.isIntersecting ? HU.host($('stage')) : HU.host(null); }).observe($('story'));
+}
+}
+</script>
+</body>
+</html>
