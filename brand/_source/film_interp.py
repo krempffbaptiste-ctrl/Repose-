@@ -19,11 +19,17 @@ def pose(t):
     a=int(t); u=t-a
     if u==0: return P[a]
     m=P[a]*(1-u)+P[a+1]*u; M=m[:16].reshape(4,4); U,_,V=np.linalg.svd(M[:3,:3]); M[:3,:3]=U@V; return m
+MX=np.float32([1.925,3.925,5.925,7.925,9.925,12.925])
+def mirror(p): return (p[...,1]>8.001)&(p[...,1]<8.699)&(p[...,2]>1.001)&(p[...,2]<1.899)&(np.abs(p[...,0,None]-MX).min(-1)<.002)
 def rays(m,G):
     X,Y=G; M=m[:16].reshape(4,4).astype(np.float32); k=np.float32(36/m[16])
     d=np.stack([(X/W-.5)*k,(.5-Y/H)*k*H/W,-np.ones_like(X)],-1)@M[:3,:3].T; f=d.reshape(-1,3)
     t=scn.run(np.broadcast_to(M[:3,3],f.shape).copy(),f,query="DISTANCE").reshape(X.shape); t=np.where(t>90,90,t).astype(np.float32)
-    return t,M[:3,3]+d*t[...,None]
+    p=M[:3,3]+d*t[...,None]; n=mirror(p)
+    if n.any():   # miroirs des cabines (plans x constants) : on suit le rayon réfléchi et on garde le point virtuel
+        q=p[n].copy(); e=d[n]*np.float32([-1,1,1]); q[:,0]+=np.sign(e[:,0])*1e-3; u=scn.run(q,e.copy(),query="DISTANCE"); u=np.where(u>90,90,u).astype(np.float32)
+        t[n]+=u; p[n]+=d[n]*u[:,None]
+    return t,p
 Z={}; E={}
 for k in keys:
     z=Z[k]=rays(P[k],G1)[0]; lo=cv2.erode(z,np.ones((3,3))); hi=cv2.dilate(z,np.ones((3,3)))
