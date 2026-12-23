@@ -30,25 +30,38 @@ for k in keys:
     lap=np.abs(cv2.Laplacian(1/z,cv2.CV_32F))*z   # rupture de profondeur : le pixel mélange deux objets
     E[k]=cv2.dilate((lap>.02).astype(np.float32),np.ones((3,3)))
 def warp(k,p):
+    """Couleur de la clé k aux points p, visibilité, et part « bord » (pixel qui mélange deux objets)."""
     m=P[k]; M=m[:16].reshape(4,4).astype(np.float32); q=(p-M[:3,3])@M[:3,:3]; z=np.maximum(-q[...,2],1e-3); f=np.float32(m[16]/36*W)
     u=q[...,0]/z*f+W/2-.5; v=-q[...,1]/z*f+H/2-.5
     ok=(q[...,2]<0)&(u>=0)&(v>=0)&(u<=W-1)&(v<=H-1)
     ok&=np.abs(cv2.remap(Z[k],u,v,cv2.INTER_NEAREST,borderValue=-9)-z)<.015+.012*z
-    c=cv2.remap(I[k],u,v,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-    return c,ok*(1-.985*cv2.remap(E[k],u,v,cv2.INTER_LINEAR))
+    return cv2.remap(I[k],u,v,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),ok,cv2.remap(E[k],u,v,cv2.INTER_LINEAR)
+OFF=sorted(((x,y) for x in range(-9,10) for y in range(-9,10) if 0<x*x+y*y<82 and (x+y)%2==0),key=lambda o:o[0]**2+o[1]**2)
 def frame(t):
-    _,p=rays(pose(t),G2); near=sorted(keys,key=lambda k:abs(k-t)); a=[k for k in near if k<=t][:1]; b=[k for k in near if k>t][:1]
-    use=a+b; rest=[k for k in near if k not in use][:5]; num=np.zeros(p.shape,np.float32); den=np.full(p.shape[:2],1e-9,np.float32); L=(b[0]-a[0]) if a and b else 1
-    for i,k in enumerate(use+rest):
-        c,w=warp(k,p)
-        if i<len(use): x=1-abs(k-t)/L; w=w*(x*x*(3-2*x)+1e-4)
-        else: w=w*np.where(den<.012,1e-3/(i+1),0)
-        w=w.astype(np.float32); num+=c*w[...,None]; den+=w
-        if i+1>=len(use) and (den<.012).mean()<2e-4: break
-    o=num/den[...,None]; miss=(den<1e-7).astype(np.uint8)
-    o=np.clip(o,0,255); s=cv2.resize(o,(W,H),interpolation=cv2.INTER_AREA)
-    h=cv2.resize(miss,(W,H),interpolation=cv2.INTER_AREA); s=np.clip(s+.35*(s-cv2.GaussianBlur(s,(0,0),1)),0,255).astype(np.uint8)
-    return cv2.inpaint(s,h,3,cv2.INPAINT_TELEA) if h.any() else s
+    z,p=rays(pose(t),G2); h,w=z.shape; near=sorted(keys,key=lambda k:abs(k-t)); a=[k for k in near if k<=t][:1]; b=[k for k in near if k>t][:1]
+    use=a+b; rest=[k for k in near if k not in use][:5]; L=(b[0]-a[0]) if a and b else 1
+    num=np.zeros(p.shape,np.float32); den=np.zeros((h,w),np.float32); dn=num.copy(); dd=den.copy()   # propre / de secours
+    for k in use:
+        c,ok,e=warp(k,p); x=1-abs(k-t)/L; g=ok*(x*x*(3-2*x)+1e-3)
+        q=(g*np.clip(1-3*e,0,1)).astype(np.float32); num+=c*q[...,None]; den+=q; g=g.astype(np.float32); dn+=c*g[...,None]; dd+=g
+    for k in rest:   # ce qui était caché : on le cherche dans les autres clés, seulement là où il manque
+        yy,xx=np.nonzero(den<2e-4)
+        if len(yy)<500: break
+        n=(len(yy)+999)//1000*1000; yy=np.resize(yy,n); xx=np.resize(xx,n); c,ok,e=warp(k,p[yy,xx].reshape(-1,1000,3))
+        c=c.reshape(-1,3); ok=ok.ravel(); g=ok&(e.ravel()<.05); num[yy[g],xx[g]]=c[g]; den[yy[g],xx[g]]=1
+        g=ok&(dd[yy,xx]<1e-7); dn[yy[g],xx[g]]=c[g]; dd[yy[g],xx[g]]=1
+    o=np.divide(num,den[...,None],out=np.zeros_like(num),where=den[...,None]>=2e-4); good=den>=2e-4
+    yy,xx=np.nonzero(~good); sn=np.zeros((len(yy),3),np.float32); sd=np.zeros(len(yy),np.float32); z0=z[yy,xx]
+    for part in (OFF[:18],OFF[18:]):   # bords : on prolonge la même surface depuis ses voisins sûrs, d'abord les plus proches
+        r=np.nonzero(sd<1e-5)[0]; Y,X,z1=yy[r],xx[r],z0[r]; tn=np.zeros((len(r),3),np.float32); td=np.zeros(len(r),np.float32)
+        for dx,dy in part:
+            y=np.clip(Y+dy,0,h-1); x=np.clip(X+dx,0,w-1); g=(good[y,x]&(np.abs(z[y,x]-z1)<.012*z1+.004)).astype(np.float32)*np.float32(np.exp(-(dx*dx+dy*dy)/9)); tn+=o[y,x]*g[:,None]; td+=g
+        sn[r]=tn; sd[r]=td
+    dirty=dd[yy,xx]; f=sd>1e-5; o[yy[f],xx[f]]=sn[f]/sd[f,None]; g=~f&(dirty>1e-7); o[yy[g],xx[g]]=dn[yy[g],xx[g]]/dirty[g,None]
+    miss=np.zeros((h,w),np.uint8); g=~f&~(dirty>1e-7); miss[yy[g],xx[g]]=1
+    s=cv2.resize(np.clip(o,0,255),(W,H),interpolation=cv2.INTER_AREA); m=cv2.resize(miss,(W,H),interpolation=cv2.INTER_AREA)
+    s=np.clip(s+.35*(s-cv2.GaussianBlur(s,(0,0),1)),0,255).astype(np.uint8)
+    return cv2.inpaint(s,(cv2.dilate(m,np.ones((3,3)))>0).astype(np.uint8),4,cv2.INPAINT_TELEA) if m.any() else s
 if __name__=="__main__":
     n=(keys[-1]-keys[0])*FPS//30+1; T=[keys[0]+i*30/FPS for i in range(n)]
     part=[o[5:] for o in O if o.startswith("part=")]

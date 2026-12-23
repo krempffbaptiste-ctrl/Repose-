@@ -1,4 +1,5 @@
 """RIPOSE STORE : images et vidéos du site. Réutilise la scène de store3d.py.
+NEW=1 ne calcule que les images clés manquantes.
 Usage: python film.py OUT_DIR shot[,shot] [samples] [width] [first:last]
 Chaque plan animé n'est calculé que sur ses images clés (KEYS) ; film_interp.py reconstruit les autres et encode.
 """
@@ -75,11 +76,13 @@ if os.environ.get("SIGNS"):   # passe séparée : seules les enseignes sont blan
     emit=lambda *a:None; LIGHTS.hide_render=True; bg.inputs[1].default_value=0; cy.max_bounces=0; cy.samples=48; cy.use_denoising=False; cy.use_adaptive_sampling=False
     sc.view_settings.view_transform="Raw"; sc.view_settings.look="None"; sc.view_settings.exposure=0; r.image_settings.color_mode="BW"
 KEYS={n:sorted({round(j*(k-1)/(c-1)) for j in range(c)}) for n,(k,c) in {n:(ANIM[n][0],24 if n=="walk" else 4) for n in ANIM}.items()}
+KEYS["walk"]=sorted(set(KEYS["walk"])|{(a+b)//2 for a,b in zip(KEYS["walk"],KEYS["walk"][1:]) if 95<a<270})   # la caméra tourne plus vite : clés deux fois plus serrées
 E0={"moon":2.2,"led":5,"sign":2.0,"green":1.6,"screen":.7}
 for s in SHOTS:
     if s in ANIM:
         n,K=ANIM[s]; a,b=RANGE or (0,n)
         for i in [k for k in KEYS[s] if a<=k<b]:
+            if os.environ.get("NEW") and os.path.exists(f"{OUT}/{s}_{i:03d}.jpg"): continue
             t=i/(n-1)
             if s!="walk": t=t*t*(3-2*t)
             look(*spline(K,t)); shoot(f"{s}_{i:03d}")
@@ -101,7 +104,7 @@ for s in SHOTS:
     elif s in("plan","axo"):   # vues sans plafond, en plein jour
         CEIL.hide_render=LIGHTS.hide_render=True; so.hide_render=False; bg.inputs[0].default_value=lin("DCEAF6"); bg.inputs[1].default_value=.75; sc.view_settings.exposure=.25
         for k,v in E0.items(): emit(k,v)
-        look((27,-17,25),(12.6,4.6,.2),35); cd.type="ORTHO"; cd.ortho_scale=29 if s=="axo" else 25.6
+        look((27,-17,25),(11.9,6.6,.6),35); cd.type="ORTHO"; cd.ortho_scale=34 if s=="axo" else 25.6
         if s=="plan": cam.location=(12,5.5,40); cam.rotation_euler=(0,0,0); r.resolution_y=RW//2
         shoot(s); cd.type="PERSP"; r.resolution_y=RW*9//16; CEIL.hide_render=LIGHTS.hide_render=False; so.hide_render=True
     elif s in("facade_on","facade_off"):
