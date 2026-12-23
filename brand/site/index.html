@@ -1,65 +1,51 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RIPOSE, le site</title>
-<meta name="claude:search" content="Site vitrine immersif de RIPOSE, un projet de lieu de repos pour gares, aéroports et campus. On éclaire la façade au curseur, on regarde une visite filmée dans la maquette 3D, on tourne des doubles pages qui se séparent au défilement, on règle la lumière d'une cabine et on compose sa pause sur le plan. Ambiance de nuit, bleu marine, ciel et chêne.">
+<meta name="claude:search" content="Site vitrine de RIPOSE, un projet de lieu de repos pour gares, aéroports et campus. On allume la façade pièce par pièce, on suit une visite filmée du hall jusqu'au lit, on tourne des doubles pages qui se séparent, on baisse la lumière d'une cabine et on compose sa pause sur le plan. Style sobre, blanc et bleu nuit.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css"></head><body>
 
-<header id="nav"><a href="#haut" aria-label="RIPOSE, haut de page"><img src="img/ripose-horizontal-negatif.svg" alt="RIPOSE" width="147" height="32"></a>
-<nav aria-label="Sections"><a href="#visite">La visite</a><a href="#espaces">Les espaces</a><a href="#pause">Votre pause</a><a href="#recits">Récits</a><a href="#projet">Le projet</a></nav>
-<a class="pill" href="#maquette">Entrer en 3D</a></header>
+<header id="nav"><a href="#haut" aria-label="RIPOSE, haut de page"><img src="img/ripose-horizontal-negatif.svg" alt="RIPOSE" width="138" height="30"></a>
+<nav aria-label="Sections"><a href="#visite">Visite</a><a href="#espaces">Espaces</a><a href="#pause">Votre pause</a><a href="#recits">Récits</a><a href="#maquette">3D</a><a href="#projet">Projet</a></nav></header>
 
 <main>
 <section id="haut" class="hero">
-  <img src="img/facade-nuit.jpg" alt="Façade du magasin RIPOSE la nuit, lumières éteintes" fetchpriority="high">
-  <img id="lit" src="img/facade-jour.jpg" alt="" aria-hidden="true">
-  <i id="halo" aria-hidden="true"></i>
-  <div class="say"><h1>Au milieu du bruit, un endroit pour dormir.</h1>
-  <p>Cabines de repos, café, lecture et détente, au cœur des gares, des aéroports et des campus.</p>
-  <button id="switch" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>Allumer le lieu</span></button></div>
-  <p class="note">Projet en développement, aucun lieu n'est encore ouvert. Images de synthèse.</p>
+  <div class="scene" id="scene"><img src="img/facade-nuit.jpg" alt="La façade RIPOSE la nuit" fetchpriority="high"><img class="z a" src="img/facade-jour.jpg" alt=""><img class="z b" src="img/facade-jour.jpg" alt=""><img class="z c" src="img/facade-jour.jpg" alt=""></div>
+  <div class="say"><div><h1>Dormez. La&nbsp;gare attendra.</h1><p>Des cabines de repos, un café et du calme, au cœur des gares, des aéroports et des campus.</p></div>
+  <div class="lamps" id="lamps" role="group" aria-label="Allumer ou éteindre chaque pièce"><button type="button" data-z="b" aria-pressed="false">Café</button><button type="button" data-z="a" aria-pressed="false">Accueil</button><button type="button" data-z="c" aria-pressed="false">Lecture</button></div></div>
+  <p class="note">Projet en développement. Aucun lieu n'est encore ouvert. Images de synthèse.</p>
 </section>
 
-<section id="visite" class="film"><div class="grow"><video id="walk" poster="img/visite.jpg" muted playsinline aria-label="Visite filmée dans la maquette : du hall jusqu'au lit d'une cabine"></video>
-  <div class="cap"><h2 id="capT">Le hall</h2><p id="capD">Des annonces, des valises, du monde. Le bandeau marine se voit de loin.</p></div>
-  <div class="ctl"><button id="play" type="button" aria-label="Lire ou mettre en pause">Pause</button><div id="chap"></div></div></div>
+<section id="visite" class="film"><video id="walk" poster="img/visite.jpg" muted playsinline aria-label="Visite filmée dans la maquette, du hall jusqu'au lit d'une cabine"></video>
+  <div class="bar"><button id="play" type="button" aria-label="Lire la visite"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path id="ico" fill="currentColor"/></svg></button><div id="chap"></div></div>
 </section>
+
+<section class="line"><h2>Du bruit au silence, en moins de vingt mètres.</h2><p>Plus on avance dans le lieu, plus la lumière baisse et plus les sons s'éloignent. Cinq espaces, du plus vivant au plus calme.</p></section>
 
 <section id="espaces" class="book" aria-label="Les cinq espaces"><div class="stage" id="stage"></div></section>
 
-<section class="cab" id="lumiere"><div class="layers"><img src="img/cabine-jour.jpg" alt="Une cabine de repos : lit, tête de lit marine et lune murale"><img id="dusk" src="img/cabine-soir.jpg" alt=""><img id="night" src="img/cabine-nuit.jpg" alt=""></div>
-  <div class="in"><h2>Baissez la lumière</h2><p id="cabT" aria-live="polite"></p>
-  <label for="dim">Du plein jour à la nuit</label><input id="dim" type="range" min="0" max="100" value="0"></div>
+<section class="cab" id="lumiere"><div class="layers" id="layers"><img src="img/cabine-jour.jpg" alt="Une cabine de repos : un lit, une tête de lit marine et une lune au mur"><img id="dusk" src="img/cabine-soir.jpg" alt=""><img id="night" src="img/cabine-nuit.jpg" alt=""></div>
+  <div class="dim"><div><h2>Baissez la lumière.</h2><p id="cabT" aria-live="polite"></p></div><div><label for="dim">Du jour à la nuit</label><input id="dim" type="range" min="0" max="100" value="0"></div></div>
 </section>
 
-<section class="band" id="pause"><div class="in">
-  <div class="head"><h2>Combien de temps avez-vous&nbsp;?</h2><p>Choisissez, le parcours s'allume sur le plan. Les durées sont des exemples, pas une offre.</p></div>
-  <div class="times" id="times" role="group" aria-label="Durée de la pause"></div>
+<section class="wide white" id="pause">
+  <div class="head"><h2>Combien de temps avez-vous&nbsp;?</h2><div class="times" id="times" role="group" aria-label="Durée de la pause"></div></div>
   <div class="map"><img src="img/plan.jpg" alt="Plan du magasin vu de dessus"><svg id="map" viewBox="0 0 25.6 12.8" aria-hidden="true"></svg></div>
-  <ol id="route" aria-live="polite"></ol>
-</div></section>
-
-<section class="tales" id="recits"><div class="in head"><h2>Ils n'existent pas. Leur fatigue, si.</h2><p><b>Personnages fictifs.</b> Nous les avons écrits pour concevoir le lieu. Ce ne sont pas des avis clients.</p></div>
-  <div class="reel" id="reel" tabindex="0" aria-label="Récits de personnages fictifs"></div>
-  <div class="in arrows"><button id="prev" type="button" aria-label="Récit précédent">←</button><button id="next" type="button" aria-label="Récit suivant">→</button></div>
+  <ol id="route" aria-live="polite"></ol><p class="fine">Durées données en exemple. Les offres et les prix ne sont pas arrêtés.</p>
 </section>
 
-<section class="model" id="maquette"><img src="img/maquette.jpg" alt=""><div><h2>Promenez-vous dedans</h2><p>264 m², six cabines, tout le mobilier. Tournez, zoomez, passez d'un espace à l'autre.</p><button id="open" type="button">Charger la maquette 3D (8 Mo)</button></div></section>
+<section class="tales" id="recits"><p class="tag"><b>Personnages fictifs,</b> écrits pour concevoir le lieu. Ce ne sont pas des avis clients.</p>
+  <div class="quotes" id="quotes" aria-live="polite"></div><div class="who" id="who" role="group" aria-label="Choisir un récit"></div>
+</section>
 
-<section class="band sky" id="projet"><div class="in">
-  <div class="head"><h2>Cinq valeurs, vérifiables tous les jours</h2></div>
-  <div class="vals" id="vals"></div>
-</div></section>
+<section class="wide white model" id="maquette"><div class="head"><h2>Entrez dans la maquette.</h2><p>264 m² à parcourir librement, du comptoir aux cabines.</p></div><div class="box" id="box"><img src="img/maquette.jpg" alt="Le magasin RIPOSE vu de haut, sans plafond"><button id="open" type="button">Ouvrir en 3D (8 Mo)</button></div></section>
 
-<section class="band"><div class="in">
-  <div class="head"><h2>Un magasin d'abord. Le reste se mérite.</h2><p>L'ambition est internationale, sans calendrier promis. Chaque étape ouvre la suivante.</p></div>
-  <ol class="steps" id="steps"></ol>
-</div></section>
+<section class="wide white" id="projet"><div class="head"><h2>Un premier lieu. Puis les suivants, s'il le mérite.</h2><p>L'ambition est internationale, sans calendrier promis.</p></div>
+  <ol class="cols4" id="steps"></ol>
+  <div class="vals"><h3>Ce que l'on tient, chaque jour</h3><dl id="vals"></dl></div></section>
 </main>
 
-<footer id="foot"><div class="moon" aria-hidden="true"></div><p class="word">RIPOSE</p>
-<div class="in cols"><p>Sortir ne dépend jamais d'un paiement, d'un réseau ni d'un code. Aucune caméra dans un espace privatif occupé.</p>
-<p>Les espaces de repos et de détente ne remplacent pas un avis médical.</p>
-<p>Esquisse d'intention : plans à valider par un architecte, nom soumis à une recherche d'antériorité. Aucun partenaire n'est annoncé.</p></div></footer>
+<footer><img src="img/ripose-horizontal-negatif.svg" alt="RIPOSE" width="230" height="50">
+<div class="cols3"><p>Sortir ne dépend jamais d'un paiement, d'un réseau ni d'un code. Aucune caméra dans un espace privatif occupé.</p><p>Les espaces de repos et de détente ne remplacent pas un avis médical.</p><p>Esquisse d'intention : plans à valider par un architecte, nom soumis à une recherche d'antériorité. Aucun partenaire n'est annoncé.</p></div></footer>
 <script src="site.js"></script></body></html>
