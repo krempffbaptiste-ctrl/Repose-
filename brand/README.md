@@ -41,4 +41,4 @@ Modèles Canva : les 8 modèles A4 ont été recréés dans le Canva du fondateu
 
 ## Régénérer
 
-Sources dans `_source/`. Textes : `content/*.md` puis `build_docx.js`. Présentations : `decks.js`, `canva.js`. PDF : `html/*.py` puis `shot.js`. Magasin 3D : `store3d.py` (Blender `bpy`), `covers.js`, `crops.py`, `build_viewer.py`.
+Sources dans `_source/`. Textes : `content/*.md` puis `build_docx.js`. Présentations : `decks.js`, `canva.js`. PDF : `html/*.py` puis `shot.js`. Magasin 3D : `store3d.py` (Blender `bpy`), `covers.js`, `crops.py`, `build_viewer.py`. Site vitrine : `site/` (à ouvrir avec un petit serveur local), images et vidéos par `film.py` puis `film_interp.py`. Les récits du site sont des personnages fictifs, pas des avis clients.
