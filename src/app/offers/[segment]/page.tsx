@@ -38,11 +38,11 @@ export default async function OfferPage({ params }: { params: Promise<{ segment:
   const k = (x: string) => `universes.offers.${segment}.${x}`;
   return (
     <>
-      <section className={`${cfg.ambience} ${cfg.dark ? "text-ivory" : "text-ink"}`}>
+      <section className={`${cfg.ambience} ${cfg.dark ? "text-paper" : "text-ink"}`}>
         <Container className="py-20 md:py-28">
           <h1 className="max-w-3xl font-display text-4xl md:text-6xl">{t(k("title"))}</h1>
           <p className="mt-5 max-w-2xl text-lg opacity-90">{t(k("lead"))}</p>
-          <Link href={segment === "companies" ? "/business" : cfg.book} className={cn(buttonVariants({ size: "lg" }), "mt-8", cfg.dark ? "bg-ivory text-ink" : "bg-night text-ivory")}>
+          <Link href={segment === "companies" ? "/business" : cfg.book} className={cn(buttonVariants({ size: "lg" }), "mt-8", cfg.dark ? "bg-paper text-ink" : "bg-night text-paper")}>
             {segment === "companies" ? t("universes.offers.seeBusiness") : t("universes.offers.book")} <ArrowRight className="h-4 w-4" aria-hidden />
           </Link>
         </Container>

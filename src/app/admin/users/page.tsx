@@ -29,7 +29,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
             <Card key={u.id} className="p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <p className="font-medium">{u.display_name ?? "—"}</p><span className="text-sm text-muted">{u.email}</span>
-                {u.is_demo && <Badge tone="sand">{t("admin.users.demo")}</Badge>}
+                {u.is_demo && <Badge tone="oak">{t("admin.users.demo")}</Badge>}
                 <Badge tone={u.status === "active" ? "success" : "danger"}>{u.status}</Badge>
                 <span className="ml-auto text-xs text-muted">{formatDateTime(u.created_at, locale)}</span>
               </div>

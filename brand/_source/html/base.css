@@ -1,0 +1,9 @@
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-500.ttf);font-weight:500}
+@font-face{font-family:Fraunces;src:url(../fonts/fraunces-600.ttf);font-weight:600}
+@font-face{font-family:Inter;src:url(../fonts/Inter-Regular.otf);font-weight:400}
+@font-face{font-family:Inter;src:url(../fonts/Inter-Medium.otf);font-weight:500}
+@font-face{font-family:Inter;src:url(../fonts/Inter-SemiBold.otf);font-weight:600}
+@font-face{font-family:Inter;src:url(../fonts/Inter-Bold.otf);font-weight:700}
+:root{--navy:#12284C;--sky:#BFDDF2;--mist:#EEF4F9;--oak:#C99F6E;--oakd:#8A5F2E;--azur:#2A5C97;--ink:#1B2738;--grey:#54657A;--line:#D5DFE8}
+*{box-sizing:border-box;margin:0}body{font:400 10.5pt/1.5 Inter;color:var(--ink);-webkit-print-color-adjust:exact}
+h1,h2,.f{font-family:Fraunces;font-weight:500;color:var(--navy);line-height:1.12;letter-spacing:-.01em}b{font-weight:600}

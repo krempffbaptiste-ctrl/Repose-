@@ -26,7 +26,7 @@ export default async function EditLocation({ params, searchParams }: { params: P
   const back = `/admin/locations/${id}`;
   return (
     <>
-      <PageHeader eyebrow={t("admin.locations.title")} title={loc.name}><Badge tone={loc.is_demo ? "sand" : "sage"}>{t(`common.locationStatus.${loc.status}`)}</Badge></PageHeader>
+      <PageHeader eyebrow={t("admin.locations.title")} title={loc.name}><Badge tone={loc.is_demo ? "oak" : "sky"}>{t(`common.locationStatus.${loc.status}`)}</Badge></PageHeader>
       {sp.created && <div className="mb-4"><Alert tone="success">{t("admin.locations.created")}</Alert></div>}
       <Card className="p-6">
         <h2 className="mb-4 font-display text-xl">{t("admin.locations.edit")}</h2>

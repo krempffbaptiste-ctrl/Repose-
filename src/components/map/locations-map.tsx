@@ -18,11 +18,11 @@ export default function LocationsMap({ points, height = 420, ariaLabel }: { poin
       if (cancelled || !ref.current) return;
       map = L.map(ref.current, { scrollWheelZoom: false, worldCopyJump: true, attributionControl: true });
       L.tileLayer(TILE_URL, { attribution: ATTRIBUTION, maxZoom: 18 }).addTo(map);
-      const colors: Record<string, string> = { open: "#2F6B3A", partner: "#101D30", preparing: "#8A5A00", demo: "#5F7360" };
+      const colors: Record<string, string> = { open: "#2F6B3A", partner: "#12284C", preparing: "#8A5A00", demo: "#2A5C97" };
       const markers = points.map((p) => {
         const icon = L.divIcon({
           className: "",
-          html: `<span style="display:block;width:18px;height:18px;border-radius:9999px;background:${colors[p.status] ?? "#101D30"};border:3px solid #F8F7F4;box-shadow:0 2px 8px rgba(0,0,0,.35)"></span>`,
+          html: `<span style="display:block;width:18px;height:18px;border-radius:9999px;background:${colors[p.status] ?? "#12284C"};border:3px solid #FFFFFF;box-shadow:0 2px 8px rgba(0,0,0,.35)"></span>`,
           iconSize: [18, 18], iconAnchor: [9, 9],
         });
         const m = L.marker([p.lat, p.lng], { icon, title: p.name, keyboard: true });

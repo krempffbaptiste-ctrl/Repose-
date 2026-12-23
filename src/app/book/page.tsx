@@ -76,7 +76,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
   const header = (
     <div className="mb-6 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 text-sm">
       <span className="font-semibold">{loc.name}</span><span className="text-muted">{loc.city}</span>
-      {loc.is_demo && <Badge tone="sand">{t("common.locationStatus.demo")}</Badge>}
+      {loc.is_demo && <Badge tone="oak">{t("common.locationStatus.demo")}</Badge>}
       <Link href={qs({}, { universe: sp.universe })} className="ml-auto underline">{t("booking.change")}</Link>
     </div>
   );
@@ -94,7 +94,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
             const href = s.booking_mode === "appointment" ? `/health?location=${loc.slug}` : s.booking_mode === "order" ? `/food?location=${loc.slug}` : qs(sp, { service: s.key });
             return (
               <li key={s.id}>
-                <Link href={href} className={`flex h-full flex-col rounded-[1.25rem] p-5 ambience-${s.universe} ${["sleep", "sport", "bag"].includes(s.universe) ? "text-ivory" : "text-ink"} transition hover:-translate-y-0.5`}>
+                <Link href={href} className={`flex h-full flex-col rounded-[1.25rem] p-5 ambience-${s.universe} ${["sleep", "sport", "bag"].includes(s.universe) ? "text-paper" : "text-ink"} transition hover:-translate-y-0.5`}>
                   <span className="text-xs font-semibold tracking-[0.16em]">{t(`common.universes.${s.universe}`)}</span>
                   <span className="mt-2 font-display text-2xl">{tr(s.name, locale)}</span>
                   <span className="mt-1 text-sm opacity-85">{tr(s.description, locale)}</span>
@@ -152,7 +152,7 @@ export default async function BookPage({ searchParams }: { searchParams: Promise
                         <p className="text-sm text-muted">{formatDateTime(s.starts_at, locale, loc.timezone, { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} · {formatDuration(Math.round((+s.ends_at - +s.starts_at) / 60000), locale)}</p>
                         {s.coach_name && <p className="text-sm text-muted">{t("booking.slot.with", { name: s.coach_name })}</p>}
                       </div>
-                      <Badge tone={left > 0 ? "sage" : "danger"}>{left > 0 ? t("booking.slot.spotsLeft", { n: left }) : t("booking.slot.full")}</Badge>
+                      <Badge tone={left > 0 ? "sky" : "danger"}>{left > 0 ? t("booking.slot.spotsLeft", { n: left }) : t("booking.slot.full")}</Badge>
                     </div>
                     <div className="mt-auto flex flex-wrap items-end gap-2 pt-4">
                       {left > 0 ? (

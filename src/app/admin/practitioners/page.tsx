@@ -17,7 +17,7 @@ export default async function PractitionersPage() {
       {list === null ? <Alert tone="warning">{t("admin.practitioners.unavailable")}</Alert> : !list.length ? <EmptyState title={t("admin.practitioners.empty")} /> : (
         <div className="space-y-3">{list.map((p) => (
           <Card key={p.id} className="p-4">
-            <div className="flex flex-wrap items-center gap-2"><p className="font-medium">{p.display_name}</p><span className="text-sm text-muted">{p.profession}{p.location_name ? ` · ${p.location_name}` : ""}</span>{p.is_demo && <Badge tone="sand">{t("common.simulation.demo")}</Badge>}<Badge>{p.verification_status}</Badge><span className="ml-auto text-xs text-muted">{formatDateTime(p.created_at, locale)}</span></div>
+            <div className="flex flex-wrap items-center gap-2"><p className="font-medium">{p.display_name}</p><span className="text-sm text-muted">{p.profession}{p.location_name ? ` · ${p.location_name}` : ""}</span>{p.is_demo && <Badge tone="oak">{t("common.simulation.demo")}</Badge>}<Badge>{p.verification_status}</Badge><span className="ml-auto text-xs text-muted">{formatDateTime(p.created_at, locale)}</span></div>
             {p.documents.length > 0 && <ul className="mt-2 text-sm text-muted">{p.documents.map((d) => <li key={d.id}>{d.document_kind}{d.registry_ref ? ` · ${d.registry_ref}` : ""} · {d.status}{d.notes ? ` — ${d.notes}` : ""}</li>)}</ul>}
             <ActionForm action={verifyPractitionerAction} className="mt-3 flex flex-wrap items-center gap-2">
               <input type="hidden" name="practitionerId" value={p.id} />

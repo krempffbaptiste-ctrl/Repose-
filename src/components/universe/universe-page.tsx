@@ -36,14 +36,14 @@ export async function UniversePage({ ns, universe, ambience, dark, stepCount = 4
 
   return (
     <>
-      <section className={`${ambience} ${dark ? "text-ivory" : "text-ink"}`}>
+      <section className={`${ambience} ${dark ? "text-paper" : "text-ink"}`}>
         <Container className="py-20 md:py-28">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-80">{t(k("eyebrow"))}</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight md:text-6xl">{t(k("title"))}</h1>
           <p className="mt-5 max-w-2xl text-lg opacity-90">{t(k("lead"))}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={bookHref} className={cn(buttonVariants({ size: "lg" }), dark ? "bg-ivory text-ink" : "bg-night text-ivory")}>{t(s("book"))} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
-            <a href="#where" className={cn(buttonVariants({ size: "lg", variant: "ghost" }), dark ? "text-ivory hover:bg-white/10" : "")}>{t(s("where"))}</a>
+            <Link href={bookHref} className={cn(buttonVariants({ size: "lg" }), dark ? "bg-paper text-ink" : "bg-night text-paper")}>{t(s("book"))} <ArrowRight className="h-4 w-4" aria-hidden /></Link>
+            <a href="#where" className={cn(buttonVariants({ size: "lg", variant: "ghost" }), dark ? "text-paper hover:bg-white/10" : "text-ink hover:bg-ink/10")}>{t(s("where"))}</a>
           </div>
         </Container>
       </section>

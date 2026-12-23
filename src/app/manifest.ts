@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Rest. Work. Move. Live. — book rest cabins, workspaces, wellness, sport, showers and lockers.",
     start_url: "/?source=pwa",
     display: "standalone",
-    background_color: "#F8F7F4",
-    theme_color: "#101D30",
+    background_color: "#FFFFFF",
+    theme_color: "#12284C",
     orientation: "portrait",
     icons: [
       { src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },

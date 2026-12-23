@@ -2,7 +2,7 @@
  * Security: never caches authenticated API responses or access tokens; QR tokens expire in 60 s
  * and are always verified server-side by the door controller. Offline mode shows a fallback page
  * with instructions (PIN at the keypad, front desk), it does NOT bypass any access control. */
-const CACHE = "ripose-v1";
+const CACHE = "ripose-v2";
 const OFFLINE_URL = "/offline";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([OFFLINE_URL, "/icon.svg"])).then(() => self.skipWaiting()));

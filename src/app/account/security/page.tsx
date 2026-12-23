@@ -68,7 +68,7 @@ export default async function SecurityPage({ searchParams }: { searchParams: Pro
             {sessions.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center gap-3 py-3 text-sm">
                 <div className="min-w-0 flex-1"><p className="font-medium">{ua(s.user_agent)}</p><p className="text-muted">{t("account.security.lastSeen")} : {formatDateTime(s.last_seen_at, locale)}</p></div>
-                {s.id === user.sessionId ? <Badge tone="sage">{t("account.security.current_")}</Badge>
+                {s.id === user.sessionId ? <Badge tone="sky">{t("account.security.current_")}</Badge>
                   : <form action={revokeSessionAction}><input type="hidden" name="sessionId" value={s.id} /><SubmitButton variant="secondary">{t("account.security.revoke")}</SubmitButton></form>}
               </li>
             ))}

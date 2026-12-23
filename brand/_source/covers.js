@@ -1,0 +1,8 @@
+// node covers.js SRC_HD [SRC_FALLBACK] : PNG -> assets/images/*.jpg + couvertures A4
+const fs=require('fs'),{chromium}=require('playwright');(async()=>{const O=__dirname+'/../assets/images/',b=await chromium.launch();
+const p=await b.newPage({viewport:{width:1920,height:1080}});
+await Promise.all(['axo','facade','rest','welcome','food','mind','wellness','gallery','plan'].map(async n=>{const s=process.argv.slice(2).map(d=>`${d}/${n}.png`).find(f=>fs.existsSync(f));if(!s)return;const u='file://'+s;
+ const q=await b.newPage({viewport:{width:1920,height:n=='plan'?960:1080}});fs.writeFileSync(`/tmp/_${n}.html`,`<body style="margin:0"><img src="${u}" style="width:100%;height:100vh;object-fit:cover;display:block;filter:brightness(1.13) contrast(1.06) saturate(1.1)">`);await q.goto(`file:///tmp/_${n}.html`);await q.screenshot({path:O+n+'.jpg',type:'jpeg',quality:86});
+ if(n=='plan')return;const c=await b.newPage({viewport:{width:794,height:1123},deviceScaleFactor:1.9});
+ fs.writeFileSync(`/tmp/_c${n}.html`,`<body style="margin:0;background:#12284C;height:1123px;position:relative;overflow:hidden"><img src="file://${__dirname}/../assets/logo/ripose-horizontal-negatif.svg" style="position:absolute;left:76px;top:72px;height:44px"><div style="position:absolute;left:0;right:0;top:560px;height:563px;overflow:hidden"><img src="${u}" style="width:100%;height:100%;object-fit:cover;filter:brightness(1.13) contrast(1.06) saturate(1.1);object-position:${n=='facade'?'50%':'50%'} 50%"></div><div style="position:absolute;left:76px;top:500px;width:120px;height:4px;border-radius:2px;background:#C99F6E"></div>`);
+ await c.goto(`file:///tmp/_c${n}.html`);await c.screenshot({path:O+'cover-'+n+'.jpg',type:'jpeg',quality:84})}));await b.close()})()

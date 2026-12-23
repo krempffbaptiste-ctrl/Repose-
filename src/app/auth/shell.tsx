@@ -5,9 +5,9 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
   return (
     <div className="grid min-h-[calc(100dvh-4rem)] lg:grid-cols-2">
       <div aria-hidden className="relative hidden ambience-sleep lg:block">
-        <div className="absolute bottom-12 left-12 right-12 text-ivory">
+        <div className="absolute bottom-12 left-12 right-12 text-paper">
           <p className="font-display text-5xl leading-tight">EXPERIENCE YOUR BEST SLEEP!</p>
-          <p className="mt-3 text-ivory/70">Rest. Work. Move. Live.</p>
+          <p className="mt-3 text-paper/70">Rest. Work. Move. Live.</p>
         </div>
       </div>
       <div className="flex items-center justify-center px-4 py-12">

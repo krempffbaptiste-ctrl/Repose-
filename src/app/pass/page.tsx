@@ -34,7 +34,7 @@ export default async function PassPage({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <section className="ambience-sleep text-ivory">
+      <section className="ambience-sleep text-paper">
         <Container className="py-20 md:py-24">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-80">{t("pass.eyebrow")}</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl md:text-6xl">{t("pass.title")}</h1>
@@ -55,10 +55,10 @@ export default async function PassPage({ searchParams }: { searchParams: Promise
             const isCurrent = current?.key === p.key;
             const featured = p.key === "premium";
             return (
-              <li key={p.key} id={`plan-${p.key}`} className={cn("flex scroll-mt-24 flex-col rounded-[1.5rem] border p-6", featured ? "border-night bg-night text-ivory" : "border-border bg-surface")}>
-                <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-semibold tracking-[0.18em]">{tr(p.name, locale)}</h2><Badge tone={featured ? "sand" : "neutral"}>{t(`pass.audience.${p.audience}`)}</Badge></div>
+              <li key={p.key} id={`plan-${p.key}`} className={cn("flex scroll-mt-24 flex-col rounded-[1.5rem] border p-6", featured ? "border-night bg-night text-paper dark:border-sky" : "border-border bg-surface")}>
+                <div className="flex items-center justify-between gap-2"><h2 className="text-sm font-semibold tracking-[0.18em]">{tr(p.name, locale)}</h2><Badge tone={featured ? "oak" : "neutral"}>{t(`pass.audience.${p.audience}`)}</Badge></div>
                 <p className="mt-4 font-display text-4xl">{price(p)}{p.price_cents > 0 && <span className="text-sm opacity-70"> {t("pass.perMonth")}</span>}</p>
-                <ul className="mt-5 flex-1 space-y-2 text-sm">{(p.benefits[locale] ?? p.benefits.en ?? []).map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span>{b}{CREDIT_RE.test(b) && <> <Badge tone={featured ? "sand" : "warning"}>{t("common.comingSoon")}</Badge></>}</span></li>)}</ul>
+                <ul className="mt-5 flex-1 space-y-2 text-sm">{(p.benefits[locale] ?? p.benefits.en ?? []).map((b) => <li key={b} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /><span>{b}{CREDIT_RE.test(b) && <> <Badge tone={featured ? "oak" : "warning"}>{t("common.comingSoon")}</Badge></>}</span></li>)}</ul>
                 {p.audience === "student" && <p className="mt-3 text-xs opacity-80">{t("pass.studentNote")}</p>}
                 {p.audience === "business" && <p className="mt-3 text-xs opacity-80">{t("pass.businessNote")} <Link href="/business" className="underline">{t("pass.seeBusiness")}</Link></p>}
                 <div className="mt-6">

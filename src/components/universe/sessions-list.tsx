@@ -20,7 +20,7 @@ export async function SessionsList({ universe }: { universe: string }) {
                 <h3 className="mt-1 font-medium">{tr(s.title, locale)}</h3>
                 {s.coach_name && <p className="text-sm text-muted">{t("booking.slot.with", { name: s.coach_name })}</p>}
                 <div className="mt-3 flex flex-1 items-end justify-between gap-2">
-                  <Badge tone={left > 0 ? "sage" : "warning"}>{left > 0 ? t("universes.shared.spotsLeft", { n: left }) : t("universes.shared.full")}</Badge>
+                  <Badge tone={left > 0 ? "sky" : "warning"}>{left > 0 ? t("universes.shared.spotsLeft", { n: left }) : t("universes.shared.full")}</Badge>
                   {s.price_cents != null && <span className="text-sm font-medium">{formatMoney(s.price_cents, s.currency, locale)}</span>}
                 </div>
                 <Link href={`/book?location=${s.locationSlug}&service=${encodeURIComponent(s.service_key)}`} className="mt-3 text-sm font-semibold underline-offset-4 hover:underline">{t("universes.shared.bookSession")} →</Link>

@@ -23,7 +23,7 @@ export function LiveCode({ grantId, initial, labels }: { grantId: string; initia
     <div className="flex flex-col items-center">
       <div className="relative rounded-3xl bg-white p-4 shadow-lg" role="img" aria-label={labels.qr}>
         {creds.svg && <div className={`h-64 w-64 transition ${offline || left === 0 ? "opacity-30 blur-[2px]" : ""}`} dangerouslySetInnerHTML={{ __html: creds.svg }} />}
-        <div className="absolute inset-x-4 bottom-2 h-1 overflow-hidden rounded-full bg-mineral" aria-hidden>
+        <div className="absolute inset-x-4 bottom-2 h-1 overflow-hidden rounded-full bg-mist" aria-hidden>
           <div className="h-full bg-night transition-all duration-1000" style={{ width: `${(left / (creds.expiresInSec || 60)) * 100}%` }} />
         </div>
       </div>

@@ -30,7 +30,7 @@ export default async function AppointmentsPage({ searchParams }: { searchParams:
           <p className="text-xs text-muted">{formatMoney(a.price_cents, a.currency, locale)} — {t("health.universe.payOnSite")}</p>
         </div>
         <Badge tone={a.status === "confirmed" ? "success" : "neutral"}>{t(`health.appointments.status.${a.status}`)}</Badge>
-        {a.is_demo && <Badge tone="sand">{t("health.search.demo")}</Badge>}
+        {a.is_demo && <Badge tone="oak">{t("health.search.demo")}</Badge>}
         {canCancel && (
           <details className="w-full sm:w-auto">
             <summary className="cursor-pointer text-sm underline underline-offset-4">{t("health.appointments.cancel")}</summary>

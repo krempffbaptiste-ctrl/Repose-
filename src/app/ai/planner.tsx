@@ -41,7 +41,7 @@ export function AiPlanner({ l, locale, locations, signedIn }: { l: L; locale: st
         {state?.provider && <p className="text-xs text-muted">{state.provider === "local" ? l.providerLocal : l.providerExternal}</p>}
         {plan && (
           <Card className="p-6">
-            <div className="flex flex-wrap items-baseline gap-2"><h2 className="font-display text-2xl">{l.plan}</h2><span className="text-muted">{fill(l.at!, { name: plan.location.name })}</span>{plan.location.demo && <Badge tone="sand">{l.demo}</Badge>}</div>
+            <div className="flex flex-wrap items-baseline gap-2"><h2 className="font-display text-2xl">{l.plan}</h2><span className="text-muted">{fill(l.at!, { name: plan.location.name })}</span>{plan.location.demo && <Badge tone="oak">{l.demo}</Badge>}</div>
             {plan.placeMatch !== "selected" && <p className="mt-1 text-sm text-muted">{plan.placeMatch === "recognised" ? l.placeRecognised : fill(plan.placeMatch === "inferred" ? l.placeInferred! : l.placeAuto!, { name: plan.location.name })}</p>}
             <ol className="mt-5 space-y-3">
               {plan.steps.map((s, i) => {

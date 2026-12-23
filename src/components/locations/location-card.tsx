@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/primitives";
 import { formatMoney, tr } from "@/lib/utils";
 
 export function statusTone(status: string) {
-  return status === "open" ? "success" : status === "preparing" ? "warning" : status === "partner" ? "night" : "sand";
+  return status === "open" ? "success" : status === "preparing" ? "warning" : status === "partner" ? "night" : "oak";
 }
 
 export function LocationCard({ l, t, locale }: { l: LocationSummary; t: TFn; locale: string }) {
@@ -16,7 +16,7 @@ export function LocationCard({ l, t, locale }: { l: LocationSummary; t: TFn; loc
       <div className={`relative h-32 ${amb}`}>
         <div className="absolute left-3 top-3 flex gap-1.5">
           <Badge tone={statusTone(l.status) as never}>{t(`common.locationStatus.${l.status}`)}</Badge>
-          {l.is_demo && l.status !== "demo" && <Badge tone="sand">{t("common.locationStatus.demo")}</Badge>}
+          {l.is_demo && l.status !== "demo" && <Badge tone="oak">{t("common.locationStatus.demo")}</Badge>}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">
@@ -26,7 +26,7 @@ export function LocationCard({ l, t, locale }: { l: LocationSummary; t: TFn; loc
         <p className="mt-3 line-clamp-2 text-sm text-muted">{tr(l.description, locale)}</p>
         <div className="mt-4 flex flex-wrap gap-1.5">
           {l.universes.map((u) => <Badge key={u} tone="neutral">{t(`common.universes.${u}`).replace("RIPOSE ", "")}</Badge>)}
-          {Boolean(l.accessibility?.step_free) && <Badge tone="sage"><Accessibility className="h-3 w-3" aria-hidden />{t("explore.location.stepFree")}</Badge>}
+          {Boolean(l.accessibility?.step_free) && <Badge tone="sky"><Accessibility className="h-3 w-3" aria-hidden />{t("explore.location.stepFree")}</Badge>}
         </div>
         <p className="mt-auto pt-4 text-sm font-medium">
           {l.status === "preparing" ? t("explore.card.notBookable") : l.min_sleep_price != null ? t("explore.card.fromPrice", { price: formatMoney(l.min_sleep_price, l.currency, locale) }) : t("explore.card.view")}

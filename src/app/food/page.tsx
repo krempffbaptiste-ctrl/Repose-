@@ -40,7 +40,7 @@ export default async function FoodPage({ searchParams }: { searchParams: Promise
           <p className="text-xs font-semibold uppercase tracking-[0.2em] opacity-80">{t("food.eyebrow")}</p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl md:text-6xl">{t("food.title")}</h1>
           <p className="mt-5 max-w-2xl text-lg opacity-90">{t("food.lead")}</p>
-          <ol className="mt-8 grid max-w-3xl gap-3 text-sm sm:grid-cols-4">{[1, 2, 3, 4].map((i) => <li key={i} className="rounded-2xl bg-ivory/70 p-3"><span className="font-semibold">{i}.</span> {t(`food.how.s${i}`)}</li>)}</ol>
+          <ol className="mt-8 grid max-w-3xl gap-3 text-sm sm:grid-cols-4">{[1, 2, 3, 4].map((i) => <li key={i} className="rounded-2xl bg-paper/70 p-3"><span className="font-semibold">{i}.</span> {t(`food.how.s${i}`)}</li>)}</ol>
         </Container>
       </section>
 

@@ -109,7 +109,7 @@ describe("isolation & least privilege (RLS)", () => {
       expect(await withUser(id, (tx) => tx`select id from appointments`)).toHaveLength(0);
     }
     const admin = await userByEmail("admin@demo.ripose.ai");
-    const agg = await withUser(admin, (tx) => tx<{ appointments: number }[]>`select * from app.health_activity_summary(now() - interval '1 day', now() + interval '30 days')`);
+    const agg = await withUser(admin, (tx) => tx<{ appointments: number }[]>`select * from app.health_activity_summary(${st}::timestamptz - interval '1 day', ${st}::timestamptz + interval '1 day')`);
     expect(agg.reduce((s, r) => s + r.appointments, 0)).toBeGreaterThan(0);
     const pracUser = await userByEmail("practitioner@demo.ripose.ai");
     expect((await withUser(pracUser, (tx) => tx`select id from appointments`)).length).toBeGreaterThan(0);
